@@ -1535,7 +1535,7 @@
       "post_id": "V007",
       "kind": "video",
       "due": {
-        "instagram": "2026-12-02T00:00:00+00:00",
+        "instagram": "2026-12-01T22:30:00+00:00",
         "facebook": "2026-12-02T00:00:00+00:00",
         "youtube": "2026-12-02T00:00:00+00:00"
       },
@@ -1594,6 +1594,30 @@
             }
           },
           "scheduled_at": "2026-11-28T12:58:44.130363+00:00"
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "I knew exactly where it landed. The ball has declined to confirm.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-01T22:30:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/05_I_Know_Where_It_Landed.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
         }
       },
       "sha256": "650e21f82f537284be5b00022ac4e2389503c342aaa37f47d6ce1bc3f2892539"

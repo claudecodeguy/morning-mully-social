@@ -1685,6 +1685,34 @@
             }
           },
           "scheduled_at": "2026-11-29T10:22:03.077632+00:00"
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "One up through two. Sixteen holes left to regret the trash talk.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-03T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/06_Early_Trash_Talk_SOUND_ON.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Two holes in, already talking | Golf Memes",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
         }
       },
       "sha256": "e146a09998859fa2ecfaaa292ce0548531abb2a54221d778b42490cabc2d54db"

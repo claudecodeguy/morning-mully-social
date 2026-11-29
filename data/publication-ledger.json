@@ -1662,7 +1662,8 @@
           "scheduled_at": "2026-11-29T10:22:03.077632+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b0bfcd2d3271b9fa20db89d",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "It\u2019s a $20 match, but two holes in I\u2019m already planning the victory speech. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1682,7 +1683,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-11-29T10:22:03.077632+00:00"
         }
       },
       "sha256": "e146a09998859fa2ecfaaa292ce0548531abb2a54221d778b42490cabc2d54db"

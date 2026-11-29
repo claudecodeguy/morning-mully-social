@@ -1596,7 +1596,8 @@
           "scheduled_at": "2026-11-28T12:58:44.130363+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b0b883e1a50ad4050862efc",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "I knew exactly where it landed. The ball has declined to confirm.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1617,7 +1618,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-11-29T02:04:42.575666+00:00"
         }
       },
       "sha256": "650e21f82f537284be5b00022ac4e2389503c342aaa37f47d6ce1bc3f2892539"

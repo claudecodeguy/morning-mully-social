@@ -1687,7 +1687,8 @@
           "scheduled_at": "2026-11-29T10:22:03.077632+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b0bfcd6b0c89c1e601c5350",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "One up through two. Sixteen holes left to regret the trash talk.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1712,7 +1713,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-11-29T10:22:03.077632+00:00"
         }
       },
       "sha256": "e146a09998859fa2ecfaaa292ce0548531abb2a54221d778b42490cabc2d54db"

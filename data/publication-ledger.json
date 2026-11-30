@@ -1765,7 +1765,8 @@
           "scheduled_at": "2026-11-30T11:34:17.564303+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b0d5f40d37dfcbb4a1d503d",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I\u2019d be scratch if I could putt. The scorecard continues to include putting. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1785,7 +1786,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-11-30T11:34:17.564303+00:00"
         }
       },
       "sha256": "6ddef4d98c5b36b65905205060ed2ddbe4228a5d63b4bb3edf5968ad0ebefc48"

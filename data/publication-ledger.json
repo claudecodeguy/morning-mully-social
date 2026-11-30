@@ -1453,7 +1453,7 @@
       "channels": {
         "youtube": {
           "id": "6b08e974548b6e180d52b2d0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "His four-footer is good. My two-footer needs a rules committee.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1479,11 +1479,13 @@
               }
             }
           },
-          "scheduled_at": "2026-11-27T02:22:24.577059+00:00"
+          "scheduled_at": "2026-11-27T02:22:24.577059+00:00",
+          "published_at": "2026-11-30T00:01:41.684Z",
+          "published_confirmed_at": "2026-11-30T01:24:58.829385+00:00"
         },
         "instagram": {
           "id": "6b0a509470e80ae8f1cd6858",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "His four-footer is good. My two-footer needs a rules committee.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1505,11 +1507,13 @@
               }
             }
           },
-          "scheduled_at": "2026-11-28T03:54:57.770925+00:00"
+          "scheduled_at": "2026-11-28T03:54:57.770925+00:00",
+          "published_at": "2026-11-30T00:03:50.878Z",
+          "published_confirmed_at": "2026-11-30T01:24:58.829403+00:00"
         },
         "facebook": {
           "id": "6b0a509823fb5b7700185cfc",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "The gimme radius apparently changes depending on who\u2019s holding the putter. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1530,7 +1534,9 @@
               }
             }
           },
-          "scheduled_at": "2026-11-28T03:54:57.770925+00:00"
+          "scheduled_at": "2026-11-28T03:54:57.770925+00:00",
+          "published_at": "2026-11-30T00:01:26.605Z",
+          "published_confirmed_at": "2026-11-30T01:24:58.829407+00:00"
         }
       },
       "sha256": "e8ae0c90e9c3748bf5735a80b7fe56d47254b1f0e8429307746126313c0a7f8e"

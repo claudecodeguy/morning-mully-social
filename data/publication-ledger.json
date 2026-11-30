@@ -1728,6 +1728,42 @@
         }
       },
       "sha256": "e146a09998859fa2ecfaaa292ce0548531abb2a54221d778b42490cabc2d54db"
+    },
+    {
+      "post_id": "V009",
+      "kind": "video",
+      "due": {
+        "instagram": "2026-12-04T00:00:00+00:00",
+        "facebook": "2026-12-04T00:00:00+00:00",
+        "youtube": "2026-12-04T00:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Scratch golfer. Just one small department left to fix.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-04T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/06_Scratch_If_I_Could_Putt_ROUGH.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "sha256": "6ddef4d98c5b36b65905205060ed2ddbe4228a5d63b4bb3edf5968ad0ebefc48"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00"

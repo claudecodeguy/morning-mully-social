@@ -1739,7 +1739,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b0d5f3c8c031e5c765affba",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Scratch golfer. Just one small department left to fix.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1760,7 +1761,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-11-30T11:34:17.564303+00:00"
         }
       },
       "sha256": "6ddef4d98c5b36b65905205060ed2ddbe4228a5d63b4bb3edf5968ad0ebefc48"

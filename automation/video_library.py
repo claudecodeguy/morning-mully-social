@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import tempfile
 import subprocess
 import urllib.request
@@ -55,6 +56,45 @@ def category(filename):
     return 'root' if parent == Path('.') else parent.name
 
 
+def generated_copy(row):
+    """Create conservative post copy from the filename/category; never invent a claim or scene."""
+    stem = Path(row['filename']).stem
+    stem = re.sub(r'^(?:MM_)?(?:Nov\d+_)?\d+[_-]+', '', stem, flags=re.I)
+    stem = re.sub(r'^(?:myth|pov|rank|rules|tiger|trivia)[_-]*\d*[_-]*', '', stem, flags=re.I)
+    topic = re.sub(r'[_-]+', ' ', stem).strip()
+    topic = re.sub(r'\s+', ' ', topic).title() or 'Golf'
+    group = category(row['filename'])
+    hashtags = '#Golf #GolfHumor #MorningMully'
+    if group == 'myth':
+        caption = f'Golf myth check: {topic}. What is your take?'
+        title = f'Golf Myth: {topic}'
+    elif group == 'pov':
+        caption = f'A golfer point of view: {topic}. Does this feel familiar?'
+        title = f'POV: {topic} | Golf'
+    elif group == 'rank':
+        caption = f'Golf ranking debate: {topic}. What would you put first?'
+        title = f'Golf Rankings: {topic}'
+    elif group == 'rules':
+        caption = f'A golf rules question about {topic}. What is your call?'
+        title = f'Golf Rules: {topic}'
+    elif group == 'tiger':
+        caption = 'A Tiger Woods golf moment for your feed. Which one stands out to you?'
+        title = f'Tiger Woods: {topic}'
+    elif group == 'trivia':
+        caption = f'Golf trivia: {topic}. What is your answer?'
+        title = f'Golf Trivia: {topic}'
+    else:
+        caption = f'Golf humour: {topic}. Tag the golfer this reminds you of.'
+        title = f'{topic} | Golf Humour'
+    return {
+        'instagram_caption': caption,
+        'facebook_caption': caption,
+        'hashtags': hashtags,
+        'youtube_title': (title[:90] + ' #Shorts')[:100],
+        'youtube_description': caption + '\n\nMore golf from Morning Mully. #Shorts',
+    }
+
+
 def migrate(records, discovered):
     """Resolve legacy basenames by their saved hosted path, never by basename alone."""
     base = plan.CONFIG['pages_base_url'].rstrip('/') + '/'
@@ -91,15 +131,23 @@ def sync():
             number = max([int(r['post_id'][1:]) for r in records] + [0]) + 1
             row = dict.fromkeys(FIELDS, '')
             row.update(post_id=f'V{number:03}', filename=name, category=category(name), sha256=digest,
-                       public_url=public_url(name), approval_status='NEEDS_REVIEW',
-                       review_notes='New upload: review video/audio and add captions before approval.')
+                       public_url=public_url(name), approval_status='APPROVED',
+                       review_notes='Auto-approved by repository owner instruction; copy generated conservatively from filename/category.')
+            row.update(generated_copy(row))
             records.append(row)
         else:
             row = known[name]
             if row['sha256'] != digest:
-                row.update(sha256=digest, approval_status='NEEDS_REVIEW',
-                           review_notes='File replaced; review again. Publication history is retained.')
+                row.update(sha256=digest, approval_status='APPROVED',
+                           review_notes='Auto-approved by repository owner instruction; existing ID and publication history retained.')
+                if not row.get('instagram_caption','').strip():
+                    row.update(generated_copy(row))
             row['public_url'] = public_url(name)
+            if row.get('approval_status') != 'APPROVED' and row.get('approval_status') != 'DUPLICATE':
+                if not all(row.get(k, '').strip() for k in ('instagram_caption','facebook_caption','youtube_title','youtube_description')):
+                    row.update(generated_copy(row))
+                row['approval_status'] = 'APPROVED'
+                row['review_notes'] = 'Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
     # Keep the original identity/approval; quarantine aliases instead of silently dropping files.
     hashes = {}
     for row in records:
@@ -107,7 +155,7 @@ def sync():
         row['duplicate_of'] = '' if original is row else original['post_id']
         if original is not row:
             row['approval_status'] = 'NEEDS_REVIEW'
-            note = 'Duplicate bytes of ' + original['post_id'] + '; resolve before approval.'
+            note = 'Duplicate bytes of ' + original['post_id'] + '; blocked from publishing.'
             if note not in row['review_notes']:
                 row['review_notes'] = (row['review_notes'] + ' ' + note).strip()
     write(records)

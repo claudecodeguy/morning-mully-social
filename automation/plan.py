@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((Path(__file__).parent / "settings.json").read_text())
@@ -21,11 +22,32 @@ def rows(filename):
         return sorted(list(csv.DictReader(f)), key=lambda row: row["post_id"])
 
 
+def statistic_is_source_checked(row):
+    """Require a dated HTTPS source from an authoritative golf organization."""
+    if row.get("content_type") != "stat":
+        return True
+    source = row.get("source_url", "").strip()
+    if not source or not row.get("source_name", "").strip() or not row.get("source_verified_as_supplied", "").strip():
+        return False
+    try:
+        parsed = urlparse(source)
+        checked = date.fromisoformat(row["source_verified_as_supplied"][:10])
+    except (ValueError, TypeError):
+        return False
+    trusted = ("pgatour.com", "lpga.com", "masters.com", "rydercup.com",
+               "usga.org", "theopen.com", "randa.org", "golfcanada.ca",
+               "europeantour.com", "champions-tour.com")
+    host = (parsed.hostname or "").lower()
+    return (parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in trusted)
+            and checked <= datetime.now(ZoneInfo(CONFIG["timezone"])).date())
+
+
 def eligible(row):
     audit = {r["post_id"]: r for r in rows("asset_audit.csv")}
     return (row.get("approval_status") in APPROVED
             and audit.get(row["post_id"], {}).get("approval_status") in APPROVED
-            and row.get("publish_status") == "UNPUBLISHED")
+            and row.get("publish_status") == "UNPUBLISHED"
+            and statistic_is_source_checked(row))
 
 
 def image_url(row):

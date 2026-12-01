@@ -254,12 +254,15 @@ def refill(api, ledger, images, videos, now, live=False):
                     and not sched['paused'] for t in sched['times']]
                 busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
                     if p['channelId'] == cid and (p.get('sentAt') or p.get('dueAt'))]
+                video_slot = datetime.combine(day,time.fromisoformat(plan.CONFIG['video_time']),ZoneInfo(c['timezone']))
                 chosen = [t for t in candidates if t > now + timedelta(minutes=15)
+                    and abs(t-video_slot) >= timedelta(hours=2)
                     and not any(abs(t-b) < timedelta(hours=2) for b in busy)]
                 if not chosen:
                     fallback = [datetime.combine(day,time.fromisoformat(t),ZoneInfo(c['timezone']))
-                                for t in ('15:00','17:00','12:00','10:00','08:00')]
+                                for t in ('12:00','15:00','17:00','10:00','08:00')]
                     chosen = [t for t in fallback if t > now + timedelta(minutes=15)
+                              and abs(t-video_slot) >= timedelta(hours=2)
                               and not any(abs(t-b) < timedelta(hours=2) for b in busy)]
                 if chosen:
                     dues[service] = min(chosen).astimezone(timezone.utc).isoformat()

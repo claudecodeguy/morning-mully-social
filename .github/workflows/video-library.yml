@@ -41,12 +41,15 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git fetch origin main
-          git rebase origin/main
           git add data/videos.csv data/memes.csv data/statistics.csv data/asset_audit.csv
-          git add -A images assets/quarantine
+          git add -A images
+          if [ -d assets/quarantine ]; then
+            git add -A assets/quarantine
+          fi
           if ! git diff --cached --quiet; then
             git commit -m 'Register and validate uploaded social media [skip ci]'
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4

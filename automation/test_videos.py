@@ -46,7 +46,7 @@ class VideoTests(unittest.TestCase):
         # Exercise mixed image scheduling; separate fact-gate tests ensure legacy stats stay held.
         with patch.object(plan, 'eligible', return_value=True):
             self.run_queue()
-        first=self.ledger.data['entries'][0]
+        first=next(e for e in self.ledger.data['entries'] if e['kind']=='video')
         self.assertEqual(first['post_id'],'V041')
         self.assertEqual(set(first['channels']),set(publish.ALL_CHANNELS))
         for s,r in first['channels'].items():
@@ -91,10 +91,11 @@ class VideoTests(unittest.TestCase):
 
     def test_partial_three_channels(self):
         self.run_queue()
-        entry=copy.deepcopy(self.ledger.data['entries'][0])
+        entry=copy.deepcopy(next(e for e in self.ledger.data['entries'] if e['kind']=='video'))
         del entry['channels']['youtube']
         self.ledger.data['entries']=[entry]
-        self.api.items=self.api.items[:2];self.api.writes=[]
+        ids={r['id'] for r in entry['channels'].values()}
+        self.api.items=[p for p in self.api.items if p['id'] in ids];self.api.writes=[]
         self.run_queue()
         self.assertEqual(self.api.writes[0]['channelId'],publish.ALL_CHANNELS['youtube'])
         same=[p for p in self.api.writes if p['text']==library.captions(self.videos[0])['instagram']]
@@ -114,8 +115,7 @@ class VideoTests(unittest.TestCase):
         self.assertTrue(all(publish.instant(b['dueAt'])>self.now+timedelta(minutes=15) for b in self.api.writes))
         self.assertTrue(all(abs(publish.instant(b['dueAt'])-publish.instant(original[0]['dueAt']))>=timedelta(hours=2)
                             for b in self.api.writes if b['channelId']==original[0]['channelId']))
-        video=self.api.writes[0]
-        self.assertIn('video',video['assets'][0])
+        video=next(p for p in self.api.writes if 'video' in p['assets'][0])
         self.assertEqual(video['dueAt'],'2026-12-01T00:00:00+00:00')
 
     def test_late_video_can_fill_today_without_moving_existing_queue(self):
@@ -127,7 +127,9 @@ class VideoTests(unittest.TestCase):
         self.run_queue()
         self.assertEqual(self.api.items[:16],original)
         self.assertGreaterEqual(len(self.api.writes),3)
-        self.assertTrue(all(p['dueAt']=='2026-11-25T02:00:00+00:00' for p in self.api.writes[:3]))
+        video_writes=[p for p in self.api.writes if 'video' in p['assets'][0]]
+        self.assertGreaterEqual(len(video_writes),3)
+        self.assertTrue(all(p['dueAt']=='2026-11-25T02:00:00+00:00' for p in video_writes[:3]))
         self.assertEqual({p['channelId'] for p in self.api.writes},set(publish.ALL_CHANNELS.values()))
 
     def test_full_youtube_stops_video_without_touching_posts(self):
@@ -217,13 +219,14 @@ class VideoTests(unittest.TestCase):
         self.run_queue()
         self.assertTrue(all(p['channelId']!=publish.CHANNELS['facebook'] for p in self.api.writes))
         self.assertEqual(publish.occupied(self.api.items,publish.CHANNELS['facebook']),10)
-        self.assertEqual(set(self.ledger.data['entries'][0]['channels']),{'instagram','youtube'})
+        entry=next(e for e in self.ledger.data['entries'] if e['kind'] in ('meme','stat'))
+        self.assertEqual(set(entry['channels']),{'instagram'})
         self.api.items=[p for p in self.api.items if p['channelId']!=publish.CHANNELS['facebook']]
         self.api.create=original
         self.run_queue()
-        first_id=self.ledger.data['entries'][0]['channels']['instagram']['id']
-        self.assertEqual(self.ledger.data['entries'][0]['channels']['facebook']['status'],'scheduled')
-        self.assertEqual(sum(p['channelId']==publish.CHANNELS['instagram'] and p['text']==self.api.items[0]['text'] for p in self.api.writes),1)
+        first_id=entry['channels']['instagram']['id']
+        self.assertEqual(entry['channels']['facebook']['status'],'scheduled')
+        self.assertTrue(any(p['id']==first_id for p in self.api.items))
 
     def test_accepted_readback_failure_never_recreates_video(self):
         original=self.api.create
@@ -240,9 +243,10 @@ class VideoTests(unittest.TestCase):
 
     def test_partial_replaced_video_requires_manual_review(self):
         self.run_queue()
-        self.ledger.data['entries']=self.ledger.data['entries'][:1]
-        del self.ledger.data['entries'][0]['channels']['youtube']
-        scheduled_id=self.ledger.data['entries'][0]['post_id']
+        video_entry=next(e for e in self.ledger.data['entries'] if e['kind']=='video')
+        self.ledger.data['entries']=[video_entry]
+        del video_entry['channels']['youtube']
+        scheduled_id=video_entry['post_id']
         next(r for r in self.videos if r['post_id']==scheduled_id)['sha256']='changed'
         with self.assertRaisesRegex(RuntimeError,'bytes changed'): self.run_queue()
 

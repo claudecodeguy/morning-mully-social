@@ -1894,7 +1894,46 @@
           "scheduled_at": "2026-12-01T02:01:33.990420+00:00"
         }
       }
+    },
+    {
+      "post_id": "V041",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-02T00:00:00+00:00",
+        "facebook": "2026-12-02T02:00:00+00:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Three mulligans for him. One foot wedge for me. Suddenly we\u2019re discussing the rules. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-02T02:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/MM_Nov26_03_Mulligan_Hypocrite.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "a353c00e8eed6e28141b82e1c034fb02bb02a265aac0d7c1b41ce6ad910eb3cb",
+      "content_test": true
     }
   ],
-  "video_schedule_after": "2026-12-09T00:51:00+00:00"
+  "video_schedule_after": "2026-12-09T00:51:00+00:00",
+  "content_test_dates": [
+    "2026-12-01"
+  ]
 }

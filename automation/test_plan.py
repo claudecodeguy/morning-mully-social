@@ -32,6 +32,13 @@ class SchedulerTests(unittest.TestCase):
         ids = [x["post_id"] for x in items if x["type"] == "stat" and x["status"] == "READY_FOR_REVIEW"]
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_dated_source_is_not_an_independent_fact_check(self):
+        row = next(x for x in plan.rows("statistics.csv") if x["post_id"] == "S001")
+        self.assertFalse(plan.statistic_is_source_checked(row))
+        row.update(fact_check_status="VERIFIED", fact_check_date="2026-11-29",
+                   fact_check_note="Claim matched against the cited official championship record.")
+        self.assertTrue(plan.statistic_is_source_checked(row))
+
     def test_old_newsletter_not_reused(self):
         issue = [{"title": "Old issue", "link": "https://example.com/old",
                   "published": datetime(2026, 11, 12, 12, tzinfo=timezone.utc)}]

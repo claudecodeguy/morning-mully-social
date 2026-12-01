@@ -109,7 +109,9 @@ class VideoTests(unittest.TestCase):
         self.api.items=copy.deepcopy(original)
         self.run_queue()
         self.assertEqual(self.api.items[0],original[0])
-        self.assertTrue(all(publish.instant(b['dueAt'])>publish.instant(original[0]['dueAt']) for b in self.api.writes if 'image' in b['assets'][0]))
+        self.assertTrue(all(publish.instant(b['dueAt'])>self.now+timedelta(minutes=15) for b in self.api.writes))
+        self.assertTrue(all(abs(publish.instant(b['dueAt'])-publish.instant(original[0]['dueAt']))>=timedelta(hours=2)
+                            for b in self.api.writes if b['channelId']==original[0]['channelId']))
         video=self.api.writes[0]
         self.assertIn('video',video['assets'][0])
         self.assertEqual(video['dueAt'],'2026-12-01T00:00:00+00:00')

@@ -119,6 +119,8 @@ def refill(api, ledger, images, videos, now, live=False):
             test_dates.update(publish.instant(t).astimezone(tz).date().isoformat() for t in item['due'].values())
     ledger.data['content_test_dates'] = sorted(test_dates)
     log = []
+    if len(test_dates) >= test_days:
+        log.append('14-day content test complete; continuing regular rolling queue.')
 
     def services(entry):
         if entry['kind'] == 'video' and int(entry.get('slot', 1)) == 2:
@@ -201,9 +203,6 @@ def refill(api, ledger, images, videos, now, live=False):
     for video_pass in (True, False):
         for n in range(15):
             day = now.astimezone(tz).date() + timedelta(days=n)
-            if len(test_dates) >= test_days:
-                log.append('14-day content test complete; no new test posts added.')
-                break
             if video_pass:
                 if n > int(plan.CONFIG.get('video_queue_days',3)):
                     continue
@@ -229,13 +228,15 @@ def refill(api, ledger, images, videos, now, live=False):
                     row = banks['video'][0]
                     if any(e.get('sha256') == row['sha256'] for e in ledger.data['entries']):
                         raise RuntimeError('Video bytes already used; renamed duplicate blocked')
+                    is_test_day = day.isoformat() in test_dates or len(test_dates) < test_days
                     entry = {'post_id':row['post_id'],'kind':'video','slot':slot,'due':due_map,
-                             'channels':{},'sha256':row['sha256'],'content_test':True}
+                             'channels':{},'sha256':row['sha256'],'content_test':is_test_day}
                     ledger.data['entries'].append(entry)
                     occupied_slots.add(slot)
                     banks['video'].pop(0)
-                    test_dates.add(day.isoformat())
-                    ledger.data['content_test_dates'] = sorted(test_dates)
+                    if is_test_day:
+                        test_dates.add(day.isoformat())
+                        ledger.data['content_test_dates'] = sorted(test_dates)
                     send(entry)
                 continue
 
@@ -276,11 +277,13 @@ def refill(api, ledger, images, videos, now, live=False):
                 log.append(f'{day} image CAPACITY: waiting for queue space on both channels')
                 continue
             row = banks[image_kind][0]
+            is_test_day = day.isoformat() in test_dates or len(test_dates) < test_days
             entry = {'post_id':row['post_id'],'kind':image_kind,'due':dues,'channels':{},
-                     'content_test':True}
+                     'content_test':is_test_day}
             ledger.data['entries'].append(entry)
             banks[image_kind].pop(0)
-            test_dates.add(day.isoformat())
-            ledger.data['content_test_dates'] = sorted(test_dates)
+            if is_test_day:
+                test_dates.add(day.isoformat())
+                ledger.data['content_test_dates'] = sorted(test_dates)
             send(entry)
     return log

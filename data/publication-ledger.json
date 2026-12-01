@@ -1649,7 +1649,7 @@
       "kind": "video",
       "due": {
         "instagram": "2026-12-02T17:00:00.000Z",
-        "facebook": "2026-12-03T00:00:00+00:00",
+        "facebook": "2026-12-02T15:00:00.000Z",
         "youtube": "2026-12-03T00:00:00+00:00"
       },
       "channels": {
@@ -1688,7 +1688,7 @@
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-03T00:00:00+00:00",
+            "dueAt": "2026-12-02T15:00:00.000Z",
             "assets": [
               {
                 "video": {
@@ -1741,8 +1741,8 @@
       "post_id": "V009",
       "kind": "video",
       "due": {
-        "instagram": "2026-12-04T00:00:00+00:00",
-        "facebook": "2026-12-04T00:00:00+00:00",
+        "instagram": "2026-12-03T17:00:00.000Z",
+        "facebook": "2026-12-03T15:00:00.000Z",
         "youtube": "2026-12-04T00:00:00+00:00"
       },
       "channels": {
@@ -1755,7 +1755,7 @@
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-04T00:00:00+00:00",
+            "dueAt": "2026-12-03T17:00:00.000Z",
             "assets": [
               {
                 "video": {
@@ -1781,7 +1781,7 @@
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-04T00:00:00+00:00",
+            "dueAt": "2026-12-03T15:00:00.000Z",
             "assets": [
               {
                 "video": {
@@ -1834,7 +1834,7 @@
       "post_id": "S008",
       "kind": "stat",
       "due": {
-        "instagram": "2026-12-10T15:04:00+00:00",
+        "instagram": "2026-12-10T20:00:00.000Z",
         "facebook": "2026-12-10T20:00:00.000Z"
       },
       "channels": {
@@ -1846,7 +1846,7 @@
             "text": "Seven years without a missed cut. Tiger Woods made 142 consecutive PGA TOUR cuts from 1998 to 2005, a record that still looks less believable with time. Winning gets the headlines. Avoiding one bad week for that long is its own form of greatness. Free Morning Mully newsletter in bio.\n\n#TigerWoods #PGATour #GolfRecords #GolfHistory #Golf",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-10T15:04:00+00:00",
+            "dueAt": "2026-12-10T20:00:00.000Z",
             "assets": [
               {
                 "image": {

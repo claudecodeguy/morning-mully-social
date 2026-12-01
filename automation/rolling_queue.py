@@ -164,7 +164,7 @@ def refill(api, ledger, images, videos, now, live=False):
                 continue
             if any(publish.matching(p,body) or (entry['kind'] == 'video' and p['channelId'] == cid
                    and any(a.get('source') == row['public_url'] for a in p.get('assets',[]))) for p in fresh):
-                raise RuntimeError('Unrecorded duplicate detected; reconcile before creating')
+                raise RuntimeError('Unrecorded duplicate detected for ' + row['post_id'] + '/' + service + '; reconcile before creating')
             log.append(f"{'SCHEDULE' if live else 'WOULD SCHEDULE'} {row['post_id']} {service} "
                        f"{publish.instant(due).astimezone(tz).isoformat()}")
             if live:

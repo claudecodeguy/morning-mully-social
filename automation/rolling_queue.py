@@ -94,13 +94,14 @@ def refill(api, ledger, images, videos, now, live=False):
         publish.reconcile(ledger, posts)
     elif any(r['status'] == 'pending' for e in ledger.data['entries'] for r in e['channels'].values()):
         raise RuntimeError('Uncertain intent; manual reconciliation required')
-    # Preserve the image backlog boundary; videos can fill earlier unused slots.
+    # Preserve the historical boundary as metadata, but place new posts into free
+    # slots around the existing queue instead of waiting behind its final date.
     boundary = ledger.data.get('video_schedule_after')
     if boundary is None:
         boundary = max([now] + [publish.instant(p['dueAt']) for p in posts
             if p.get('dueAt') and p['status'] != 'sent']).isoformat()
         ledger.data['video_schedule_after'] = boundary
-    floor = max(now + timedelta(minutes=15), publish.instant(boundary))
+    floor = now + timedelta(minutes=15)
     tz = ZoneInfo(plan.CONFIG['timezone'])
     rows = {r['post_id']:r for r in images + videos}
     used = {e['post_id'] for e in ledger.data['entries']}

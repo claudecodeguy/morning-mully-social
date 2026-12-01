@@ -25,7 +25,7 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(items[0]["type"], "meme")
         self.assertEqual(items[0]["status"], "READY_FOR_REVIEW")
         self.assertEqual(items[1]["post_id"], "S001")
-        self.assertEqual(items[1]["status"], "READY_FOR_REVIEW")
+        self.assertEqual(items[1]["status"], "FACT_CHECK_REQUIRED")
 
     def test_no_duplicate_stats_in_preview(self):
         items = plan.create_plan(date(2026, 11, 15), 15, [], "Offline test")

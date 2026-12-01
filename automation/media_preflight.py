@@ -16,7 +16,7 @@ from pathlib import Path
 import plan
 import video_library
 
-MAX_MP4_BYTES = 100 * 1024 * 1024
+MAX_MP4_BYTES = 100_000_000
 
 
 def faststart(path):

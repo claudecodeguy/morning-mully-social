@@ -108,9 +108,10 @@ def validate_state(state):
 def validate_library(remote=False):
     audit = {r['post_id']: r for r in plan.rows('asset_audit.csv')}
     records = plan.rows('memes.csv') + plan.rows('statistics.csv')
-    expected = {f'M{i:03}' for i in range(1, 32)} | {f'S{i:03}' for i in range(1, 31)}
-    if len(records) != 61 or {r['post_id'] for r in records} != expected or set(audit) != expected:
-        raise RuntimeError('Library IDs/counts do not match 31 memes and 30 statistics')
+    ids = {r['post_id'] for r in records}
+    if (not records or len(ids) != len(records) or len(audit) != len(plan.rows('asset_audit.csv'))
+            or set(audit) != ids):
+        raise RuntimeError('Content and asset audit IDs must be unique and match')
     paths = set()
     for row in records:
         a = audit[row['post_id']]
@@ -118,7 +119,8 @@ def validate_library(remote=False):
             raise RuntimeError('Image mapping mismatch: ' + row['post_id'])
         url = plan.image_url(row)
         data = (plan.ROOT / row['image_path']).read_bytes()
-        if hashlib.sha256(data).hexdigest() != a['sha256'] or not data.startswith(b'\xff\xd8'):
+        if hashlib.sha256(data).hexdigest() != a['sha256'] or not (
+                data.startswith(b'\xff\xd8') or data.startswith(b'\x89PNG\r\n\x1a\n')):
             raise RuntimeError('Image checksum/format mismatch: ' + row['post_id'])
         if row['image_path'] in paths or not row['instagram_caption'] or not row['alt_text']:
             raise RuntimeError('Duplicate path or missing content: ' + row['post_id'])
@@ -131,7 +133,8 @@ def validate_library(remote=False):
             with urllib.request.urlopen(url, timeout=30) as response:
                 if hashlib.sha256(response.read()).hexdigest() != a['sha256']:
                     raise RuntimeError('Hosted image mismatch: ' + row['post_id'])
-    if paths != {p.relative_to(plan.ROOT).as_posix() for p in (plan.ROOT / 'images').rglob('*.jpg')}:
+    if paths != {p.relative_to(plan.ROOT).as_posix() for p in (plan.ROOT / 'images').rglob('*')
+                  if p.is_file() and p.suffix.lower() in {'.jpg', '.jpeg', '.png'}}:
         raise RuntimeError('Unmapped image files')
     return records
 
@@ -279,7 +282,7 @@ def main():
     if args.live and args.video_preview:
         raise RuntimeError('--video-preview cannot be combined with --live')
     records = validate_library(args.remote_images or args.live)
-    print('Verified 61 records, file mappings, JPEG signatures and SHA256 checksums.')
+    print(f'Verified {len(records)} image records, mappings, image signatures and SHA256 checksums.')
     if args.live or args.connected:
         api = Buffer(os.environ.get('BUFFER_API_KEY'))
         ledger = Ledger() if args.live else type('PreviewLedger', (), {

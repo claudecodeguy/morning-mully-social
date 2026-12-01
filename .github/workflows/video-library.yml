@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: morning-mully-video-library
+  group: morning-mully-media-catalog
   cancel-in-progress: false
 jobs:
   library:
@@ -39,6 +39,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git rebase origin/main
           git add data/videos.csv
           if ! git diff --cached --quiet; then
             git commit -m 'Discover or approve video library entries [skip ci]'

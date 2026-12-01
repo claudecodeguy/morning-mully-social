@@ -8,7 +8,7 @@ Uploading media to GitHub triggers the media intake workflow. No CSV edits or in
 
 - Unique videos receive stable V-series IDs, conservative captions and YouTube titles based on their names and folders. Supplied copy is retained. Valid videos are marked `APPROVED`; corrupt, incompatible and duplicate files are blocked.
 - Unique JPEG/PNG memes and statistics are registered with stable IDs. OCR supplies visible meme text when available; otherwise copy uses the filename. Valid assets are marked `APPROVED`.
-- New statistical images are held as `FACT_CHECK_REQUIRED` until an authoritative, dated source is recorded. Existing source-checked statistics retain their status.
+- Statistics are owner-approved for intake, but publishing requires an independent fact-check record: `fact_check_status=VERIFIED`, a check date, a note describing the claim comparison, and an authoritative HTTPS source. A dated source URL by itself is not verification. Legacy statistics without that record are set to `FACT_CHECK_REQUIRED` and cannot enter the queue.
 - Invalid image files and byte-for-byte duplicates are moved to `assets/quarantine/images`; existing catalog records and history are retained.
 
 ## Publishing plan

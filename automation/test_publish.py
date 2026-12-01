@@ -48,7 +48,9 @@ class PublishingTests(unittest.TestCase):
             return publish.refill(self.api, self.ledger, self.records, self.now, live)
 
     def test_newsletter_capacity_is_reserved(self):
-        with patch.dict(plan.CONFIG, {"evergreen_queue_target": 9}):
+        # Capacity behavior is independent of whether real statistics have cleared the fact gate.
+        with patch.object(plan, 'eligible', return_value=True), patch.dict(
+                plan.CONFIG, {"evergreen_queue_target": 9}):
             publish.refill(self.api, self.ledger, self.records, self.now, True)
         self.assertEqual(len(self.api.writes), 18)
 

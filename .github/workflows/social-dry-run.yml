@@ -1,6 +1,8 @@
 name: Morning Mully - Social content dry run
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       start_date:

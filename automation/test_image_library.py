@@ -71,6 +71,20 @@ class ImageIntakeTests(unittest.TestCase):
         self.assertEqual(stat['publish_status'],'FACT_CHECK_REQUIRED')
         self.assertFalse(plan.eligible(stat))
 
+    def test_backfills_existing_owner_approval_without_changing_copy(self):
+        memes=plan.rows('memes.csv')
+        audit=plan.rows('asset_audit.csv')
+        memes[0]['approval_status']='NEEDS_REVIEW'
+        memes[0]['instagram_caption']='Keep this caption'
+        next(row for row in audit if row['post_id']=='M001')['approval_status']='NEEDS_REVIEW'
+        self.write_rows(self.root/'data/memes.csv',list(memes[0]),memes)
+        self.write_rows(self.root/'data/asset_audit.csv',list(audit[0]),audit)
+        image_library.sync()
+        row=plan.rows('memes.csv')[0]
+        self.assertEqual(row['approval_status'],'APPROVED')
+        self.assertEqual(row['instagram_caption'],'Keep this caption')
+        self.assertEqual(next(r for r in plan.rows('asset_audit.csv') if r['post_id']=='M001')['approval_status'],'APPROVED')
+
     def test_quarantines_corrupt_and_duplicate_files(self):
         (self.root/'images/memes/corrupt.jpg').write_bytes(b'not an image')
         original=(self.root/'images/memes/M001.jpg').read_bytes()

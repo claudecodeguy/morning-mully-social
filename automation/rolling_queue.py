@@ -106,7 +106,10 @@ def refill(api, ledger, images, videos, now, live=False):
     used = {e['post_id'] for e in ledger.data['entries']}
     banks = {kind:[r for r in images if r['content_type'] == kind and plan.eligible(r)
                          and r['post_id'] not in used] for kind in ('meme','stat')}
-    banks['video'] = [r for r in videos if r['approval_status'] == 'APPROVED' and not r.get('duplicate_of') and r['post_id'] not in used]
+    existing_video_urls = {url for post in posts for url in publish.asset_urls(post)}
+    banks['video'] = [r for r in videos if r['approval_status'] == 'APPROVED'
+                      and not r.get('duplicate_of') and r['post_id'] not in used
+                      and r['public_url'] not in existing_video_urls]
     priorities = {pid:index for index,pid in enumerate(plan.CONFIG.get('video_priority', []))}
     banks['video'].sort(key=lambda row:(priorities.get(row['post_id'],len(priorities)),int(row['post_id'][1:])))
     test_dates = set(ledger.data.get('content_test_dates', []))

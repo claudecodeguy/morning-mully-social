@@ -96,66 +96,65 @@ def sync():
     added_audit = []
     blocked = []
     root = plan.ROOT / 'images'
-    for path in sorted(root.rglob('*')):
+    managed_roots = [root / 'memes', root / 'statistics']
+    candidates = sorted(path for folder in managed_roots if folder.exists()
+                        for path in folder.rglob('*'))
+    for path in candidates:
         if not path.is_file() or path.name == '.DS_Store':
             continue
         relative = path.relative_to(plan.ROOT).as_posix()
         if relative in known_paths:
             continue
         parts = path.relative_to(root).parts
-        kind = 'meme' if parts and parts[0] == 'memes' else 'stat' if parts and parts[0] == 'statistics' else ''
-        if not kind:
-            quarantine(path, 'unrecognized image category')
-            blocked.append(relative)
-            continue
+        kind = 'meme' if parts and parts[0] == 'memes' else 'stat'
         if path.is_symlink() or path.suffix.lower() not in SUPPORTED:
             quarantine(path, 'unsupported or unsafe image type')
             blocked.append(relative)
             continue
-            try:
-                with Image.open(path) as image:
-                    width, height = image.size
-                    fmt = image.format
-                    frames = getattr(image, 'n_frames', 1)
-                    image.verify()
-                if fmt not in ('JPEG', 'PNG') or frames != 1:
-                    raise ValueError('unsupported/animated image')
-                if not 0.8 <= width / height <= 1.91:
-                    raise ValueError('aspect ratio outside feed range')
-            except (UnidentifiedImageError, OSError, ValueError) as exc:
-                quarantine(path, str(exc) or 'corrupt image')
-                blocked.append(relative)
-                continue
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            if digest in known_hashes:
-                quarantine(path, 'duplicate image bytes')
-                blocked.append(relative)
-                continue
-            visible = ocr(path)
-            title = title_for(path, visible)
-            ig, fb, tags, alt = captions(kind, title, visible)
-            prefix = 'M' if kind == 'meme' else 'S'
-            pid = f'{prefix}{next_id[kind]:03}'
-            next_id[kind] += 1
-            row = dict.fromkeys(headers[kind], '')
-            row.update(post_id=pid, content_type=kind, image_path=relative,
-                       source_image_filename=path.name, original_zip_filename=path.name,
-                       title=title, instagram_caption=ig, facebook_caption=fb,
-                       hashtags=tags, alt_text=alt, source_name='Automatic image intake',
-                       approval_status='APPROVED',
-                       publish_status='UNPUBLISHED' if kind == 'meme' else 'FACT_CHECK_REQUIRED',
-                       notes='Auto-approved. ' + ('Statistic held until an authoritative source verifies the claim.'
-                                                  if kind == 'stat' else 'Caption uses visible image text or filename only.'))
-            added[kind].append(row)
-            audit_row = dict.fromkeys(audit_fields, '')
-            audit_row.update(post_id=pid, type=kind, source_filename=path.name,
-                actual_zip_filename=path.name, image_path=relative, width=width, height=height,
-                aspect=round(width/height,4), file_kb=round(path.stat().st_size/1024,1),
-                sha256=digest, approval_status='APPROVED')
-            added_audit.append(audit_row)
-            known_paths.add(relative); known_hashes.add(digest)
-            print(f'APPROVED {pid} {relative}' +
-                  ('; FACT_CHECK_REQUIRED' if kind == 'stat' else ''))
+        try:
+            with Image.open(path) as image:
+                width, height = image.size
+                fmt = image.format
+                frames = getattr(image, 'n_frames', 1)
+                image.verify()
+            if fmt not in ('JPEG', 'PNG') or frames != 1:
+                raise ValueError('unsupported/animated image')
+            if not 0.8 <= width / height <= 1.91:
+                raise ValueError('aspect ratio outside feed range')
+        except (UnidentifiedImageError, OSError, ValueError) as exc:
+            quarantine(path, str(exc) or 'corrupt image')
+            blocked.append(relative)
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest in known_hashes:
+            quarantine(path, 'duplicate image bytes')
+            blocked.append(relative)
+            continue
+        visible = ocr(path)
+        title = title_for(path, visible)
+        ig, fb, tags, alt = captions(kind, title, visible)
+        prefix = 'M' if kind == 'meme' else 'S'
+        pid = f'{prefix}{next_id[kind]:03}'
+        next_id[kind] += 1
+        row = dict.fromkeys(headers[kind], '')
+        row.update(post_id=pid, content_type=kind, image_path=relative,
+                   source_image_filename=path.name, original_zip_filename=path.name,
+                   title=title, instagram_caption=ig, facebook_caption=fb,
+                   hashtags=tags, alt_text=alt, source_name='Automatic image intake',
+                   approval_status='APPROVED',
+                   publish_status='UNPUBLISHED' if kind == 'meme' else 'FACT_CHECK_REQUIRED',
+                   notes='Auto-approved. ' + ('Statistic held until an authoritative source verifies the claim.'
+                                              if kind == 'stat' else 'Caption uses visible image text or filename only.'))
+        added[kind].append(row)
+        audit_row = dict.fromkeys(audit_fields, '')
+        audit_row.update(post_id=pid, type=kind, source_filename=path.name,
+            actual_zip_filename=path.name, image_path=relative, width=width, height=height,
+            aspect=round(width/height,4), file_kb=round(path.stat().st_size/1024,1),
+            sha256=digest, approval_status='APPROVED')
+        added_audit.append(audit_row)
+        known_paths.add(relative); known_hashes.add(digest)
+        print(f'APPROVED {pid} {relative}' +
+              ('; FACT_CHECK_REQUIRED' if kind == 'stat' else ''))
     # Commit the catalog transaction only after every discovered asset has been validated.
     backups = {path: path.read_bytes() for path in (meme_path, stat_path, audit_path)}
     try:

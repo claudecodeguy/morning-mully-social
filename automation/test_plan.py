@@ -16,7 +16,9 @@ class SchedulerTests(unittest.TestCase):
         self.assertGreaterEqual(len(stats), 30)
         self.assertEqual(sum(plan.eligible(x) for x in memes), len(memes))
         self.assertEqual(sum(plan.eligible(x) for x in stats),
-                         sum(plan.eligible(x) for x in stats))
+                         sum(x['approval_status'] == 'APPROVED'
+                             and x['publish_status'] == 'UNPUBLISHED'
+                             and plan.statistic_is_source_checked(x) for x in stats))
 
     def test_weekend_uses_approved_content(self):
         items = plan.create_plan(date(2026, 11, 14), 2, [], "Offline test")

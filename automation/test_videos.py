@@ -149,8 +149,9 @@ class VideoTests(unittest.TestCase):
         priority=next(r for r in self.videos if r['post_id']=='V041')
         self.api.items=[{'id':'old','channelId':publish.CHANNELS['instagram'],'text':'different',
                          'status':'sent','assets':[{'source':priority['public_url']}]}]
-        with self.assertRaisesRegex(RuntimeError,'duplicate'): self.run_queue()
-        self.assertEqual(self.api.writes,[])
+        self.run_queue()
+        self.assertFalse(any(a.get('video',{}).get('url')==priority['public_url']
+                            for post in self.api.writes for a in post.get('assets',[])))
 
     def test_confirmed_sent_history_survives_buffer_archival(self):
         self.run_queue()

@@ -50,9 +50,7 @@ class PriorityTests(unittest.TestCase):
                 entry['channels'][service]={'id':post['id'],'status':post['status'],'payload':body}
             ledger.data['entries'].append(entry)
         by_id={r['post_id']:r for r in images}
-        for pid,day,ig,fb in [('M001','2026-11-28','22:25','07:31'),('S001','2026-11-29','22:36','10:24'),
-                ('M002','2026-12-01','19:51','08:18'),('S002','2026-12-03','10:04','09:59'),
-                ('M003','2026-12-05','22:25','07:31'),('S003','2026-12-06','22:36','10:24'),
+        for pid,day,ig,fb in [('M001','2026-11-28','22:25','07:31'),('S002','2026-12-03','10:04','09:59'),
                 ('M004','2026-12-08','19:51','08:18')]:
             seed(by_id[pid],day,{'instagram':ig,'facebook':fb})
         for index,day,sent in [(0,'2026-11-28',False),(1,'2026-11-30',False),

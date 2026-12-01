@@ -111,11 +111,14 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(self.api.writes[0]['channelId'],publish.CHANNELS['facebook'])
         self.assertEqual(sum(b['text']==first['channels']['instagram']['payload']['text'] and b['channelId']==publish.CHANNELS['instagram'] for b in self.api.writes),0)
 
-    def test_preexisting_caption_blocks_duplicate(self):
-        body=publish.payload(self.records[0],'instagram','2026-11-14T17:00:00+00:00')
+    def test_preexisting_asset_is_skipped_without_stopping_refill(self):
+        row=self.records[0]
+        body=publish.payload(row,'instagram','2026-11-14T17:00:00+00:00')
         self.api.items=[{**body,'id':'external','status':'sent'}]
-        with self.assertRaisesRegex(RuntimeError,'matching caption'): self.run_refill()
-        self.assertEqual(self.api.writes,[])
+        self.run_refill()
+        source=plan.image_url(row)
+        self.assertFalse(any(source in publish.asset_urls(post) for post in self.api.writes))
+        self.assertTrue(self.api.writes)
 
     def test_channel_error_stops_refill(self):
         self.run_refill()

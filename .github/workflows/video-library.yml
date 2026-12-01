@@ -2,9 +2,9 @@ name: Morning Mully - Automatic media intake
 on:
   push:
     branches: [main]
-    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video_library.py', 'automation/image_library.py', 'automation/plan.py', 'automation/publish.py', 'automation/rolling_queue.py', 'automation/settings.json', '.github/workflows/video-library.yml']
+    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video_library.py', 'automation/media_preflight.py', 'automation/image_library.py', 'automation/plan.py', 'automation/publish.py', 'automation/rolling_queue.py', 'automation/settings.json', '.github/workflows/video-library.yml']
   pull_request:
-    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video*.py', 'automation/image_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', 'automation/test_*.py', '.github/workflows/video-library.yml']
+    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video*.py', 'automation/media_preflight.py', 'automation/image_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', 'automation/test_*.py', '.github/workflows/video-library.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg tesseract-ocr
           python3 -m pip install -r automation/requirements.txt
+      - name: Normalize unregistered MP4s before assigning immutable video hashes
+        run: python3 automation/media_preflight.py normalize-new
       - name: Discover uploads, auto-approve, and validate
         run: |
           python3 automation/video_library.py sync
@@ -42,6 +44,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/videos.csv data/memes.csv data/statistics.csv data/asset_audit.csv
+          git add -u -- '*.mp4' videos/
           git add -A images
           if [ -d assets/quarantine ]; then
             git add -A assets/quarantine

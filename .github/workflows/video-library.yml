@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  # Serialize image/video catalog mutation jobs and avoid lost commits.
+  # Serialize catalog mutations and rerun validation on each reviewed media update.
   group: morning-mully-media-catalog
   cancel-in-progress: false
 jobs:

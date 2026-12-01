@@ -3,7 +3,8 @@ import hashlib
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).parent))
@@ -55,11 +56,11 @@ class VideoTests(unittest.TestCase):
             self.assertEqual(b['schedulingType'],'automatic')
             self.assertIn('video',b['assets'][0])
             self.assertEqual(b['dueAt'],'2026-12-01T00:00:00+00:00')
-        video_dates=[e['due']['youtube'][:10] for e in self.ledger.data['entries']
-                     if e['kind']=='video' and int(e.get('slot',1))==1]
+        video_dates=[publish.instant(e['due']['youtube']).astimezone(ZoneInfo('America/Toronto')).date().isoformat()
+                     for e in self.ledger.data['entries'] if e['kind']=='video' and int(e.get('slot',1))==1]
         self.assertTrue(all('youtube' not in e['due'] for e in self.ledger.data['entries']
                             if e['kind']=='video' and int(e.get('slot',1))==2))
-        self.assertEqual(video_dates[:3],['2026-12-01','2026-12-02','2026-12-03'])
+        self.assertEqual(video_dates[:3],['2026-11-30','2026-12-01','2026-12-02'])
         for s,cid in publish.ALL_CHANNELS.items():
             self.assertLessEqual(publish.occupied(self.api.items,cid),10)
         image_kinds=[e['kind'] for e in self.ledger.data['entries'] if e['kind']!='video']
@@ -200,12 +201,25 @@ class VideoTests(unittest.TestCase):
         with patch.dict('os.environ',{'PUBLISHING_ENABLED':'true','GITHUB_REF':'refs/heads/main'},clear=True),patch.object(sys,'argv',['publish.py','--live','--video-preview']):
             with self.assertRaisesRegex(RuntimeError,'cannot be combined'): publish.main()
 
+    def test_platform_schedule_effective_december_two(self):
+        now = datetime(2026,12,1,18,tzinfo=timezone.utc)
+        with patch.object(rolling_queue,'newsletter_deadline',return_value=datetime(2026,12,5,16,tzinfo=timezone.utc)):
+            old,_ = rolling_queue.video_slots(date(2026,12,1),now,[],publish.ALL_CHANNELS,slot=1)
+            primary,_ = rolling_queue.video_slots(date(2026,12,2),now,[],publish.ALL_CHANNELS,slot=1)
+            secondary,_ = rolling_queue.video_slots(date(2026,12,2),now,[],publish.CHANNELS,slot=2)
+        self.assertEqual(set(old.values()),{'2026-12-02T00:00:00+00:00'})
+        self.assertEqual(primary,{'instagram':'2026-12-02T17:00:00+00:00',
+                                  'facebook':'2026-12-02T15:00:00+00:00',
+                                  'youtube':'2026-12-02T23:00:00+00:00'})
+        self.assertEqual(secondary,{'instagram':'2026-12-03T00:00:00+00:00',
+                                    'facebook':'2026-12-03T00:00:00+00:00'})
+
     def test_toronto_dst(self):
         self.now=datetime(2027,3,13,12,tzinfo=timezone.utc)
         self.run_queue()
         dates=[e['due']['youtube'] for e in self.ledger.data['entries']
                if e['kind']=='video' and int(e.get('slot',1))==1]
-        self.assertEqual(dates[:2],['2027-03-14T00:00:00+00:00','2027-03-14T23:00:00+00:00'])
+        self.assertEqual(dates[:2],['2027-03-13T23:00:00+00:00','2027-03-14T22:00:00+00:00'])
 
     def test_capacity_race_retains_partial_without_overfilling(self):
         original=self.api.create
@@ -295,12 +309,16 @@ class VideoTests(unittest.TestCase):
             second=next(e for e in entries if int(e.get('slot',1))==2)
             self.assertEqual(set(first['channels']),set(publish.ALL_CHANNELS))
             self.assertEqual(set(second['channels']),set(publish.CHANNELS))
-            for due in first['due'].values():
+            for service,due in first['due'].items():
                 local=publish.instant(due).astimezone(ZoneInfo('America/Toronto'))
-                self.assertEqual((local.hour,local.minute),(19,0))
-            for due in second['due'].values():
+                expected={'facebook':(10,0),'instagram':(12,0),'youtube':(18,0)}[service] if day.isoformat() >= '2026-12-02' else (19,0)
+                self.assertEqual((local.hour,local.minute),expected)
+            for service,due in second['due'].items():
                 local=publish.instant(due).astimezone(ZoneInfo('America/Toronto'))
-                self.assertGreaterEqual(abs(local.hour-19),2)
+                if day.isoformat() >= '2026-12-02':
+                    self.assertEqual((local.hour,local.minute),(19,0))
+                else:
+                    self.assertGreaterEqual(abs(local.hour-19),2)
 
     def test_new_image_slot_avoids_daily_video_even_when_held(self):
         for row in self.videos: row['approval_status']='NEEDS_REVIEW'

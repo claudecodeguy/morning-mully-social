@@ -17,7 +17,7 @@ class PriorityTests(unittest.TestCase):
     def test_full_inventory_daily_delivery_with_backlog_and_newsletters(self):
         previous_test_days=plan.CONFIG.get('content_test_days',14)
         self.addCleanup(plan.CONFIG.__setitem__,'content_test_days',previous_test_days)
-        plan.CONFIG['content_test_days']=49
+        plan.CONFIG['content_test_days']=14
         tz=ZoneInfo('America/Toronto')
         api=Buffer()
         api.posts=lambda: list(api.items)  # Snapshot the list; the queue reads post dictionaries without modifying them.

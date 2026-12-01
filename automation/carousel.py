@@ -187,7 +187,8 @@ def deliver(api, history, data, urls, now, draft=False):
             if status not in expected:
                 raise RuntimeError("Carousel did not reach the expected Buffer state: " + service)
             continue
-        body = {"channelId": cid, **({"saveToDraft": True} if draft else timing), "text": caption_payload(data, service),
+        draft_fields = {"saveToDraft": True, "mode": "addToQueue", "schedulingType": "automatic"}
+        body = {"channelId": cid, **(draft_fields if draft else timing), "text": caption_payload(data, service),
                 "assets": [{"image": {"url": url}} for url in urls],
                 "metadata": {service: {"type": "post", **({"shouldShareToFeed": True} if service == "instagram" else {})}}}
         if any(publish.matching(p, body) for p in posts):

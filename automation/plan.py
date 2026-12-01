@@ -125,6 +125,9 @@ def preview_asset(row, kind, day):
         "approval_status": row.get("approval_status"),
     }
     if not eligible(row):
+        if kind == "stat" and row.get("approval_status") in APPROVED and row.get("publish_status") != "BLOCKED":
+            return item | {"status": "FACT_CHECK_REQUIRED",
+                           "reason": "Statistic is owner-approved, but its claim lacks an explicit fact-check record."}
         return item | {"status": "BLOCKED_APPROVAL", "reason": "This asset is not approved for automatic publishing."}
     try:
         item["image_url"] = image_url(row)

@@ -226,7 +226,7 @@ def validate(remote=False):
         data = path.read_bytes()
         invalid_container = len(data) < 8 or data[4:8] != b'ftyp'
         if r['public_url'] != url or hashlib.sha256(data).hexdigest() != r['sha256'] or (
-                invalid_container and r.get('approval_status') != 'BLOCKED'):
+                invalid_container and r.get('approval_status') not in ('BLOCKED','NEEDS_REVIEW')):
             raise ValueError('Video mapping/checksum/MP4 mismatch: ' + r['post_id'])
         if r['approval_status'] == 'APPROVED':
             if any(not r[f].strip() for f in ['instagram_caption','facebook_caption','youtube_title','youtube_description']):
@@ -249,6 +249,9 @@ def probe():
     paths = files()
     changed = False
     for row in records:
+        if row.get('duplicate_of'):
+            print('BLOCKED', row['post_id'], row['filename'], 'duplicate of ' + row['duplicate_of'])
+            continue
         if row.get('approval_status') == 'BLOCKED':
             print('BLOCKED', row['post_id'], row['filename'], row.get('review_notes',''))
             continue

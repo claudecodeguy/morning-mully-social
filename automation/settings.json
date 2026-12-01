@@ -25,7 +25,7 @@
     "Sunday": "video"
   },
   "video_time": "19:00",
-  "video_queue_days": 3,
+  "video_queue_days": 2,
   "video_posts_per_day": {
     "instagram": 2,
     "facebook": 2,

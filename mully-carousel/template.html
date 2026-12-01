@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!--
+  Morning Mully carousel template. Do not change the look.
+  render.py loads this file, sets window.MM_DATA to the slide JSON, calls renderSlides(),
+  then screenshots #s1 to #s6 at 1080x1440 (3:4).
+  Text supports **bold** only. Everything else is plain text (HTML is escaped).
+-->
+<style>
+@font-face{font-family:"Bricolage";src:url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");font-weight:200 800;}
+@font-face{font-family:"DM Sans";src:url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-style:normal;}
+@font-face{font-family:"DM Sans";src:url("fonts/dm-sans-latin-wght-italic.woff2") format("woff2");font-weight:100 1000;font-style:italic;}
+:root{--g:#1E5631;--gd:#123A20;--cream:#F6EFD9;--gold:#E2B330;--gold2:#B8902A;--lime:#9CC75A;--ink:#17301F;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:"DM Sans",sans-serif}
+.s{width:1080px;height:1440px;position:relative;overflow:hidden;margin:0 0 40px;padding:96px 88px;display:flex;flex-direction:column}
+.dark{background:var(--g);color:var(--cream)}
+.light{background:var(--cream);color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;font-family:"Bricolage";font-weight:800;font-size:30px;letter-spacing:3px}
+.light .top{color:var(--g)}
+.top .brand{display:flex;align-items:center;gap:16px}
+.top .n{font-family:"DM Sans";font-weight:700;font-size:26px;letter-spacing:1px;opacity:.7}
+.logo{width:46px;height:46px}
+.dark .logo{color:var(--gold)} .light .logo{color:var(--g)}
+.kick{display:inline-block;align-self:flex-start;background:var(--gold);color:var(--gd);font-family:"Bricolage";font-weight:800;font-size:30px;letter-spacing:2px;padding:12px 26px;border-radius:999px;margin-top:76px;text-transform:uppercase}
+h1{font-family:"Bricolage";font-weight:800;line-height:1.02;letter-spacing:-1.5px}
+.light h1.hl{color:var(--g)}
+.body{font-size:38px;line-height:1.38;font-weight:500}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:30px;gap:30px}
+.swipe{display:inline-flex;flex:0 0 64px;width:64px;height:64px;border-radius:50%;align-items:center;justify-content:center;font-size:36px;background:var(--gold);color:var(--gd)}
+.mike{border-radius:28px;padding:32px 38px}
+.dark .mike{background:var(--gd)}
+.light .mike{background:#fff;border:3px solid var(--g)}
+.mike .tag{font-family:"Bricolage";font-weight:800;font-size:26px;letter-spacing:2px;color:var(--gold2);margin-bottom:10px}
+.dark .mike .tag{color:var(--gold)}
+.mike p{font-size:36px;line-height:1.35;font-weight:600}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:30px}
+ul.pts li{display:flex;gap:24px;font-size:38px;line-height:1.32;font-weight:500}
+ul.pts li b{font-weight:800}
+ul.pts li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--gold);margin-top:14px}
+.deal{background:#fff;border:3px solid var(--g);border-radius:30px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px;color:var(--ink)}
+.deal h3{font-family:"Bricolage";font-weight:800;font-size:44px;line-height:1.05;color:var(--g)}
+.deal p{font-size:30px;line-height:1.3;margin-top:10px;font-weight:500}
+.price{text-align:right;flex:0 0 auto}
+.price .now{font-family:"Bricolage";font-weight:800;font-size:72px;color:var(--g);line-height:1}
+.price .was{font-size:30px;text-decoration:line-through;opacity:.55;font-weight:600;margin-top:6px}
+.badge{background:var(--gold);color:var(--gd);font-family:"Bricolage";font-weight:800;font-size:26px;padding:6px 16px;border-radius:10px;display:inline-block;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase}
+.deco{position:absolute;z-index:0}
+.s > :not(.deco){position:relative;z-index:1}
+.cta-btn{background:var(--gold);color:var(--gd);font-family:"Bricolage";font-weight:800;font-size:46px;border-radius:999px;padding:30px 44px;text-align:center;align-self:flex-start}
+.small{font-size:24px;opacity:.6;font-weight:600}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 60 60">
+  <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+    <line x1="30" y1="4" x2="30" y2="11"/><line x1="12" y1="12" x2="17" y2="17"/><line x1="48" y1="12" x2="43" y2="17"/><line x1="5" y1="29" x2="12" y2="29"/><line x1="55" y1="29" x2="48" y2="29"/>
+  </g>
+  <circle cx="30" cy="31" r="12" fill="currentColor"/>
+  <path d="M25 43 h10 l-3 5 v8 h-4 v-8 z" fill="currentColor"/>
+</symbol></defs></svg>
+<div id="root"></div>
+<script>
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");}
+function topBar(n){return `<div class="top"><div class="brand"><svg class="logo"><use href="#logo"/></svg>MORNING MULLY</div><div class="n">${n}/6</div></div>`;}
+// Mike box sits at the bottom with at least 26px of space above it.
+// With no Mike line, the slide gets a small "full story" footer instead so the bottom isn't empty.
+function mikeBox(label,line,pad){
+  const spacer=`<div style="flex:1 0 26px"></div>`;
+  if(line) return spacer+`<div class="mike" style="${pad?"padding:"+pad:""}"><div class="tag">${esc(label)}</div><p>${md(line)}</p></div>`;
+  return spacer+`<div class="body" style="font-size:30px;font-weight:700;opacity:.8">Full story in the issue. Link in bio.</div>`;
+}
+function fit(el,min){ // shrink a headline until it fits its max lines
+  if(!el) return; const max=+el.dataset.maxh; let fs=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollHeight>max && fs>min){fs-=2; el.style.fontSize=fs+"px";}
+}
+function renderSlides(){
+  const d=window.MM_DATA, h=d.hook, st=d.story, q=d.quote, dl=d.deals, nb=d.number;
+  const bigSize = h.big.length<=3?320:(h.big.length<=5?230:160);
+  const nbSize = nb.big.length<=2?500:(nb.big.length<=4?340:220);
+  let out="";
+  // 1 HOOK
+  out+=`<section class="s dark" id="s1">
+    <svg class="deco" style="right:-170px;top:270px" width="620" height="620" viewBox="0 0 620 620"><circle cx="310" cy="310" r="300" fill="#2A6A3E"/><circle cx="310" cy="310" r="210" fill="#2F7444"/></svg>
+    ${topBar(1)}<div class="kick">${esc(h.label)}</div>
+    <h1 class="fit" data-maxh="300" style="font-size:66px;margin-top:46px;max-width:880px">${md(h.setup)}</h1>
+    <h1 style="font-size:${bigSize}px;color:var(--gold);letter-spacing:-8px;line-height:.9;margin-top:24px">${esc(h.big)}</h1>
+    ${h.big_suffix?`<h1 style="font-size:110px;color:var(--gold);letter-spacing:-3px;line-height:.95">${esc(h.big_suffix)}</h1>`:""}
+    ${h.mike_line?`<div class="body" style="margin-top:50px;font-size:36px;opacity:.92"><b style="color:var(--gold)">Mike:</b> ${md(h.mike_line)}</div>`:""}
+    <div class="foot"><div>${md(h.teaser)}</div><div class="swipe">&rarr;</div></div></section>`;
+  // 2 STORY
+  out+=`<section class="s light" id="s2">${topBar(2)}<div class="kick">${esc(st.label)}</div>
+    <h1 class="hl fit" data-maxh="290" style="font-size:88px;margin-top:40px">${md(st.headline)}</h1>
+    <ul class="pts" style="margin-top:50px">${st.bullets.map(b=>`<li><div>${md(b)}</div></li>`).join("")}</ul>
+    ${mikeBox(st.mike_label||"MIKE'S TAKE",st.mike_line)}</section>`;
+  // 3 QUOTE
+  out+=`<section class="s dark" id="s3">${topBar(3)}<div class="kick">${esc(q.label)}</div>
+    <h1 class="fit" data-maxh="190" style="font-size:84px;margin-top:40px">${md(q.headline)}</h1>
+    <div style="margin-top:56px;border-left:10px solid var(--gold);padding-left:40px">
+      <h1 class="fit" data-maxh="460" style="font-size:86px;color:var(--gold);line-height:1.06">&ldquo;${esc(q.quote)}&rdquo;</h1>
+      <div class="body" style="margin-top:26px;font-size:32px;opacity:.85">${md(q.context)}</div></div>
+    ${mikeBox("MIKE",q.mike_line)}</section>`;
+  // 4 DEALS
+  out+=`<section class="s light" id="s4">${topBar(4)}<div class="kick">CHEAP GOLF</div>
+    <h1 class="hl fit" data-maxh="190" style="font-size:86px;margin-top:40px">${md(dl.headline)}</h1>
+    ${dl.items.map((it,i)=>`<div class="deal" style="margin-top:${i?26:46}px">
+      <div>${it.badge?`<div class="badge">${esc(it.badge)}</div>`:""}<h3>${esc(it.name)}</h3><p>${md(it.detail)}</p></div>
+      <div class="price"><div class="now">${esc(it.price)}</div>${it.was_price?`<div class="was">${esc(it.was_price)}</div>`:""}</div></div>`).join("")}
+    ${mikeBox("MIKE",dl.mike_line,"26px 38px")}
+    <div class="small" style="margin-top:16px">Prices checked ${esc(d.issue_date)}. Links in the issue.</div></section>`;
+  // 5 NUMBER
+  out+=`<section class="s dark" id="s5">${topBar(5)}<div class="kick">BY THE NUMBERS</div>
+    <h1 style="font-size:${nbSize}px;color:var(--gold);letter-spacing:-16px;line-height:.85;margin-top:70px">${esc(nb.big)}</h1>
+    <h1 class="fit" data-maxh="260" style="font-size:76px;margin-top:24px">${md(nb.line)}</h1>
+    <div class="body" style="margin-top:40px;opacity:.9">${md(nb.context)}</div>
+    <div class="foot small"><div>Source: ${esc(nb.source)}</div></div></section>`;
+  // 6 SIGNUP (fixed copy, never changes)
+  out+=`<section class="s light" id="s6">
+    <svg class="deco" style="left:0;bottom:0" width="1080" height="230" viewBox="0 0 1080 360" preserveAspectRatio="none"><path d="M0 170 C220 80 420 120 600 180 C780 240 930 150 1080 110 V360 H0Z" fill="#9CC75A"/><path d="M0 250 C260 170 520 230 720 270 C880 300 980 250 1080 230 V360 H0Z" fill="#1E5631"/></svg>
+    <svg class="deco" style="right:90px;top:160px" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#E2B330" opacity=".35"/><circle cx="100" cy="100" r="62" fill="#E2B330"/></svg>
+    ${topBar(6)}<div class="kick">THAT WAS ONE ISSUE</div>
+    <h1 class="hl" style="font-size:108px;margin-top:44px;max-width:740px">Cheap golf, 3&nbsp;mornings a&nbsp;week.</h1>
+    <div class="body" style="margin-top:40px;max-width:860px">Deals on rounds and gear, the golf news and something to argue about with your foursome, in 4 minutes.</div>
+    <div class="body" style="margin-top:30px;font-size:32px;font-weight:700;color:var(--g)">Mon, Wed and Fri at 11am ET.</div>
+    <div class="cta-btn" style="margin-top:50px">Link in bio to get the next one</div>
+    <div class="body" style="margin-top:28px;font-size:30px;font-style:italic">From Mike. 20 years of golf and I still shoot around 90.</div></section>`;
+  document.getElementById("root").innerHTML=out;
+  document.querySelectorAll(".fit").forEach(el=>fit(el,40));
+}
+// Returns a list of slide ids where content spills past the bottom margin or the right edge.
+function overflowReport(){
+  const bad=[];
+  for(let i=1;i<=6;i++){
+    const s=document.getElementById("s"+i), q=s.getBoundingClientRect();
+    const spill=[...s.querySelectorAll("*")].some(e=>{
+      if(e.closest(".deco")||e.closest("svg")) return false;
+      const r=e.getBoundingClientRect();
+      return r.bottom>q.bottom-56 || r.right>q.right-40;
+    });
+    if(spill) bad.push("s"+i);
+  }
+  return bad;
+}
+</script></body></html>

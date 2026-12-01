@@ -1,0 +1,48 @@
+{
+  "issue_url": "https://morningmully.beehiiv.com/p/tiger-is-reportedly-carrying-bunkers-325-yards",
+  "issue_date": "Nov. 25",
+  "issue_day": "Wednesday",
+  "hook": {
+    "label": "TIGER WATCH",
+    "setup": "Tiger is 50, coming off a ruptured Achilles, and reportedly carrying bunkers",
+    "big": "325",
+    "big_suffix": "yards.",
+    "mike_line": "I'm still figuring out my driver.",
+    "teaser": "Where it came from, free balls and a Koepka jab"
+  },
+  "story": {
+    "label": "WHERE THE 325 CAME FROM",
+    "headline": "A guy who played with him says he's melting it.",
+    "bullets": [
+      "Tron Carter of **No Laying Up** passed it on. Secondhand, so grain of salt.",
+      "Tiger told SiriusXM he's **\"feeling better.\"**",
+      "He plays the **Hero World Challenge, Dec. 3 to 6** in the Bahamas. First start since The Open in July 2024."
+    ],
+    "mike_label": "MIKE'S TAKE",
+    "mike_line": "\"He's a champion. He wouldn't play if he wasn't ready from every perspective.\""
+  },
+  "quote": {
+    "label": "KOEPKA VS. BRYSON",
+    "headline": "Brooks took another shot at Bryson.",
+    "quote": "My teammate didn't hole a putt the entire time.",
+    "context": "Koepka, on teaming with DeChambeau against Rory and Scheffler in 2024. He also said Bryson \"lives in his own world.\"",
+    "mike_line": null
+  },
+  "deals": {
+    "headline": "Black Friday showed up early.",
+    "items": [
+      {"badge": "BUY 2, GET 1 FREE", "name": "Srixon Z-STAR", "detail": "3 dozen for the price of 2. Runs through Dec. 31.", "price": "$109.98", "was_price": "$164.97"},
+      {"badge": "41% OFF", "name": "Bushnell Wingman 2 GPS Speaker", "detail": "No code needed.", "price": "$99.99", "was_price": "$169.99"}
+    ],
+    "mike_line": "I mostly play new balls. Depends how many I lost that day."
+  },
+  "number": {
+    "big": "78",
+    "line": "straight made cuts for Scottie Scheffler.",
+    "context": "The streak ended at the 2026 Genesis Scottish Open. All 11 of his top 10s this season were top-four finishes.",
+    "source": "Athlon Sports"
+  },
+  "caption": "Tiger is 50, coming off a ruptured Achilles, and a guy who played with him says he's carrying bunkers 320 to 325 yards. I'm still figuring out my driver.\n\nSwipe for where the number came from, Koepka's latest shot at Bryson, 3 dozen Z-STARs for the price of 2 and a Scheffler stat that's hard to believe.\n\nThis was Wednesday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nAre you watching Tiger's driver at the Hero or just watching him walk?",
+  "hashtags_instagram": ["#golf", "#tigerwoods", "#golfdeals", "#pgatour", "#golfhumor"],
+  "hashtags_facebook": ["#golf", "#tigerwoods"]
+}

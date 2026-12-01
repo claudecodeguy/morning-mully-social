@@ -47,5 +47,20 @@
     "V062",
     "V072",
     "V077"
-  ]
+  ],
+  "posting_times_effective_from": "2026-12-02",
+  "video_post_times": {
+    "facebook": [
+      "10:00",
+      "19:00"
+    ],
+    "instagram": [
+      "12:00",
+      "19:00"
+    ],
+    "youtube": [
+      "18:00"
+    ]
+  },
+  "daily_image_time": "15:00"
 }

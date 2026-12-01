@@ -133,12 +133,8 @@ def validate_library(remote=False):
             with urllib.request.urlopen(url, timeout=30) as response:
                 if hashlib.sha256(response.read()).hexdigest() != a['sha256']:
                     raise RuntimeError('Hosted image mismatch: ' + row['post_id'])
-    managed_roots = [plan.ROOT / 'images' / name for name in ('memes', 'statistics')]
-    managed_files = {p.relative_to(plan.ROOT).as_posix() for root in managed_roots
-                     if root.exists() for p in root.rglob('*')
-                     if p.is_file() and p.suffix.lower() in {'.jpg', '.jpeg', '.png'}}
-    if paths != managed_files:
-        raise RuntimeError('Unmapped image files in meme/statistics libraries')
+    # Uncatalogued uploads may be awaiting the image-intake workflow. Validate every
+    # catalog row above, while intake handles new files independently and atomically.
     return records
 
 

@@ -23,6 +23,9 @@ jobs:
       - name: Check out content library
         uses: actions/checkout@v4
 
+      - name: Install test dependencies
+        run: python3 -m pip install -r automation/requirements.txt
+
       - name: Run scheduler safety tests
         run: python3 -m unittest discover -s automation -p "test_*.py" -v
 

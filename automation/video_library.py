@@ -59,6 +59,7 @@ def category(filename):
 def generated_copy(row):
     """Create conservative post copy from the filename/category; never invent a claim or scene."""
     stem = Path(row['filename']).stem
+    stem = re.sub(r'^MM_B\d+_\d+_', '', stem, flags=re.I)
     stem = re.sub(r'^(?:MM_)?(?:Nov\d+_)?\d+[_-]+', '', stem, flags=re.I)
     stem = re.sub(r'^(?:myth|pov|rank|rules|tiger|trivia)[_-]*\d*[_-]*', '', stem, flags=re.I)
     topic = re.sub(r'[_-]+', ' ', stem).strip()
@@ -93,6 +94,13 @@ def generated_copy(row):
         'youtube_title': (title[:90] + ' #Shorts')[:100],
         'youtube_description': caption + '\n\nMore golf from Morning Mully. #Shorts',
     }
+
+
+def fill_missing_copy(row):
+    """Fill blanks only so supplied captions and titles remain unchanged."""
+    for field, value in generated_copy(row).items():
+        if not row.get(field, '').strip():
+            row[field] = value
 
 
 def migrate(records, discovered):
@@ -140,14 +148,18 @@ def sync():
             if row['sha256'] != digest:
                 row.update(sha256=digest, approval_status='APPROVED',
                            review_notes='Auto-approved by repository owner instruction; existing ID and publication history retained.')
-                if not row.get('instagram_caption','').strip():
-                    row.update(generated_copy(row))
+                fill_missing_copy(row)
             row['public_url'] = public_url(name)
             if row.get('approval_status') != 'APPROVED' and row.get('approval_status') != 'DUPLICATE':
-                if not all(row.get(k, '').strip() for k in ('instagram_caption','facebook_caption','youtube_title','youtube_description')):
-                    row.update(generated_copy(row))
+                fill_missing_copy(row)
                 row['approval_status'] = 'APPROVED'
                 row['review_notes'] = 'Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
+    # The owner has authorized automatic approval for all non-duplicate repository uploads.
+    for row in records:
+        fill_missing_copy(row)
+        if row.get('approval_status') != 'APPROVED':
+            row['approval_status'] = 'APPROVED'
+            row['review_notes'] = 'Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
     # Keep the original identity/approval; quarantine aliases instead of silently dropping files.
     hashes = {}
     for row in records:

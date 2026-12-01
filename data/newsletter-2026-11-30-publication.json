@@ -1,6 +1,53 @@
 {
   "issue_date": "2026-11-30",
-  "channels": {},
+  "channels": {
+    "instagram": {
+      "status": "pending",
+      "payload": {
+        "channelId": "6af61a2f62b70b94b00da2ab",
+        "saveToDraft": true,
+        "text": "Tiger's first 72-hole event since July 2024 is this week.\n\nTiger, Rahm on Rory, and two Cyber Monday deals worth a look.\n\nThis was Monday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nWhat counts as a good week for Tiger: four rounds, a top 10, or something else?\n\n#golf #tigerwoods #golfdeals #pgatour #golfhumor",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/392dc9539dce30d2bbc55b0ea0087aa7eabaa1ed/assets/newsletters/carousel-2026-11-30-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/b3af19611d7716cdf665c9919caed0e702533b4c/assets/newsletters/carousel-2026-11-30-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/721a4d20af131b78139a4ab3860d750e426b0247/assets/newsletters/carousel-2026-11-30-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/0b716d02f37c0999ddd6289b33125eed2a99b53e/assets/newsletters/carousel-2026-11-30-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/48337baa6688de9028fb2bfc10333aada7dce2e2/assets/newsletters/carousel-2026-11-30-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/92c48c60323fd780ed6f514024c433d86b54e087/assets/newsletters/carousel-2026-11-30-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "post",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    }
+  },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-s-back-and-he-didn-t-come-to-wave",
   "carousel": {
     "slides": {

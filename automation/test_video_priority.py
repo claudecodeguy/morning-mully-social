@@ -80,10 +80,10 @@ class PriorityTests(unittest.TestCase):
             rolling_queue.refill(api,ledger,images,videos,now,True)
             for day_index in range(49):
                 day=datetime(2026,11,27).date()+timedelta(days=day_index)
-                # Refill at two meaningful checkpoints instead of every hour. This
+                # Refill at three meaningful checkpoints instead of every hour. This
                 # preserves daily coverage, newsletter capacity, and rolling refill checks
                 # without repeating an expensive full-inventory simulation 24 times per day.
-                for hour in (0, 11):
+                for hour in (0, 11, 18):
                     now=datetime.combine(day,time(hour,15),tz)
                     advance(now)
                     rolling_queue.refill(api,ledger,images,videos,now,True)

@@ -145,7 +145,7 @@ class VideoTests(unittest.TestCase):
         self.api.items=[]
         self.run_queue()
 
-    def test_sync_stable_ids_and_replacement_revokes_approval(self):
+    def test_sync_stable_ids_and_auto_approves_uploads_and_replacements(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);(root/'videos').mkdir();(root/'data').mkdir()
             p=root/'videos/a.mp4';p.write_bytes(b'0000ftyporiginal')
@@ -154,7 +154,9 @@ class VideoTests(unittest.TestCase):
                 a[0]['approval_status']='APPROVED';library.write(a)
                 p.write_bytes(b'0000ftypchanged')
                 b=library.sync();self.assertEqual(b[0]['post_id'],'V001')
-                self.assertEqual(b[0]['approval_status'],'NEEDS_REVIEW')
+                self.assertEqual(b[0]['approval_status'],'APPROVED')
+                self.assertTrue(b[0]['instagram_caption'])
+                self.assertEqual(b[0]['facebook_caption'], a[0]['facebook_caption'] or b[0]['facebook_caption'])
                 (root/'videos/b.mp4').write_bytes(b'0000ftypsecond')
                 self.assertEqual(library.sync()[1]['post_id'],'V002')
 
@@ -307,7 +309,8 @@ class VideoTests(unittest.TestCase):
                 self.assertEqual(rows[0]['post_id'],'V001')
                 self.assertEqual(rows[0]['approval_status'],'APPROVED')
                 self.assertEqual(rows[1]['post_id'],'V002')
-                self.assertEqual(rows[1]['approval_status'],'NEEDS_REVIEW')
+                self.assertEqual(rows[1]['approval_status'],'APPROVED')
+                self.assertTrue(rows[1]['instagram_caption'])
                 self.assertTrue(rows[1]['public_url'].endswith('/new.mp4'))
                 self.assertEqual(library.sync(),rows)
                 library.validate()

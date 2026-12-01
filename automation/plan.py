@@ -176,7 +176,9 @@ def create_plan(start, days, feed=None, feed_error=None):
         if available:
             chosen = available[0]
         else:
-            blocked = [r for r in bank[kind] if r.get("publish_status") == "UNPUBLISHED" and r["post_id"] not in used]
+            blocked = [r for r in bank[kind]
+                       if r.get("publish_status") in ("UNPUBLISHED", "FACT_CHECK_REQUIRED")
+                       and r["post_id"] not in used]
             chosen = blocked[0] if blocked else None
         if chosen is None:
             output.append({"date": day.isoformat(), "type": kind,

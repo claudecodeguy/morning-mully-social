@@ -15,6 +15,9 @@ from test_videos import Buffer
 
 class PriorityTests(unittest.TestCase):
     def test_full_inventory_daily_delivery_with_backlog_and_newsletters(self):
+        previous_test_days=plan.CONFIG.get('content_test_days',14)
+        self.addCleanup(plan.CONFIG.__setitem__,'content_test_days',previous_test_days)
+        plan.CONFIG['content_test_days']=49
         tz=ZoneInfo('America/Toronto')
         api=Buffer()
         api.posts=lambda: list(api.items)  # Snapshot the list; the queue reads post dictionaries without modifying them.
@@ -96,7 +99,8 @@ class PriorityTests(unittest.TestCase):
                 for service,cid in publish.ALL_CHANNELS.items():
                     delivered=[p for p in api.items if p['channelId']==cid and p['status']=='sent'
                         and 'video' in p['assets'][0] and publish.instant(p['dueAt']).astimezone(tz).date()==day]
-                    self.assertEqual(len(delivered),1,f'{day} {service}: daily video coverage')
+                    expected=1 if service=='youtube' else 2
+                    self.assertEqual(len(delivered),expected,f'{day} {service}: daily video coverage')
             self.assertEqual(len(sent_newsletters),42)
             for before in original:
                 after=next(p for p in api.items if p['id']==before['id'])

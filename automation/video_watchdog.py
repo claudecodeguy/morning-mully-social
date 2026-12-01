@@ -20,7 +20,7 @@ def inspect(posts, channels, ledger, videos, now):
     by_id = {p['id']: p for p in posts}
     entries = [e for e in ledger['entries'] if e['kind'] == 'video']
     used = {e['post_id'] for e in entries}
-    remaining = sum(r['approval_status'] == 'APPROVED' and r['post_id'] not in used for r in videos)
+    remaining = sum(r['approval_status'] == 'APPROVED' and not r.get('duplicate_of') and r['post_id'] not in used for r in videos)
     if remaining <= 7:
         issues.append(f'LOW STOCK: {remaining} approved, unscheduled videos remain; upload and approve more.')
     for service, cid in publish.ALL_CHANNELS.items():

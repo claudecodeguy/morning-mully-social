@@ -158,6 +158,26 @@ class VideoTests(unittest.TestCase):
                 (root/'videos/b.mp4').write_bytes(b'0000ftypsecond')
                 self.assertEqual(library.sync()[1]['post_id'],'V002')
 
+    def test_nested_video_held_until_review_then_uses_full_path_on_all_channels(self):
+        row = next(r for r in self.videos if r.get('category') == 'myth')
+        self.videos = [row]
+        row['approval_status'] = 'NEEDS_REVIEW'
+        self.run_queue()
+        self.assertFalse(any('video' in body['assets'][0] for body in self.api.writes))
+        for field in ['instagram_caption', 'facebook_caption', 'youtube_title', 'youtube_description']:
+            row[field] = 'Reviewed test copy'
+        row['approval_status'] = 'APPROVED'
+        self.run_queue()
+        bodies = [body for body in self.api.writes if 'video' in body['assets'][0]]
+        self.assertEqual({b['channelId'] for b in bodies}, set(publish.ALL_CHANNELS.values()))
+        self.assertTrue(all(b['assets'][0]['video']['url'] == row['public_url'] for b in bodies))
+        self.assertIn('/videos/myth/', row['public_url'])
+        writes = len(self.api.writes)
+        for post in self.api.items:
+            post['status'] = 'sent'
+        self.run_queue()
+        self.assertFalse(any('video' in body['assets'][0] for body in self.api.writes[writes:]))
+
     def test_video_live_preview_cannot_bypass_gate(self):
         with patch.dict('os.environ',{'PUBLISHING_ENABLED':'true','GITHUB_REF':'refs/heads/main'},clear=True),patch.object(sys,'argv',['publish.py','--live','--video-preview']):
             with self.assertRaisesRegex(RuntimeError,'cannot be combined'): publish.main()

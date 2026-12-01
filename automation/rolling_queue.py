@@ -106,7 +106,7 @@ def refill(api, ledger, images, videos, now, live=False):
     used = {e['post_id'] for e in ledger.data['entries']}
     banks = {kind:[r for r in images if r['content_type'] == kind and plan.eligible(r)
                          and r['post_id'] not in used] for kind in ('meme','stat')}
-    banks['video'] = [r for r in videos if r['approval_status'] == 'APPROVED' and r['post_id'] not in used]
+    banks['video'] = [r for r in videos if r['approval_status'] == 'APPROVED' and not r.get('duplicate_of') and r['post_id'] not in used]
     log = []
 
     def services(entry):
@@ -114,7 +114,7 @@ def refill(api, ledger, images, videos, now, live=False):
 
     def send(entry):
         row = rows.get(entry['post_id'])
-        if not row or (entry['kind'] == 'video' and row['approval_status'] != 'APPROVED') or (
+        if not row or (entry['kind'] == 'video' and (row['approval_status'] != 'APPROVED' or row.get('duplicate_of'))) or (
                 entry['kind'] != 'video' and not plan.eligible(row)):
             raise RuntimeError('Partial content missing or approval revoked: ' + entry['post_id'])
         if entry['kind'] == 'video' and entry.get('sha256') != row['sha256']:

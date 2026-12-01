@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discover MP4 uploads; preserve reviewed captions and require explicit approval."""
+"""Discover MP4 uploads; automatically approve valid, unique repository uploads."""
 import argparse
 import csv
 import hashlib
@@ -163,9 +163,10 @@ def sync():
     # The owner has authorized automatic approval for all non-duplicate repository uploads.
     for row in records:
         fill_missing_copy(row)
-        if row.get('approval_status') != 'APPROVED':
+        if row.get('approval_status') in ('', 'NEEDS_REVIEW') and not row.get('duplicate_of'):
             row['approval_status'] = 'APPROVED'
-            row['review_notes'] = 'Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
+            if not row.get('review_notes'):
+                row['review_notes'] = 'Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
     # Keep the original identity/approval; quarantine aliases instead of silently dropping files.
     hashes = {}
     for row in records:
@@ -281,32 +282,13 @@ def probe():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['sync','verify','probe','approve'])
+    parser.add_argument('command', choices=['sync','verify','probe'])
     parser.add_argument('--remote', action='store_true')
-    parser.add_argument('--id')
-    for field in ['instagram_caption','facebook_caption','youtube_title','youtube_description','hashtags']:
-        parser.add_argument('--' + field.replace('_','-'))
     args = parser.parse_args()
     if args.command == 'sync':
         sync()
     elif args.command == 'probe':
         probe()
-    elif args.command == 'approve':
-        records = sync()
-        row = next((r for r in records if r['post_id'] == args.id), None)
-        if row is None:
-            parser.error('Unknown video ID')
-        for field in ['instagram_caption','facebook_caption','youtube_title','youtube_description','hashtags']:
-            if getattr(args, field) is not None:
-                row[field] = getattr(args, field)
-        row.update(approval_status='APPROVED', review_notes='Explicitly approved by repository owner.')
-        # Validate before replacing the library on disk.
-        original = (plan.ROOT / 'data/videos.csv').read_bytes()
-        try:
-            write(records); validate()
-        except Exception:
-            (plan.ROOT / 'data/videos.csv').write_bytes(original)
-            raise
     else:
         print('Verified',len(validate(args.remote)), 'videos')
 

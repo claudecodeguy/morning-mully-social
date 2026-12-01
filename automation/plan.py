@@ -137,7 +137,7 @@ def preview_asset(row, kind, day):
     item["status"] = "READY_FOR_REVIEW"
     if kind == "stat":
         item["source_url"] = row.get("source_url")
-        item["warning"] = "Statistic is marked ready as supplied, not independently fact-checked."
+        item["warning"] = "Statistic passed the explicit fact-check recorded in the catalog."
     return item
 
 

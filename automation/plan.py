@@ -36,7 +36,8 @@ def statistic_is_source_checked(row):
         return False
     trusted = ("pgatour.com", "lpga.com", "masters.com", "rydercup.com",
                "usga.org", "theopen.com", "randa.org", "golfcanada.ca",
-               "europeantour.com", "champions-tour.com")
+               "europeantour.com", "champions-tour.com", "golfchannel.com",
+               "usopen.com", "pgachampionship.com", "tigerwoods.com", "pgatourhq.com")
     host = (parsed.hostname or "").lower()
     return (parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in trusted)
             and checked <= datetime.now(ZoneInfo(CONFIG["timezone"])).date())

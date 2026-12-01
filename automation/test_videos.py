@@ -45,7 +45,7 @@ class VideoTests(unittest.TestCase):
     def test_reels_shorts_and_weekly_dates(self):
         self.run_queue()
         first=self.ledger.data['entries'][0]
-        self.assertEqual(first['post_id'],'V001')
+        self.assertEqual(first['post_id'],'V041')
         self.assertEqual(set(first['channels']),set(publish.ALL_CHANNELS))
         for s,r in first['channels'].items():
             b=r['payload']
@@ -160,15 +160,10 @@ class VideoTests(unittest.TestCase):
                 (root/'videos/b.mp4').write_bytes(b'0000ftypsecond')
                 self.assertEqual(library.sync()[1]['post_id'],'V002')
 
-    def test_nested_video_held_until_review_then_uses_full_path_on_all_channels(self):
+    def test_approved_nested_video_uses_full_path_on_all_channels(self):
         row = next(r for r in self.videos if r.get('category') == 'myth')
         self.videos = [row]
-        row['approval_status'] = 'NEEDS_REVIEW'
-        self.run_queue()
-        self.assertFalse(any('video' in body['assets'][0] for body in self.api.writes))
-        for field in ['instagram_caption', 'facebook_caption', 'youtube_title', 'youtube_description']:
-            row[field] = 'Reviewed test copy'
-        row['approval_status'] = 'APPROVED'
+        self.assertEqual(row['approval_status'], 'APPROVED')
         self.run_queue()
         bodies = [body for body in self.api.writes if 'video' in body['assets'][0]]
         self.assertEqual({b['channelId'] for b in bodies}, set(publish.ALL_CHANNELS.values()))

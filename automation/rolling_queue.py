@@ -195,7 +195,16 @@ def refill(api, ledger, images, videos, now, live=False):
         return complete
 
     # Restore any missing channel, without resending completed channels.
-    for entry in ledger.data['entries']:
+    def refill_priority(entry):
+        day = min(publish.instant(t).astimezone(tz).date() for t in entry['due'].values())
+        if entry['kind'] == 'video':
+            priority = 0 if int(entry.get('slot', 1)) == 1 else 2
+        else:
+            priority = 1
+        return day, priority
+
+    # Fill each date's required video/image pair before optional second reels.
+    for entry in sorted(ledger.data['entries'], key=refill_priority):
         if set(entry['channels']) != set(services(entry)):
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})

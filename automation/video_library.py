@@ -4,13 +4,15 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import tempfile
 import subprocess
 import urllib.request
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 import plan
 
-FIELDS = ['post_id','filename','public_url','sha256','instagram_caption','facebook_caption',
+FIELDS = ['post_id','filename','category','duplicate_of','public_url','sha256','instagram_caption','facebook_caption',
           'hashtags','youtube_title','youtube_description','approval_status','review_notes']
 
 
@@ -22,56 +24,111 @@ def read():
         return list(csv.DictReader(f))
 
 
+def relative_path(value):
+    """Only canonical repository-relative MP4 paths within the discovery roots."""
+    path = Path(value)
+    if (not value or path.is_absolute() or '..' in path.parts or "\\" in value
+            or path.as_posix() != value or path.suffix.lower() != '.mp4'
+            or (len(path.parts) > 1 and path.parts[0] != 'videos')):
+        raise ValueError('Unsafe video path: ' + value)
+    return value
+
+
 def files():
-    # Some uploads land at repository root. Preserve their public paths and bytes.
     found = {}
-    for folder in (plan.ROOT / 'videos', plan.ROOT):
-        for path in sorted(folder.glob('*')):
-            if path.is_file() and path.suffix.lower() == '.mp4':
-                if path.name in found:
-                    raise ValueError('Ambiguous video filename: ' + path.name)
-                found[path.name] = path
+    candidates = list((plan.ROOT / 'videos').rglob('*')) + list(plan.ROOT.glob('*'))
+    for path in sorted(candidates):
+        if path.is_file() and path.suffix.lower() == '.mp4':
+            if path.is_symlink() or not path.resolve().is_relative_to(plan.ROOT.resolve()):
+                raise ValueError('Unsafe video symlink: ' + str(path))
+            key = relative_path(path.relative_to(plan.ROOT).as_posix())
+            found[key] = path
     return found
 
 
 def public_url(filename):
-    if Path(filename).name != filename or Path(filename).suffix.lower() != '.mp4':
-        raise ValueError('Unsafe video filename')
-    path = files().get(filename, plan.ROOT / 'videos' / filename)
-    return plan.CONFIG['pages_base_url'].rstrip('/') + '/' + quote(path.relative_to(plan.ROOT).as_posix(), safe='/')
+    return plan.CONFIG['pages_base_url'].rstrip('/') + '/' + quote(relative_path(filename), safe='/')
+
+
+def category(filename):
+    parent = Path(filename).parent
+    return 'root' if parent == Path('.') else parent.name
+
+
+def migrate(records, discovered):
+    """Resolve legacy basenames by their saved hosted path, never by basename alone."""
+    base = plan.CONFIG['pages_base_url'].rstrip('/') + '/'
+    for row in records:
+        name = row['filename']
+        if not row.get('category'):
+            url = row.get('public_url', '')
+            if url.startswith(base):
+                saved = relative_path(unquote(url[len(base):]))
+                if Path(saved).name != Path(name).name:
+                    raise ValueError('Legacy video URL/path mismatch: ' + row['post_id'])
+                name = saved
+            elif '/' not in name or name not in discovered:
+                candidates = [key for key in discovered if Path(key).name == name]
+                if len(candidates) != 1:
+                    raise ValueError('Ambiguous legacy video path: ' + name)
+                name = candidates[0]
+        row['filename'] = relative_path(name)
+        row['category'] = category(name)
+        row.setdefault('duplicate_of', '')
+    return records
 
 
 def sync():
-    records = read()
+    discovered = files()
+    records = migrate(read(), discovered)
     known = {r['filename']: r for r in records}
     if len(known) != len(records):
-        raise ValueError('Duplicate video filenames')
-    for path in sorted(files().values()):
-        if path.suffix.lower() != '.mp4':
-            continue
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        if path.name not in known:
+        raise ValueError('Duplicate video paths')
+    for name, path in sorted(discovered.items()):
+        with path.open('rb') as source:
+            digest = hashlib.file_digest(source, 'sha256').hexdigest()
+        if name not in known:
             number = max([int(r['post_id'][1:]) for r in records] + [0]) + 1
             row = dict.fromkeys(FIELDS, '')
-            row.update(post_id=f'V{number:03}', filename=path.name, sha256=digest,
-                       public_url=public_url(path.name), approval_status='NEEDS_REVIEW',
+            row.update(post_id=f'V{number:03}', filename=name, category=category(name), sha256=digest,
+                       public_url=public_url(name), approval_status='NEEDS_REVIEW',
                        review_notes='New upload: review video/audio and add captions before approval.')
             records.append(row)
         else:
-            row = known[path.name]
+            row = known[name]
             if row['sha256'] != digest:
                 row.update(sha256=digest, approval_status='NEEDS_REVIEW',
                            review_notes='File replaced; review again. Publication history is retained.')
-            row['public_url'] = public_url(path.name)
+            row['public_url'] = public_url(name)
+    # Keep the original identity/approval; quarantine aliases instead of silently dropping files.
+    hashes = {}
+    for row in records:
+        original = hashes.setdefault(row['sha256'], row)
+        row['duplicate_of'] = '' if original is row else original['post_id']
+        if original is not row:
+            row['approval_status'] = 'NEEDS_REVIEW'
+            note = 'Duplicate bytes of ' + original['post_id'] + '; resolve before approval.'
+            if note not in row['review_notes']:
+                row['review_notes'] = (row['review_notes'] + ' ' + note).strip()
     write(records)
     return records
 
 
 def write(records):
-    with (plan.ROOT / 'data/videos.csv').open('w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(records)
+    path = plan.ROOT / 'data/videos.csv'
+    # Replace the CSV only after every row has serialized successfully.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', newline='', encoding='utf-8',
+                                         dir=path.parent, delete=False) as f:
+            temporary = Path(f.name)
+            writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(records)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def captions(row):
@@ -83,15 +140,23 @@ def captions(row):
 
 def validate(remote=False):
     records = read()
-    ids, names, hashes = set(), set(), set()
+    discovered = files()
+    ids, names, hashes = set(), set(), {}
     for r in records:
-        if r['post_id'] in ids or r['filename'] in names or r['sha256'] in hashes:
-            raise ValueError('Duplicate video ID, filename or video bytes')
-        ids.add(r['post_id']); names.add(r['filename']); hashes.add(r['sha256'])
+        if r['post_id'] in ids or r['filename'] in names:
+            raise ValueError('Duplicate video ID or path')
+        original = hashes.setdefault(r['sha256'], r['post_id'])
+        duplicate = original != r['post_id']
+        if (r.get('duplicate_of', '') != (original if duplicate else '')
+                or (duplicate and r['approval_status'] != 'NEEDS_REVIEW')):
+            raise ValueError('Duplicate video bytes require review: ' + r['post_id'])
+        ids.add(r['post_id']); names.add(r['filename'])
+        if r.get('category') != category(r['filename']):
+            raise ValueError('Video category/path mismatch: ' + r['post_id'])
         if not r['post_id'].startswith('V') or not r['post_id'][1:].isdigit():
             raise ValueError('Invalid video ID')
         url = public_url(r['filename'])
-        path = files()[r['filename']]
+        path = discovered[r['filename']]
         data = path.read_bytes()
         if r['public_url'] != url or hashlib.sha256(data).hexdigest() != r['sha256'] or data[4:8] != b'ftyp':
             raise ValueError('Video mapping/checksum/MP4 mismatch: ' + r['post_id'])
@@ -105,7 +170,7 @@ def validate(remote=False):
                 hosted = response.read()
                 if response.status != 200 or hashlib.sha256(hosted).hexdigest() != r['sha256']:
                     raise ValueError('Hosted video mismatch: ' + r['post_id'])
-    if set(files()) != names:
+    if set(discovered) != names:
         raise ValueError('Run video_library.py sync for new uploads')
     return records
 

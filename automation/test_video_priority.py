@@ -24,7 +24,13 @@ class PriorityTests(unittest.TestCase):
         ledger=State()
         images=publish.validate_library()
         videos=video_library.read()
-        for row in videos:row['approval_status']='APPROVED'
+        for row in videos:
+            row['approval_status']='APPROVED'
+            # Synthetic copy belongs only to this approval simulation, never the CSV.
+            # New intake rows intentionally have blank captions and cannot go live.
+            for field in ['instagram_caption','facebook_caption','youtube_title','youtube_description']:
+                if not row[field]:
+                    row[field] = 'Test fixture ' + row['post_id'] + ' ' + field
         now=datetime(2026,11,26,21,15,tzinfo=tz)
         sent_newsletters=set()
         original=[]

@@ -53,7 +53,10 @@ class VideoTests(unittest.TestCase):
             self.assertEqual(b['schedulingType'],'automatic')
             self.assertIn('video',b['assets'][0])
             self.assertEqual(b['dueAt'],'2026-12-01T00:00:00+00:00')
-        video_dates=[e['due']['youtube'][:10] for e in self.ledger.data['entries'] if e['kind']=='video']
+        video_dates=[e['due']['youtube'][:10] for e in self.ledger.data['entries']
+                     if e['kind']=='video' and int(e.get('slot',1))==1]
+        self.assertTrue(all('youtube' not in e['due'] for e in self.ledger.data['entries']
+                            if e['kind']=='video' and int(e.get('slot',1))==2))
         self.assertEqual(video_dates[:3],['2026-12-01','2026-12-02','2026-12-03'])
         for s,cid in publish.ALL_CHANNELS.items():
             self.assertLessEqual(publish.occupied(self.api.items,cid),10)
@@ -133,8 +136,9 @@ class VideoTests(unittest.TestCase):
         self.assertEqual(publish.occupied(self.api.items,publish.ALL_CHANNELS['youtube']),10)
 
     def test_external_duplicate_source_blocks_even_with_new_caption(self):
+        priority=next(r for r in self.videos if r['post_id']=='V041')
         self.api.items=[{'id':'old','channelId':publish.CHANNELS['instagram'],'text':'different',
-                         'status':'sent','assets':[{'source':self.videos[0]['public_url']}]}]
+                         'status':'sent','assets':[{'source':priority['public_url']}]}]
         with self.assertRaisesRegex(RuntimeError,'duplicate'): self.run_queue()
         self.assertEqual(self.api.writes,[])
 
@@ -222,7 +226,8 @@ class VideoTests(unittest.TestCase):
         self.run_queue()
         self.ledger.data['entries']=self.ledger.data['entries'][:1]
         del self.ledger.data['entries'][0]['channels']['youtube']
-        self.videos[0]['sha256']='changed'
+        scheduled_id=self.ledger.data['entries'][0]['post_id']
+        next(r for r in self.videos if r['post_id']==scheduled_id)['sha256']='changed'
         with self.assertRaisesRegex(RuntimeError,'bytes changed'): self.run_queue()
 
     def test_duplicate_video_bytes_cannot_be_reintroduced_under_new_id(self):
@@ -255,19 +260,27 @@ class VideoTests(unittest.TestCase):
             self.run_queue()
             for cid in publish.ALL_CHANNELS.values():
                 self.assertLessEqual(publish.occupied(self.api.items,cid),10)
-        dates = {}
+        from collections import defaultdict
+        from zoneinfo import ZoneInfo
+        dates = defaultdict(list)
         for entry in self.ledger.data['entries']:
             if entry['kind'] != 'video': continue
-            from zoneinfo import ZoneInfo
-            day = publish.instant(entry['due']['youtube']).astimezone(ZoneInfo('America/Toronto')).date()
-            self.assertNotIn(day,dates)
-            dates[day] = entry
+            clock = entry['due'].get('youtube') or entry['due']['instagram']
+            day = publish.instant(clock).astimezone(ZoneInfo('America/Toronto')).date()
+            dates[day].append(entry)
         for n in range(7):
-            entry = dates[(start + timedelta(days=n)).date()]
-            self.assertEqual(set(entry['channels']),set(publish.ALL_CHANNELS))
-            for due in entry['due'].values():
-                local = publish.instant(due).astimezone(ZoneInfo('America/Toronto'))
+            entries=dates[(start + timedelta(days=n)).date()]
+            self.assertEqual({int(e.get('slot',1)) for e in entries},{1,2})
+            first=next(e for e in entries if int(e.get('slot',1))==1)
+            second=next(e for e in entries if int(e.get('slot',1))==2)
+            self.assertEqual(set(first['channels']),set(publish.ALL_CHANNELS))
+            self.assertEqual(set(second['channels']),set(publish.CHANNELS))
+            for due in first['due'].values():
+                local=publish.instant(due).astimezone(ZoneInfo('America/Toronto'))
                 self.assertEqual((local.hour,local.minute),(19,0))
+            for due in second['due'].values():
+                local=publish.instant(due).astimezone(ZoneInfo('America/Toronto'))
+                self.assertGreaterEqual(abs(local.hour-19),2)
 
     def test_new_image_slot_avoids_daily_video_even_when_held(self):
         for row in self.videos: row['approval_status']='NEEDS_REVIEW'
@@ -281,7 +294,7 @@ class VideoTests(unittest.TestCase):
         self.run_queue()
         self.assertTrue(self.api.writes)
         from zoneinfo import ZoneInfo
-        self.assertTrue(all(publish.instant(p['dueAt']).astimezone(ZoneInfo('America/Toronto')).hour==12
+        self.assertTrue(all(abs(publish.instant(p['dueAt']).astimezone(ZoneInfo('America/Toronto')).hour-19)>=2
                             for p in self.api.writes))
 
     def test_recent_sent_post_blocks_close_video_slot(self):

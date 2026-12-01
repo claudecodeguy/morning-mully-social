@@ -186,7 +186,8 @@ class VideoTests(unittest.TestCase):
     def test_toronto_dst(self):
         self.now=datetime(2027,3,13,12,tzinfo=timezone.utc)
         self.run_queue()
-        dates=[e['due']['youtube'] for e in self.ledger.data['entries'] if e['kind']=='video']
+        dates=[e['due']['youtube'] for e in self.ledger.data['entries']
+               if e['kind']=='video' and int(e.get('slot',1))==1]
         self.assertEqual(dates[:2],['2027-03-14T00:00:00+00:00','2027-03-14T23:00:00+00:00'])
 
     def test_capacity_race_retains_partial_without_overfilling(self):

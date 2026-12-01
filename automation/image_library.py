@@ -96,18 +96,22 @@ def sync():
     added_audit = []
     blocked = []
     root = plan.ROOT / 'images'
-    for directory, kind in [('memes', 'meme'), ('statistics', 'stat')]:
-        folder = root / directory
-        for path in sorted(folder.rglob('*')):
-            if not path.is_file() or path.name == '.DS_Store':
-                continue
-            relative = path.relative_to(plan.ROOT).as_posix()
-            if relative in known_paths:
-                continue
-            if path.is_symlink() or path.suffix.lower() not in SUPPORTED:
-                quarantine(path, 'unsupported or unsafe image type')
-                blocked.append(relative)
-                continue
+    for path in sorted(root.rglob('*')):
+        if not path.is_file() or path.name == '.DS_Store':
+            continue
+        relative = path.relative_to(plan.ROOT).as_posix()
+        if relative in known_paths:
+            continue
+        parts = path.relative_to(root).parts
+        kind = 'meme' if parts and parts[0] == 'memes' else 'stat' if parts and parts[0] == 'statistics' else ''
+        if not kind:
+            quarantine(path, 'unrecognized image category')
+            blocked.append(relative)
+            continue
+        if path.is_symlink() or path.suffix.lower() not in SUPPORTED:
+            quarantine(path, 'unsupported or unsafe image type')
+            blocked.append(relative)
+            continue
             try:
                 with Image.open(path) as image:
                     width, height = image.size

@@ -94,6 +94,7 @@ def sync():
     ordered_existing = sorted((row for group in records.values() for row in group),
                               key=lambda row: row['post_id'])
     first_by_hash = {}
+    updated_existing = False
     for row in ordered_existing:
         digest = audit_by_id[row['post_id']]['sha256']
         canonical = first_by_hash.setdefault(digest, row['post_id'])
@@ -116,6 +117,7 @@ def sync():
                 note = 'Blocked: ' + (str(exc) or 'invalid image')
                 row['notes'] = (row.get('notes', '') + ' ' + note).strip()
                 audit_by_id[row['post_id']]['approval_status'] = 'BLOCKED'
+                updated_existing = True
                 continue
             visible = ocr(path)
             title = row.get('title') or title_for(path, visible)
@@ -126,6 +128,7 @@ def sync():
                     row[field] = value
             row['approval_status'] = 'APPROVED'
             audit_by_id[row['post_id']]['approval_status'] = 'APPROVED'
+            updated_existing = True
             if row.get('content_type') == 'stat':
                 if not plan.statistic_is_source_checked(row):
                     row['publish_status'] = 'FACT_CHECK_REQUIRED'
@@ -207,12 +210,12 @@ def sync():
     backups = {path: path.read_bytes() for path in (meme_path, stat_path, audit_path)}
     try:
         for kind, path in [('meme', meme_path), ('stat', stat_path)]:
-            if not added[kind]:
+            if not added[kind] and not updated_existing:
                 continue
             fieldnames = headers[kind]
             existing = records[kind]
             atomic_csv(path, fieldnames, existing + added[kind])
-        if added_audit:
+        if added_audit or updated_existing:
             atomic_csv(audit_path, audit_fields, audit + added_audit)
         import publish
         publish.validate_library()

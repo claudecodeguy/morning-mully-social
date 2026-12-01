@@ -47,14 +47,31 @@ def capacity_limit(service, kind, due, posts, now):
     return 10 if due < deadline or any(now < t < deadline for t in releases) else 9
 
 
-def video_slots(day, now, posts, services):
-    """Prefer 19:00; use a same-day alternative instead of skipping the date."""
+def video_slots(day, now, posts, services, slot=1):
+    """Use per-platform local times from the effective date, with safe same-day fallbacks."""
     import publish
     tz = ZoneInfo(plan.CONFIG['timezone'])
-    preferred = plan.CONFIG['video_time']
-    times = list(dict.fromkeys([preferred, '18:00', '17:30', '20:00', '21:00',
-                               '16:30', '15:00', '12:00', '09:00', '08:00', '10:00']))
-    candidates = [datetime.combine(day,time.fromisoformat(t),tz) for t in times]
+    cutoff = plan.CONFIG.get('posting_times_effective_from', '9999-12-31')
+    new_schedule = day.isoformat() >= cutoff
+    legacy = list(dict.fromkeys([plan.CONFIG['video_time'], '18:00', '17:30',
+                                 '20:00', '21:00', '16:30', '15:00', '12:00',
+                                 '09:00', '08:00', '10:00']))
+    alternatives = {
+        'facebook': {1: ['09:00','11:00','08:00','12:00','14:00','16:00'],
+                     2: ['20:00','21:00','18:00','17:00']},
+        'instagram': {1: ['11:00','13:00','10:00','14:00','09:00','15:00'],
+                      2: ['20:00','21:00','18:00','17:00']},
+        'youtube': {1: ['17:00','19:00','16:00','20:00','15:00','21:00']}
+    }
+
+    def clock_times(service):
+        if not new_schedule:
+            return legacy
+        configured = plan.CONFIG['video_post_times'][service]
+        index = min(slot - 1, len(configured) - 1)
+        return list(dict.fromkeys([configured[index]] +
+                    alternatives[service][index + 1]))
+
     def possible(t, service, spaced=True):
         cid = services[service]
         busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
@@ -62,19 +79,26 @@ def video_slots(day, now, posts, services):
         return (t > now + timedelta(minutes=15)
                 and publish.occupied(posts,cid) < capacity_limit(service,'video',t,posts,now)
                 and not any(abs(t-b) < timedelta(hours=2) if spaced else t == b for b in busy))
-    # Keep the three platforms together when possible; a full channel cannot block the others.
-    for t in candidates:
-        if all(possible(t, s) for s in services):
-            return {s:t.astimezone(timezone.utc).isoformat() for s in services}, False
+
+    # Preserve the original same-time, all-channel behavior before December 2.
+    if not new_schedule:
+        for value in legacy:
+            t = datetime.combine(day, time.fromisoformat(value), tz)
+            if all(possible(t, service) for service in services):
+                iso = t.astimezone(timezone.utc).isoformat()
+                return {service:iso for service in services}, False
+
     result = {}
     reduced_spacing = False
     for service in services:
+        candidates = [datetime.combine(day, time.fromisoformat(value), tz)
+                      for value in clock_times(service)]
         chosen = next((t for t in candidates if possible(t, service)), None)
         if chosen is None:
             chosen = next((t for t in candidates if possible(t, service, False)), None)
             reduced_spacing |= chosen is not None
-        # Keep a durable plan for a temporarily full channel; healthy channels still proceed.
-        planned = chosen or datetime.combine(day,time.fromisoformat(preferred),tz)
+        preferred = candidates[0]
+        planned = chosen or preferred  # Keep an intent if the channel is temporarily full.
         result[service] = planned.astimezone(timezone.utc).isoformat()
     return result, reduced_spacing
 
@@ -153,7 +177,7 @@ def refill(api, ledger, images, videos, now, live=False):
                 if (publish.instant(due) <= now + timedelta(minutes=15)
                         or publish.occupied(fresh,cid) >= limit
                         or any(abs(publish.instant(due)-t) < timedelta(hours=2) for t in busy)):
-                    slots, _ = video_slots(day,now,fresh,{service:cid})
+                    slots, _ = video_slots(day,now,fresh,{service:cid},slot=int(entry.get('slot',1)))
                     due = slots[service]
                     entry['due'][service] = due
             if publish.instant(due) <= now + timedelta(minutes=15):
@@ -224,13 +248,16 @@ def refill(api, ledger, images, videos, now, live=False):
                     if slot in occupied_slots:
                         continue
                     services_for_kind = publish.ALL_CHANNELS if slot == 1 else publish.CHANNELS
-                    due_map, reduced = video_slots(day,now,posts,services_for_kind)
+                    due_map, reduced = video_slots(day,now,posts,services_for_kind,slot=slot)
                     if all(publish.instant(t) <= now + timedelta(minutes=15) for t in due_map.values()):
                         continue
                     if reduced:
                         log.append(f'{day} VIDEO PRIORITY: two-hour spacing unavailable; existing posts preserved')
-                    if any(publish.instant(t).astimezone(tz).strftime('%H:%M') != plan.CONFIG['video_time']
-                           for t in due_map.values()):
+                    if any(publish.instant(t).astimezone(tz).strftime('%H:%M') !=
+                           (plan.CONFIG['video_post_times'][service][min(slot-1,len(plan.CONFIG['video_post_times'][service])-1)]
+                            if day.isoformat() >= plan.CONFIG.get('posting_times_effective_from','9999-12-31')
+                            else plan.CONFIG['video_time'])
+                           for service,t in due_map.items()):
                         log.append(f'{day} VIDEO PRIORITY: using alternate times to preserve daily coverage')
                     if not banks['video']:
                         log.append(f'{day} BLOCKED: no approved unused video')
@@ -266,20 +293,31 @@ def refill(api, ledger, images, videos, now, live=False):
             dues = {}
             for service,cid in publish.CHANNELS.items():
                 c = channels[cid]
+                if day.isoformat() >= plan.CONFIG.get('posting_times_effective_from','9999-12-31'):
+                    clocks = [plan.CONFIG.get('daily_image_time','15:00'), '16:00',
+                              '14:00', '13:00', '09:00']
+                else:
+                    clocks = [t for sched in c['postingSchedule']
+                              if sched['day'] == day.strftime('%a').lower() and not sched['paused']
+                              for t in sched['times']]
                 candidates = [datetime.combine(day,time.fromisoformat(t),ZoneInfo(c['timezone']))
-                    for sched in c['postingSchedule'] if sched['day'] == day.strftime('%a').lower()
-                    and not sched['paused'] for t in sched['times']]
+                              for t in clocks]
                 busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
                     if p['channelId'] == cid and (p.get('sentAt') or p.get('dueAt'))]
-                video_slot = datetime.combine(day,time.fromisoformat(plan.CONFIG['video_time']),ZoneInfo(c['timezone']))
+                if day.isoformat() >= plan.CONFIG.get('posting_times_effective_from','9999-12-31'):
+                    reserved_times = plan.CONFIG['video_post_times'][service]
+                else:
+                    reserved_times = [plan.CONFIG['video_time']]
+                video_slots_to_avoid = [datetime.combine(day,time.fromisoformat(v),ZoneInfo(c['timezone']))
+                                       for v in reserved_times]
                 chosen = [t for t in candidates if t > now + timedelta(minutes=15)
-                    and abs(t-video_slot) >= timedelta(hours=2)
+                    and all(abs(t-v) >= timedelta(hours=2) for v in video_slots_to_avoid)
                     and not any(abs(t-b) < timedelta(hours=2) for b in busy)]
                 if not chosen:
                     fallback = [datetime.combine(day,time.fromisoformat(t),ZoneInfo(c['timezone']))
-                                for t in ('12:00','15:00','17:00','10:00','08:00')]
+                                for t in ('15:00','14:00','16:00','13:00','09:00','08:00')]
                     chosen = [t for t in fallback if t > now + timedelta(minutes=15)
-                              and abs(t-video_slot) >= timedelta(hours=2)
+                              and all(abs(t-v) >= timedelta(hours=2) for v in video_slots_to_avoid)
                               and not any(abs(t-b) < timedelta(hours=2) for b in busy)]
                 if chosen:
                     dues[service] = min(chosen).astimezone(timezone.utc).isoformat()

@@ -88,6 +88,55 @@ def sync():
             headers[kind] = next(csv.reader(stream))
     with audit_path.open(encoding='utf-8-sig', newline='') as stream:
         audit_fields = next(csv.reader(stream))
+    # Backfill owner approval for valid pre-existing catalog rows without changing identity,
+    # copy, or publication fields. Unsourced statistics remain held from publishing.
+    audit_by_id = {row['post_id']: row for row in audit}
+    ordered_existing = sorted((row for group in records.values() for row in group),
+                              key=lambda row: row['post_id'])
+    first_by_hash = {}
+    for row in ordered_existing:
+        digest = audit_by_id[row['post_id']]['sha256']
+        canonical = first_by_hash.setdefault(digest, row['post_id'])
+        if row.get('approval_status') in ('', 'NEEDS_REVIEW', 'PENDING_APPROVAL'):
+            path = plan.ROOT / row['image_path']
+            try:
+                with Image.open(path) as image:
+                    width, height, fmt = image.width, image.height, image.format
+                    frames = getattr(image, 'n_frames', 1)
+                    image.verify()
+                if (fmt not in ('JPEG', 'PNG') or frames != 1
+                        or not 0.8 <= width / height <= 1.91
+                        or hashlib.sha256(path.read_bytes()).hexdigest() != digest):
+                    raise ValueError('format, dimensions, or checksum mismatch')
+                if canonical != row['post_id']:
+                    raise ValueError('duplicate image bytes of ' + canonical)
+            except (UnidentifiedImageError, OSError, ValueError) as exc:
+                row['approval_status'] = 'BLOCKED'
+                row['publish_status'] = 'FACT_CHECK_REQUIRED' if row.get('content_type') == 'stat' else 'BLOCKED'
+                note = 'Blocked: ' + (str(exc) or 'invalid image')
+                row['notes'] = (row.get('notes', '') + ' ' + note).strip()
+                audit_by_id[row['post_id']]['approval_status'] = 'BLOCKED'
+                continue
+            visible = ocr(path)
+            title = row.get('title') or title_for(path, visible)
+            ig, fb, tags, alt = captions(row['content_type'], title, visible)
+            for field, value in [('title', title), ('instagram_caption', ig),
+                                 ('facebook_caption', fb), ('hashtags', tags), ('alt_text', alt)]:
+                if not row.get(field, '').strip():
+                    row[field] = value
+            row['approval_status'] = 'APPROVED'
+            audit_by_id[row['post_id']]['approval_status'] = 'APPROVED'
+            if row.get('content_type') == 'stat':
+                import publish
+                if not publish.plan.statistic_is_source_checked(row):
+                    row['publish_status'] = 'FACT_CHECK_REQUIRED'
+                    note = 'Approved for intake; publishing held until its statistic is source-verified.'
+                    row['notes'] = (row.get('notes', '') + ' ' + note).strip()
+                elif row.get('publish_status') in ('', 'NEEDS_REVIEW', 'PENDING_APPROVAL', 'FACT_CHECK_REQUIRED'):
+                    row['publish_status'] = 'UNPUBLISHED'
+            elif row.get('publish_status') in ('', 'NEEDS_REVIEW', 'PENDING_APPROVAL'):
+                row['publish_status'] = 'UNPUBLISHED'
+
     known_paths = {row['image_path'] for group in records.values() for row in group}
     known_hashes = {row['sha256'] for row in audit}
     next_id = {kind: max([int(row['post_id'][1:]) for row in group] + [0]) + 1

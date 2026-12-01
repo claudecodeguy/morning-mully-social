@@ -142,6 +142,7 @@ def run(mode):
             from urllib.parse import unquote
             known.add(unquote(url[len(base):]))
     count = 0
+    failures = []
     for relative, path in sorted(video_library.files().items()):
         if relative in known:
             continue
@@ -166,9 +167,11 @@ def run(mode):
                 print('WOULD NORMALIZE', relative, '; '.join(found))
         except (OSError, ValueError, KeyError, subprocess.CalledProcessError,
                 subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
-            print('SKIP', relative, 'media preflight failed:', type(exc).__name__,
-                  '— video library must block until repaired')
+            print('ERROR', relative, 'media preflight failed:', type(exc).__name__)
+            failures.append(relative)
     print('Checked', count, 'new, unregistered videos; all registered media left untouched.')
+    if failures:
+        raise RuntimeError('Media normalization failed; intake stopped before approving: ' + ', '.join(failures))
 
 
 if __name__ == '__main__':

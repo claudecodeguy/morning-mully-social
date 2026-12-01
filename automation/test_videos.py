@@ -151,12 +151,12 @@ class VideoTests(unittest.TestCase):
             p=root/'videos/a.mp4';p.write_bytes(b'0000ftyporiginal')
             with patch.object(plan,'ROOT',root):
                 a=library.sync();self.assertEqual(a[0]['post_id'],'V001')
-                a[0]['approval_status']='APPROVED';library.write(a)
+                a[0]['approval_status']='APPROVED';a[0]['facebook_caption']='Original approved caption';library.write(a)
                 p.write_bytes(b'0000ftypchanged')
                 b=library.sync();self.assertEqual(b[0]['post_id'],'V001')
                 self.assertEqual(b[0]['approval_status'],'APPROVED')
                 self.assertTrue(b[0]['instagram_caption'])
-                self.assertEqual(b[0]['facebook_caption'], a[0]['facebook_caption'] or b[0]['facebook_caption'])
+                self.assertEqual(b[0]['facebook_caption'], 'Original approved caption')
                 (root/'videos/b.mp4').write_bytes(b'0000ftypsecond')
                 self.assertEqual(library.sync()[1]['post_id'],'V002')
 

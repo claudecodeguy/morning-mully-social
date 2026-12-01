@@ -127,8 +127,7 @@ def sync():
             row['approval_status'] = 'APPROVED'
             audit_by_id[row['post_id']]['approval_status'] = 'APPROVED'
             if row.get('content_type') == 'stat':
-                import publish
-                if not publish.plan.statistic_is_source_checked(row):
+                if not plan.statistic_is_source_checked(row):
                     row['publish_status'] = 'FACT_CHECK_REQUIRED'
                     note = 'Approved for intake; publishing held until its statistic is source-verified.'
                     row['notes'] = (row.get('notes', '') + ' ' + note).strip()

@@ -5,30 +5,6 @@ on:
     paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video_library.py', '.github/workflows/video-library.yml']
   pull_request:
     paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video*.py', 'automation/rolling_queue.py', 'automation/test_video*.py']
-  workflow_dispatch:
-    inputs:
-      video_id:
-        description: 'Video ID to approve (e.g. V001); blank only discovers uploads'
-        type: string
-      approve:
-        description: 'I reviewed the full video/audio and approve its captions and final edit'
-        type: boolean
-        default: false
-      instagram_caption:
-        description: 'Optional replacement Instagram caption'
-        type: string
-      facebook_caption:
-        description: 'Optional replacement Facebook caption'
-        type: string
-      youtube_title:
-        description: 'Optional replacement YouTube title'
-        type: string
-      youtube_description:
-        description: 'Optional replacement YouTube description'
-        type: string
-      hashtags:
-        description: 'Optional replacement hashtags'
-        type: string
 permissions:
   contents: read
 concurrency:
@@ -44,28 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Discover uploads and apply explicit owner approval
-        env:
-          APPROVE: ${{ inputs.approve }}
-          VIDEO_ID: ${{ inputs.video_id }}
-          INSTAGRAM_CAPTION: ${{ inputs.instagram_caption }}
-          FACEBOOK_CAPTION: ${{ inputs.facebook_caption }}
-          YOUTUBE_TITLE: ${{ inputs.youtube_title }}
-          YOUTUBE_DESCRIPTION: ${{ inputs.youtube_description }}
-          HASHTAGS: ${{ inputs.hashtags }}
+      - name: Discover uploads and auto-approve valid unique videos
         run: |
           python3 automation/video_library.py sync
-          python3 - <<'PY'
-          import os, subprocess
-          if os.environ.get('APPROVE') == 'true':
-              if not os.environ.get('VIDEO_ID'):
-                  raise SystemExit('An ID is required for approval')
-              args = ['python3','automation/video_library.py','approve','--id',os.environ['VIDEO_ID']]
-              for field in ['instagram_caption','facebook_caption','youtube_title','youtube_description','hashtags']:
-                  if os.environ.get(field.upper()):
-                      args.extend(['--'+field.replace('_','-'),os.environ[field.upper()]])
-              subprocess.run(args,check=True)
-          PY
           python3 automation/video_library.py verify
       - name: Check video format
         run: |

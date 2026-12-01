@@ -1169,7 +1169,7 @@
       "channels": {
         "instagram": {
           "id": "6b08a6509bf88745f60078ab",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "My initials. Your bag. Interesting ball-fitting strategy.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1191,11 +1191,13 @@
               }
             }
           },
-          "scheduled_at": "2026-11-26T21:36:13.788194+00:00"
+          "scheduled_at": "2026-11-26T21:36:13.788194+00:00",
+          "published_at": "2026-12-01T00:04:23.221Z",
+          "published_confirmed_at": "2026-12-01T02:01:34.441187+00:00"
         },
         "facebook": {
           "id": "6b08a65482b7c4bc16523e93",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Finding your lost Pro V1 in your buddy\u2019s bag is a very specific trust exercise. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1216,11 +1218,13 @@
               }
             }
           },
-          "scheduled_at": "2026-11-26T21:36:13.788194+00:00"
+          "scheduled_at": "2026-11-26T21:36:13.788194+00:00",
+          "published_at": "2026-12-01T00:02:38.481Z",
+          "published_confirmed_at": "2026-12-01T02:01:34.441206+00:00"
         },
         "youtube": {
           "id": "6b08a6582b711838a8b9de01",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "My initials. Your bag. Interesting ball-fitting strategy.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1246,7 +1250,9 @@
               }
             }
           },
-          "scheduled_at": "2026-11-26T21:36:13.788194+00:00"
+          "scheduled_at": "2026-11-26T21:36:13.788194+00:00",
+          "published_at": "2026-12-01T00:02:20.649Z",
+          "published_confirmed_at": "2026-12-01T02:01:34.441211+00:00"
         }
       },
       "sha256": "0536572fd77a7ac197f7c2c5f4ab16a3d9b44c877640406e1cc84e59b936df34"

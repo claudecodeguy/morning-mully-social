@@ -88,13 +88,31 @@ def sync():
             headers[kind] = next(csv.reader(stream))
     with audit_path.open(encoding='utf-8-sig', newline='') as stream:
         audit_fields = next(csv.reader(stream))
+    # A supplied source link/date is not evidence that a claim was independently checked.
+    # Add explicit audit fields and hold every unverified, unpublished statistic.
+    headers['stat'] = list(dict.fromkeys(headers['stat'] +
+        ['fact_check_status', 'fact_check_date', 'fact_check_note']))
+    for row in stats:
+        row.setdefault('fact_check_status', '')
+        row.setdefault('fact_check_date', '')
+        row.setdefault('fact_check_note', '')
     # Backfill owner approval for valid pre-existing catalog rows without changing identity,
-    # copy, or publication fields. Unsourced statistics remain held from publishing.
+    # copy, or publication history.
     audit_by_id = {row['post_id']: row for row in audit}
     ordered_existing = sorted((row for group in records.values() for row in group),
                               key=lambda row: row['post_id'])
     first_by_hash = {}
     updated_existing = False
+    for row in stats:
+        if not plan.statistic_is_source_checked(row) and row.get('publish_status') == 'UNPUBLISHED':
+            row['fact_check_status'] = 'FACT_CHECK_REQUIRED'
+            row['fact_check_date'] = ''
+            row['fact_check_note'] = ''
+            row['publish_status'] = 'FACT_CHECK_REQUIRED'
+            note = 'Claim not independently fact-checked; held from publishing.'
+            if note not in row.get('notes', ''):
+                row['notes'] = (row.get('notes', '') + ' ' + note).strip()
+            updated_existing = True
     for row in ordered_existing:
         digest = audit_by_id[row['post_id']]['sha256']
         canonical = first_by_hash.setdefault(digest, row['post_id'])

@@ -159,7 +159,21 @@ def occupied(posts, channel):
 
 
 def matching(post, body):
-    return post['channelId'] == body['channelId'] and post['text'] == body['text']
+    if post['channelId'] != body['channelId'] or post['text'] != body['text']:
+        return False
+    def asset_urls(assets):
+        urls = set()
+        for asset in assets or []:
+            if asset.get('source'):
+                urls.add(asset['source'])
+            for kind in ('image', 'video'):
+                item = asset.get(kind)
+                if isinstance(item, dict) and item.get('url'):
+                    urls.add(item['url'])
+        return urls
+    expected = asset_urls(body.get('assets'))
+    actual = asset_urls(post.get('assets'))
+    return bool(expected and expected.intersection(actual))
 
 
 def reconcile(ledger, posts):

@@ -16,6 +16,7 @@ from pathlib import Path
 import newsletter
 import plan
 import publish
+import carousel
 
 REPO = 'claudecodeguy/morning-mully-social'
 ROOT = plan.ROOT
@@ -253,16 +254,19 @@ def main():
     parser.add_argument('--output-dir', default='reports/cloud-newsletter')
     parser.add_argument('--now', help='Offline dry-run clock only')
     parser.add_argument('--watchdog', action='store_true')
+    parser.add_argument('--draft', action='store_true', help='Create a Buffer draft from a date-pinned issue; never schedule or publish')
     args = parser.parse_args()
-    if args.live and (args.feed_file or args.now or os.environ.get('PUBLISHING_ENABLED') != 'true'
+    if args.live and (args.feed_file or args.now or args.draft or os.environ.get('PUBLISHING_ENABLED') != 'true'
                       or os.environ.get('GITHUB_REF') != 'refs/heads/main'):
         raise RuntimeError('Live mode requires enabled main and real current RSS/time')
-    now = datetime.fromisoformat(args.now) if args.now and not args.live else datetime.now(newsletter.TZ)
+    if args.draft and (not args.now or os.environ.get('GITHUB_REF') != 'refs/heads/main'):
+        raise RuntimeError('Draft mode requires a date-pinned issue and the main branch')
+    now = datetime.fromisoformat(args.now) if args.now and (not args.live or args.draft) else datetime.now(newsletter.TZ)
     local = now.astimezone(newsletter.TZ)
-    if local.weekday() not in (0,2,4) or (args.live and not args.watchdog and not 11 <= local.hour <= 18):
+    if not args.draft and (local.weekday() not in (0,2,4) or (args.live and not args.watchdog and not 11 <= local.hour <= 18)):
         print('Outside newsletter publishing window; no writes')
         return
-    store = Store(os.environ.get('GITHUB_TOKEN')) if args.live else None
+    store = Store(os.environ.get('GITHUB_TOKEN')) if args.live or args.draft else None
     if args.watchdog:
         path = 'data/newsletter-' + str(local.date()) + '-publication.json'
         raw, _ = store.get(path) if store else (None,None)
@@ -291,26 +295,25 @@ def main():
         return
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    if not history.data.get('image_url'):
-        output = out/'newsletter.png'
-        meta = render(issue, output)
-        history.data.update(captions=captions(issue),alt_text='Morning Mully newsletter: ' + issue['title'],graphic=meta)
-        if args.live:
-            path = 'assets/newsletters/' + issue['issue_date'] + '-cloud.png'
-            _, existing_sha = store.get(path)
-            result = store.put(path, output.read_bytes(), existing_sha)
-            # Immutable raw URL is immediately available and does not depend on Pages rebuilding.
-            url = f"https://raw.githubusercontent.com/{REPO}/{result['commit']['sha']}/{path}"
-            if hashlib.sha256(fetch(url)).hexdigest() != meta['sha256']:
-                raise RuntimeError('Public graphic checksum failed; no Buffer writes')
-            history.data['image_url'] = url
+    carousel_dir = out / 'carousel'
+    if not history.data.get('carousel'):
+        data, files = carousel.build(issue, carousel_dir)
+        if args.live or args.draft:
+            urls = carousel.host(files, issue['issue_date'], store, fetch)
+            history.data['carousel'] = {'slides': data, 'image_urls': urls}
             history.save()
-    if not args.live:
+        else:
+            history.data['carousel'] = {'slides': data, 'image_urls': []}
+            (out/'preview.json').write_text(json.dumps(history.data,indent=2,ensure_ascii=False)+'\n')
+            print('DRY RUN: validated and rendered six slides; zero Buffer or GitHub writes')
+            return
+    if not args.live and not args.draft:
         (out/'preview.json').write_text(json.dumps(history.data,indent=2,ensure_ascii=False)+'\n')
-        print('DRY RUN: rendered cover/captions; zero Buffer or GitHub writes')
+        print('DRY RUN: carousel already prepared; zero Buffer or GitHub writes')
         return
-    # Do not call Buffer again until persisted graphic metadata and delivery intent are available.
-    deliver(publish.Buffer(os.environ.get('BUFFER_API_KEY')),history,issue)
+    # A durable carousel manifest and all six public, checksum-verified URLs exist before Buffer is called.
+    carousel.deliver(publish.Buffer(os.environ.get('BUFFER_API_KEY')), history,
+                     history.data['carousel']['slides'], history.data['carousel']['image_urls'], now, draft=args.draft)
 
 
 if __name__ == '__main__':

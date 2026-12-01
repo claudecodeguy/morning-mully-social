@@ -209,7 +209,7 @@ def refill(api, ledger, images, videos, now, live=False):
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
     default_slots = max(int(daily_targets.get('instagram',1)),int(daily_targets.get('facebook',1)))
-    for queue_pass in ('primary_video', 'daily_image', 'extra_video'):
+    for queue_pass in ('daily_image', 'primary_video', 'extra_video'):
         for n in range(15):
             day = now.astimezone(tz).date() + timedelta(days=n)
             if queue_pass in ('primary_video', 'extra_video'):

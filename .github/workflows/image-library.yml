@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: morning-mully-image-library
+  group: morning-mully-media-catalog
   cancel-in-progress: false
 jobs:
   intake:
@@ -37,7 +37,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/memes.csv data/statistics.csv data/asset_audit.csv assets/quarantine
+          git fetch origin main
+          git rebase origin/main
+          git add -A images data/memes.csv data/statistics.csv data/asset_audit.csv assets/quarantine
           if ! git diff --cached --quiet; then
             git commit -m 'Register and validate uploaded images [skip ci]'
             git push origin HEAD:main

@@ -23,15 +23,14 @@ def rows(filename):
 
 
 def statistic_is_source_checked(row):
-    """Require a dated HTTPS source from an authoritative golf organization."""
+    """Require an explicit current fact-check against an authoritative HTTPS source."""
     if row.get("content_type") != "stat":
         return True
     source = row.get("source_url", "").strip()
-    if not source or not row.get("source_name", "").strip() or not row.get("source_verified_as_supplied", "").strip():
-        return False
+    fact_status = row.get("fact_check_status", "").strip().upper()
     try:
         parsed = urlparse(source)
-        checked = date.fromisoformat(row["source_verified_as_supplied"][:10])
+        checked = date.fromisoformat(row.get("fact_check_date", "")[:10])
     except (ValueError, TypeError):
         return False
     trusted = ("pgatour.com", "lpga.com", "masters.com", "rydercup.com",
@@ -39,7 +38,8 @@ def statistic_is_source_checked(row):
                "europeantour.com", "champions-tour.com", "golfchannel.com",
                "usopen.com", "pgachampionship.com", "tigerwoods.com", "pgatourhq.com")
     host = (parsed.hostname or "").lower()
-    return (parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in trusted)
+    return (fact_status == "VERIFIED" and bool(row.get("fact_check_note", "").strip())
+            and parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in trusted)
             and checked <= datetime.now(ZoneInfo(CONFIG["timezone"])).date())
 
 

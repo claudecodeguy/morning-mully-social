@@ -135,6 +135,16 @@ class VideoTests(unittest.TestCase):
         self.assertTrue(all(p['channelId']!=publish.ALL_CHANNELS['youtube'] for p in self.api.writes))
         self.assertEqual(publish.occupied(self.api.items,publish.ALL_CHANNELS['youtube']),10)
 
+    def test_matching_requires_the_same_media_asset(self):
+        row=next(r for r in self.videos if r['post_id']=='V041')
+        body=rolling_queue.video_payload(row,'instagram','2026-12-01T00:00:00+00:00')
+        different={'channelId':body['channelId'],'text':body['text'],
+                   'assets':[{'source':'https://example.com/other.mp4'}]}
+        same={'channelId':body['channelId'],'text':body['text'],
+              'assets':[{'source':row['public_url']}]}
+        self.assertFalse(publish.matching(different,body))
+        self.assertTrue(publish.matching(same,body))
+
     def test_external_duplicate_source_blocks_even_with_new_caption(self):
         priority=next(r for r in self.videos if r['post_id']=='V041')
         self.api.items=[{'id':'old','channelId':publish.CHANNELS['instagram'],'text':'different',

@@ -133,27 +133,33 @@ def sync():
     if len(known) != len(records):
         raise ValueError('Duplicate video paths')
     for name, path in sorted(discovered.items()):
-        with path.open('rb') as source:
-            digest = hashlib.file_digest(source, 'sha256').hexdigest()
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        valid_mp4_header = len(data) >= 8 and data[4:8] == b'ftyp'
         if name not in known:
             number = max([int(r['post_id'][1:]) for r in records] + [0]) + 1
             row = dict.fromkeys(FIELDS, '')
             row.update(post_id=f'V{number:03}', filename=name, category=category(name), sha256=digest,
-                       public_url=public_url(name), approval_status='APPROVED',
-                       review_notes='Auto-approved by repository owner instruction; copy generated conservatively from filename/category.')
+                       public_url=public_url(name),
+                       approval_status='APPROVED' if valid_mp4_header else 'BLOCKED',
+                       review_notes=('Auto-approved by repository owner instruction; copy generated conservatively from filename/category.'
+                                     if valid_mp4_header else 'Blocked: file is not a valid MP4 container.'))
             row.update(generated_copy(row))
             records.append(row)
         else:
             row = known[name]
             if row['sha256'] != digest:
-                row.update(sha256=digest, approval_status='APPROVED',
-                           review_notes='Auto-approved by repository owner instruction; existing ID and publication history retained.')
+                row.update(sha256=digest,
+                           approval_status='APPROVED' if valid_mp4_header else 'BLOCKED',
+                           review_notes=('Auto-approved by repository owner instruction; existing ID and publication history retained.'
+                                         if valid_mp4_header else 'Blocked: replacement is not a valid MP4 container; existing history retained.'))
                 fill_missing_copy(row)
             row['public_url'] = public_url(name)
-            if row.get('approval_status') != 'APPROVED' and row.get('approval_status') != 'DUPLICATE':
+            if row.get('approval_status') not in ('APPROVED', 'BLOCKED', 'DUPLICATE'):
                 fill_missing_copy(row)
-                row['approval_status'] = 'APPROVED'
-                row['review_notes'] = 'Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
+                row['approval_status'] = 'APPROVED' if valid_mp4_header else 'BLOCKED'
+                row['review_notes'] = ('Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
+                                       if valid_mp4_header else 'Blocked: file is not a valid MP4 container; existing history retained.')
     # The owner has authorized automatic approval for all non-duplicate repository uploads.
     for row in records:
         fill_missing_copy(row)
@@ -218,7 +224,9 @@ def validate(remote=False):
         url = public_url(r['filename'])
         path = discovered[r['filename']]
         data = path.read_bytes()
-        if r['public_url'] != url or hashlib.sha256(data).hexdigest() != r['sha256'] or data[4:8] != b'ftyp':
+        invalid_container = len(data) < 8 or data[4:8] != b'ftyp'
+        if r['public_url'] != url or hashlib.sha256(data).hexdigest() != r['sha256'] or (
+                invalid_container and r.get('approval_status') != 'BLOCKED'):
             raise ValueError('Video mapping/checksum/MP4 mismatch: ' + r['post_id'])
         if r['approval_status'] == 'APPROVED':
             if any(not r[f].strip() for f in ['instagram_caption','facebook_caption','youtube_title','youtube_description']):
@@ -236,15 +244,36 @@ def validate(remote=False):
 
 
 def probe():
-    """Conservative format shared by Reels and Shorts; no transcoding or paid services."""
-    for r in validate():
-        result = subprocess.check_output(['ffprobe','-v','quiet','-show_streams','-show_format',
-            '-of','json',str(files()[r['filename']])], text=True)
-        info = json.loads(result)
-        stream = next(s for s in info['streams'] if s['codec_type'] == 'video')
-        if stream['codec_name'] != 'h264' or stream['width'] > stream['height'] or not 3 <= float(info['format']['duration']) <= 60:
-            raise ValueError('Requires manual format review: ' + r['filename'])
-        print(r['post_id'], r['filename'], stream['width'], stream['height'], info['format']['duration'])
+    """Block corrupt or incompatible videos without stopping other valid uploads."""
+    records = validate()
+    paths = files()
+    changed = False
+    for row in records:
+        if row.get('approval_status') == 'BLOCKED':
+            print('BLOCKED', row['post_id'], row['filename'], row.get('review_notes',''))
+            continue
+        try:
+            result = subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format',
+                '-of','json',str(paths[row['filename']])], text=True, stderr=subprocess.DEVNULL)
+            info = json.loads(result)
+            stream = next(s for s in info['streams'] if s.get('codec_type') == 'video')
+            duration = float(info['format']['duration'])
+            valid = (stream.get('codec_name') == 'h264' and stream.get('width',0) < stream.get('height',0)
+                     and 3 <= duration <= 60)
+            reason = 'requires portrait H.264 MP4 between 3 and 60 seconds'
+        except (OSError, subprocess.CalledProcessError, ValueError, StopIteration, KeyError):
+            valid = False
+            reason = 'ffprobe could not read a valid video stream'
+        if not valid:
+            row['approval_status'] = 'BLOCKED'
+            row['review_notes'] = 'Blocked: ' + reason
+            print('BLOCKED', row['post_id'], row['filename'], reason)
+            changed = True
+            continue
+        print(row['post_id'], row['filename'], stream['width'], stream['height'], duration)
+    if changed:
+        write(records)
+    validate()
 
 
 def main():

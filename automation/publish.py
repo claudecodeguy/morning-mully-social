@@ -158,22 +158,23 @@ def occupied(posts, channel):
     return sum(p['channelId'] == channel and p['status'] != 'sent' for p in posts)
 
 
+def asset_urls(post):
+    urls = set()
+    for asset in post.get('assets', []) or []:
+        if asset.get('source'):
+            urls.add(asset['source'])
+        for kind in ('image', 'video'):
+            item = asset.get(kind)
+            if isinstance(item, dict) and item.get('url'):
+                urls.add(item['url'])
+    return urls
+
+
 def matching(post, body):
     if post['channelId'] != body['channelId'] or post['text'] != body['text']:
         return False
-    def asset_urls(assets):
-        urls = set()
-        for asset in assets or []:
-            if asset.get('source'):
-                urls.add(asset['source'])
-            for kind in ('image', 'video'):
-                item = asset.get(kind)
-                if isinstance(item, dict) and item.get('url'):
-                    urls.add(item['url'])
-        return urls
-    expected = asset_urls(body.get('assets'))
-    actual = asset_urls(post.get('assets'))
-    return bool(expected and expected.intersection(actual))
+    expected = asset_urls(body)
+    return bool(expected and expected.intersection(asset_urls(post)))
 
 
 def reconcile(ledger, posts):
@@ -208,7 +209,9 @@ def refill(api, ledger, records, now, live=False):
     used = {e['post_id'] for e in ledger.data['entries']}
     last_kind = ledger.data['entries'][-1]['kind'] if ledger.data['entries'] else 'stat'
     floor = max([now] + [instant(p['dueAt']) for p in posts if p.get('dueAt') and p['status'] != 'sent'])
-    bank = {kind: [r for r in records if r['content_type'] == kind and plan.eligible(r) and r['post_id'] not in used]
+    already_queued_assets = {url for post in posts for url in asset_urls(post)}
+    bank = {kind: [r for r in records if r['content_type'] == kind and plan.eligible(r)
+                   and r['post_id'] not in used and plan.image_url(r) not in already_queued_assets]
             for kind in ('meme', 'stat')}
     log = []
     # Repair a known partial pair before considering more content. Unknown intents always fail closed.

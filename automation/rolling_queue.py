@@ -195,22 +195,32 @@ def refill(api, ledger, images, videos, now, live=False):
         return complete
 
     # Restore any missing channel, without resending completed channels.
-    for entry in ledger.data['entries']:
+    def refill_priority(entry):
+        day = min(publish.instant(t).astimezone(tz).date() for t in entry['due'].values())
+        if entry['kind'] == 'video':
+            priority = 0 if int(entry.get('slot', 1)) == 1 else 2
+        else:
+            priority = 1
+        return day, priority
+
+    # Fill each date's required video/image pair before optional second reels.
+    for entry in sorted(ledger.data['entries'], key=refill_priority):
         if set(entry['channels']) != set(services(entry)):
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
     default_slots = max(int(daily_targets.get('instagram',1)),int(daily_targets.get('facebook',1)))
-    for video_pass in (True, False):
+    for queue_pass in ('daily_image', 'primary_video', 'extra_video'):
         for n in range(15):
             day = now.astimezone(tz).date() + timedelta(days=n)
-            if video_pass:
+            if queue_pass in ('primary_video', 'extra_video'):
                 if n > int(plan.CONFIG.get('video_queue_days',3)):
                     continue
                 required_slots = default_slots
+                slots = [1] if queue_pass == 'primary_video' else range(2, required_slots + 1)
                 existing = [e for e in ledger.data['entries'] if e['kind'] == 'video'
                             and any(publish.instant(t).astimezone(tz).date() == day for t in e['due'].values())]
                 occupied_slots = {int(e.get('slot',1)) for e in existing}
-                for slot in range(1, required_slots + 1):
+                for slot in slots:
                     if slot in occupied_slots:
                         continue
                     services_for_kind = publish.ALL_CHANNELS if slot == 1 else publish.CHANNELS
@@ -240,6 +250,8 @@ def refill(api, ledger, images, videos, now, live=False):
                     send(entry)
                 continue
 
+            if n > int(plan.CONFIG.get('video_queue_days', 2)):
+                continue  # Reserve the rolling window for a daily video-and-image pair first.
             kind = plan.CONFIG['calendar'][day.strftime('%A')]
             # Keep one image post on every day, including newsletter days.
             previous_image = next((e['kind'] for e in reversed(ledger.data['entries'])

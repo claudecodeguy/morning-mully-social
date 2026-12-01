@@ -113,6 +113,7 @@ def refill(api, ledger, images, videos, now, live=False):
                       and r['public_url'] not in existing_video_urls]
     priorities = {pid:index for index,pid in enumerate(plan.CONFIG.get('video_priority', []))}
     banks['video'].sort(key=lambda row:(priorities.get(row['post_id'],len(priorities)),int(row['post_id'][1:])))
+    test_days = int(plan.CONFIG.get('content_test_days',14))
     test_dates = set(ledger.data.get('content_test_dates', []))
     for item in ledger.data['entries']:
         if item.get('content_test') and item.get('due'):
@@ -199,7 +200,6 @@ def refill(api, ledger, images, videos, now, live=False):
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
     default_slots = max(int(daily_targets.get('instagram',1)),int(daily_targets.get('facebook',1)))
-    test_days = int(plan.CONFIG.get('content_test_days',14))
     for video_pass in (True, False):
         for n in range(15):
             day = now.astimezone(tz).date() + timedelta(days=n)

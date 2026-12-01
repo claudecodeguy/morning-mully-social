@@ -117,6 +117,9 @@ def validate_library(remote=False):
         a = audit[row['post_id']]
         if row['image_path'] != a['image_path'] or row['source_image_filename'] != a['source_filename']:
             raise RuntimeError('Image mapping mismatch: ' + row['post_id'])
+        paths.add(row['image_path'])
+        if row.get('approval_status') != 'APPROVED' or a.get('approval_status') != 'APPROVED':
+            continue  # Blocked/unapproved legacy rows remain recorded but can never enter a queue.
         url = plan.image_url(row)
         data = (plan.ROOT / row['image_path']).read_bytes()
         if hashlib.sha256(data).hexdigest() != a['sha256'] or not (
@@ -128,7 +131,6 @@ def validate_library(remote=False):
             raise RuntimeError('Legacy publication IDs need ledger import: ' + row['post_id'])
         if len(plan.make_captions(row)['instagram']) > 2200:
             raise RuntimeError('Instagram caption exceeds limit: ' + row['post_id'])
-        paths.add(row['image_path'])
         if remote:
             with urllib.request.urlopen(url, timeout=30) as response:
                 if hashlib.sha256(response.read()).hexdigest() != a['sha256']:

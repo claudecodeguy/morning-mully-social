@@ -53,7 +53,7 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(len(self.api.writes), 18)
 
     def test_all_assets_and_urls(self):
-        self.assertEqual(len(self.records),61)
+        self.assertEqual(len(self.records),len(plan.rows('memes.csv')) + len(plan.rows('statistics.csv')))
         for row in self.records:
             self.assertTrue(plan.image_url(row).endswith(row['image_path']))
 

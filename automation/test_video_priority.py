@@ -104,6 +104,12 @@ class PriorityTests(unittest.TestCase):
                         and 'video' in p['assets'][0] and publish.instant(p['dueAt']).astimezone(tz).date()==day]
                     expected=1 if service=='youtube' else 2
                     self.assertEqual(len(delivered),expected,f'{day} {service}: daily video coverage')
+                    if service in ('instagram','facebook'):
+                        daily_images=[p for p in api.items if p['channelId']==cid and p['status']=='sent'
+                            and 'image' in p['assets'][0]
+                            and '/images/' in p['assets'][0]['image']['url']
+                            and publish.instant(p['dueAt']).astimezone(tz).date()==day]
+                        self.assertGreaterEqual(len(daily_images),1,f'{day} {service}: daily image coverage')
             self.assertEqual(len(sent_newsletters),42)
             for before in original:
                 after=next(p for p in api.items if p['id']==before['id'])

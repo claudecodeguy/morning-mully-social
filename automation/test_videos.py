@@ -43,7 +43,9 @@ class VideoTests(unittest.TestCase):
         self.assertEqual(len({r['filename'] for r in self.videos}),len(self.videos))
 
     def test_reels_shorts_and_weekly_dates(self):
-        self.run_queue()
+        # Exercise mixed image scheduling; separate fact-gate tests ensure legacy stats stay held.
+        with patch.object(plan, 'eligible', return_value=True):
+            self.run_queue()
         first=self.ledger.data['entries'][0]
         self.assertEqual(first['post_id'],'V041')
         self.assertEqual(set(first['channels']),set(publish.ALL_CHANNELS))

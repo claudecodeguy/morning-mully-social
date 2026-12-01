@@ -117,6 +117,8 @@ def validate_library(remote=False):
         a = audit[row['post_id']]
         if row['image_path'] != a['image_path'] or row['source_image_filename'] != a['source_filename']:
             raise RuntimeError('Image mapping mismatch: ' + row['post_id'])
+        if row['image_path'] in paths:
+            raise RuntimeError('Duplicate image path: ' + row['post_id'])
         paths.add(row['image_path'])
         if row.get('approval_status') != 'APPROVED' or a.get('approval_status') != 'APPROVED':
             continue  # Blocked/unapproved legacy rows remain recorded but can never enter a queue.
@@ -125,7 +127,7 @@ def validate_library(remote=False):
         if hashlib.sha256(data).hexdigest() != a['sha256'] or not (
                 data.startswith(b'\xff\xd8') or data.startswith(b'\x89PNG\r\n\x1a\n')):
             raise RuntimeError('Image checksum/format mismatch: ' + row['post_id'])
-        if row['image_path'] in paths or not row['instagram_caption'] or not row['alt_text']:
+        if not row['instagram_caption'] or not row['alt_text']:
             raise RuntimeError('Duplicate path or missing content: ' + row['post_id'])
         if any(row.get(k) for k in ('buffer_ig_id', 'buffer_fb_id', 'published_at')):
             raise RuntimeError('Legacy publication IDs need ledger import: ' + row['post_id'])

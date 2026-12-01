@@ -155,7 +155,7 @@ def sync():
                                          if valid_mp4_header else 'Blocked: replacement is not a valid MP4 container; existing history retained.'))
                 fill_missing_copy(row)
             row['public_url'] = public_url(name)
-            if row.get('approval_status') not in ('APPROVED', 'BLOCKED', 'DUPLICATE'):
+            if row.get('approval_status') not in ('APPROVED', 'BLOCKED', 'DUPLICATE') and not row.get('duplicate_of'):
                 fill_missing_copy(row)
                 row['approval_status'] = 'APPROVED' if valid_mp4_header else 'BLOCKED'
                 row['review_notes'] = ('Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'

@@ -1,20 +1,20 @@
-name: Morning Mully - Video library intake and validation
+name: Morning Mully - Automatic media intake
 on:
   push:
     branches: [main]
-    paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', '.github/workflows/video-library.yml', '.github/workflows/image-library.yml']
+    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video_library.py', 'automation/image_library.py', 'automation/plan.py', 'automation/publish.py', 'automation/rolling_queue.py', 'automation/settings.json', '.github/workflows/video-library.yml']
   pull_request:
-    paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video*.py', 'automation/image_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', 'automation/test_*.py', '.github/workflows/video-library.yml', '.github/workflows/image-library.yml']
+    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video*.py', 'automation/image_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', 'automation/test_*.py', '.github/workflows/video-library.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  # Serialize catalog mutations and rerun validation on each reviewed media update.
   group: morning-mully-media-catalog
   cancel-in-progress: false
 jobs:
   library:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
@@ -22,32 +22,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Discover uploads and auto-approve valid unique videos
+      - name: Install media validators and caption dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg tesseract-ocr
+          python3 -m pip install -r automation/requirements.txt
+      - name: Discover uploads, auto-approve, and validate
         run: |
           python3 automation/video_library.py sync
           python3 automation/video_library.py verify
-      - name: Check video format
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
+          python3 automation/image_library.py sync
           python3 automation/video_library.py probe
-      - name: Install existing newsletter test dependencies
-        run: python3 -m pip install -r automation/requirements.txt
+          python3 automation/publish.py
       - name: Run regression tests
         run: python3 -m unittest discover -s automation -p 'test_*.py' -v
-      - name: Save library (does not activate publishing)
+      - name: Save catalogs and quarantined invalid images
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch origin main
           git rebase origin/main
-          git add data/videos.csv
+          git add data/videos.csv data/memes.csv data/statistics.csv data/asset_audit.csv
+          git add -A images assets/quarantine
           if ! git diff --cached --quiet; then
-            git commit -m 'Discover or approve video library entries [skip ci]'
+            git commit -m 'Register and validate uploaded social media [skip ci]'
             git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: video-library
-          path: data/videos.csv
+          name: media-libraries
+          path: |
+            data/videos.csv
+            data/memes.csv
+            data/statistics.csv
+            data/asset_audit.csv

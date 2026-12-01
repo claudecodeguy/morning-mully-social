@@ -1905,7 +1905,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b0f1cf1b1ec587c3680f816",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Three mulligans for him. One foot wedge for me. Suddenly we\u2019re discussing the rules. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1925,7 +1926,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-01T19:15:56.734054+00:00"
         }
       },
       "sha256": "a353c00e8eed6e28141b82e1c034fb02bb02a265aac0d7c1b41ce6ad910eb3cb",

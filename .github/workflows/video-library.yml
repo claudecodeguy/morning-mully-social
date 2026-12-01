@@ -2,9 +2,10 @@ name: Morning Mully - Video library and approval
 on:
   push:
     branches: [main]
-    paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video_library.py', '.github/workflows/video-library.yml']
+    paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', '.github/workflows/video-library.yml', '.github/workflows/image-library.yml']
   pull_request:
-    paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video*.py', 'automation/rolling_queue.py', 'automation/test_video*.py']
+    paths: ['videos/**', '*.mp4', 'data/videos.csv', 'automation/video*.py', 'automation/image_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', 'automation/test_*.py', '.github/workflows/video-library.yml', '.github/workflows/image-library.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

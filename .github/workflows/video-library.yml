@@ -1,4 +1,4 @@
-name: Morning Mully - Video library and approval
+name: Morning Mully - Video library intake and validation
 on:
   push:
     branches: [main]

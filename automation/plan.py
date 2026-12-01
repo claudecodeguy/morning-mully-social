@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((Path(__file__).parent / "settings.json").read_text())
@@ -21,11 +22,33 @@ def rows(filename):
         return sorted(list(csv.DictReader(f)), key=lambda row: row["post_id"])
 
 
+def statistic_is_source_checked(row):
+    """Require an explicit current fact-check against an authoritative HTTPS source."""
+    if row.get("content_type") != "stat":
+        return True
+    source = row.get("source_url", "").strip()
+    fact_status = row.get("fact_check_status", "").strip().upper()
+    try:
+        parsed = urlparse(source)
+        checked = date.fromisoformat(row.get("fact_check_date", "")[:10])
+    except (ValueError, TypeError):
+        return False
+    trusted = ("pgatour.com", "lpga.com", "masters.com", "rydercup.com",
+               "usga.org", "theopen.com", "randa.org", "golfcanada.ca",
+               "europeantour.com", "champions-tour.com", "golfchannel.com",
+               "usopen.com", "pgachampionship.com", "tigerwoods.com", "pgatourhq.com")
+    host = (parsed.hostname or "").lower()
+    return (fact_status == "VERIFIED" and bool(row.get("fact_check_note", "").strip())
+            and parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in trusted)
+            and checked <= datetime.now(ZoneInfo(CONFIG["timezone"])).date())
+
+
 def eligible(row):
     audit = {r["post_id"]: r for r in rows("asset_audit.csv")}
     return (row.get("approval_status") in APPROVED
             and audit.get(row["post_id"], {}).get("approval_status") in APPROVED
-            and row.get("publish_status") == "UNPUBLISHED")
+            and row.get("publish_status") == "UNPUBLISHED"
+            and statistic_is_source_checked(row))
 
 
 def image_url(row):
@@ -102,6 +125,9 @@ def preview_asset(row, kind, day):
         "approval_status": row.get("approval_status"),
     }
     if not eligible(row):
+        if kind == "stat" and row.get("approval_status") in APPROVED and row.get("publish_status") != "BLOCKED":
+            return item | {"status": "FACT_CHECK_REQUIRED",
+                           "reason": "Statistic is owner-approved, but its claim lacks an explicit fact-check record."}
         return item | {"status": "BLOCKED_APPROVAL", "reason": "This asset is not approved for automatic publishing."}
     try:
         item["image_url"] = image_url(row)
@@ -111,7 +137,7 @@ def preview_asset(row, kind, day):
     item["status"] = "READY_FOR_REVIEW"
     if kind == "stat":
         item["source_url"] = row.get("source_url")
-        item["warning"] = "Statistic is marked ready as supplied, not independently fact-checked."
+        item["warning"] = "Statistic passed the explicit fact-check recorded in the catalog."
     return item
 
 
@@ -150,7 +176,9 @@ def create_plan(start, days, feed=None, feed_error=None):
         if available:
             chosen = available[0]
         else:
-            blocked = [r for r in bank[kind] if r.get("publish_status") == "UNPUBLISHED" and r["post_id"] not in used]
+            blocked = [r for r in bank[kind]
+                       if r.get("publish_status") in ("UNPUBLISHED", "FACT_CHECK_REQUIRED")
+                       and r["post_id"] not in used]
             chosen = blocked[0] if blocked else None
         if chosen is None:
             output.append({"date": day.isoformat(), "type": kind,

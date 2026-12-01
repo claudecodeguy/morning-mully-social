@@ -25,5 +25,27 @@
     "Sunday": "video"
   },
   "video_time": "19:00",
-  "video_queue_days": 3
+  "video_queue_days": 2,
+  "video_posts_per_day": {
+    "instagram": 2,
+    "facebook": 2,
+    "youtube": 1
+  },
+  "daily_image_posts": 1,
+  "content_test_days": 14,
+  "video_priority": [
+    "V041",
+    "V107",
+    "V103",
+    "V067",
+    "V068",
+    "V069",
+    "V070",
+    "V071",
+    "V052",
+    "V057",
+    "V062",
+    "V072",
+    "V077"
+  ]
 }

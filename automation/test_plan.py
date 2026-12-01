@@ -12,22 +12,32 @@ class SchedulerTests(unittest.TestCase):
     def test_library_counts_and_user_approvals(self):
         memes = plan.rows("memes.csv")
         stats = plan.rows("statistics.csv")
-        self.assertEqual(len(memes), 31)
-        self.assertEqual(len(stats), 30)
-        self.assertEqual(sum(plan.eligible(x) for x in memes), 31)
-        self.assertEqual(sum(plan.eligible(x) for x in stats), 30)
+        self.assertGreaterEqual(len(memes), 31)
+        self.assertGreaterEqual(len(stats), 30)
+        self.assertEqual(sum(plan.eligible(x) for x in memes), len(memes))
+        self.assertEqual(sum(plan.eligible(x) for x in stats),
+                         sum(x['approval_status'] == 'APPROVED'
+                             and x['publish_status'] == 'UNPUBLISHED'
+                             and plan.statistic_is_source_checked(x) for x in stats))
 
     def test_weekend_uses_approved_content(self):
         items = plan.create_plan(date(2026, 11, 14), 2, [], "Offline test")
         self.assertEqual(items[0]["type"], "meme")
         self.assertEqual(items[0]["status"], "READY_FOR_REVIEW")
         self.assertEqual(items[1]["post_id"], "S001")
-        self.assertEqual(items[1]["status"], "READY_FOR_REVIEW")
+        self.assertEqual(items[1]["status"], "FACT_CHECK_REQUIRED")
 
     def test_no_duplicate_stats_in_preview(self):
         items = plan.create_plan(date(2026, 11, 15), 15, [], "Offline test")
         ids = [x["post_id"] for x in items if x["type"] == "stat" and x["status"] == "READY_FOR_REVIEW"]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_dated_source_is_not_an_independent_fact_check(self):
+        row = next(x for x in plan.rows("statistics.csv") if x["post_id"] == "S001")
+        self.assertFalse(plan.statistic_is_source_checked(row))
+        row.update(fact_check_status="VERIFIED", fact_check_date="2026-11-29",
+                   fact_check_note="Claim matched against the cited official championship record.")
+        self.assertTrue(plan.statistic_is_source_checked(row))
 
     def test_old_newsletter_not_reused(self):
         issue = [{"title": "Old issue", "link": "https://example.com/old",

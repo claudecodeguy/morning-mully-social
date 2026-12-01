@@ -34,7 +34,7 @@ class VideoPathTests(unittest.TestCase):
         nested = next(r for r in rows if r['category'] == 'deep')
         self.assertTrue(nested['public_url'].endswith('/videos/myth/deep/a%20%23%3F%C3%A9.MP4'))
         self.assertEqual({r['category'] for r in rows}, {'root', 'rules', 'deep'})
-        self.assertTrue(all(r['approval_status'] == 'NEEDS_REVIEW' and not r['instagram_caption'] for r in rows))
+        self.assertTrue(all(r['approval_status'] == 'APPROVED' and r['instagram_caption'] for r in rows))
         self.assertEqual(library.sync(), rows)
         library.validate()
 

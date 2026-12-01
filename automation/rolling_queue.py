@@ -94,22 +94,38 @@ def refill(api, ledger, images, videos, now, live=False):
         publish.reconcile(ledger, posts)
     elif any(r['status'] == 'pending' for e in ledger.data['entries'] for r in e['channels'].values()):
         raise RuntimeError('Uncertain intent; manual reconciliation required')
-    # Preserve the image backlog boundary; videos can fill earlier unused slots.
+    # Preserve the historical boundary as metadata, but place new posts into free
+    # slots around the existing queue instead of waiting behind its final date.
     boundary = ledger.data.get('video_schedule_after')
     if boundary is None:
         boundary = max([now] + [publish.instant(p['dueAt']) for p in posts
             if p.get('dueAt') and p['status'] != 'sent']).isoformat()
         ledger.data['video_schedule_after'] = boundary
-    floor = max(now + timedelta(minutes=15), publish.instant(boundary))
+    floor = now + timedelta(minutes=15)
     tz = ZoneInfo(plan.CONFIG['timezone'])
     rows = {r['post_id']:r for r in images + videos}
     used = {e['post_id'] for e in ledger.data['entries']}
     banks = {kind:[r for r in images if r['content_type'] == kind and plan.eligible(r)
                          and r['post_id'] not in used] for kind in ('meme','stat')}
-    banks['video'] = [r for r in videos if r['approval_status'] == 'APPROVED' and not r.get('duplicate_of') and r['post_id'] not in used]
+    existing_video_urls = {url for post in posts for url in publish.asset_urls(post)}
+    banks['video'] = [r for r in videos if r['approval_status'] == 'APPROVED'
+                      and not r.get('duplicate_of') and r['post_id'] not in used
+                      and r['public_url'] not in existing_video_urls]
+    priorities = {pid:index for index,pid in enumerate(plan.CONFIG.get('video_priority', []))}
+    banks['video'].sort(key=lambda row:(priorities.get(row['post_id'],len(priorities)),int(row['post_id'][1:])))
+    test_days = int(plan.CONFIG.get('content_test_days',14))
+    test_dates = set(ledger.data.get('content_test_dates', []))
+    for item in ledger.data['entries']:
+        if item.get('content_test') and item.get('due'):
+            test_dates.update(publish.instant(t).astimezone(tz).date().isoformat() for t in item['due'].values())
+    ledger.data['content_test_dates'] = sorted(test_dates)
     log = []
+    if len(test_dates) >= test_days:
+        log.append('14-day content test complete; continuing regular rolling queue.')
 
     def services(entry):
+        if entry['kind'] == 'video' and int(entry.get('slot', 1)) == 2:
+            return publish.CHANNELS
         return publish.ALL_CHANNELS if entry['kind'] == 'video' else publish.CHANNELS
 
     def send(entry):
@@ -155,7 +171,7 @@ def refill(api, ledger, images, videos, now, live=False):
                 continue
             if any(publish.matching(p,body) or (entry['kind'] == 'video' and p['channelId'] == cid
                    and any(a.get('source') == row['public_url'] for a in p.get('assets',[]))) for p in fresh):
-                raise RuntimeError('Unrecorded duplicate detected; reconcile before creating')
+                raise RuntimeError('Unrecorded duplicate detected for ' + row['post_id'] + '/' + service + '; reconcile before creating')
             log.append(f"{'SCHEDULE' if live else 'WOULD SCHEDULE'} {row['post_id']} {service} "
                        f"{publish.instant(due).astimezone(tz).isoformat()}")
             if live:
@@ -182,59 +198,92 @@ def refill(api, ledger, images, videos, now, live=False):
     for entry in ledger.data['entries']:
         if set(entry['channels']) != set(services(entry)):
             send(entry)
+    daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
+    default_slots = max(int(daily_targets.get('instagram',1)),int(daily_targets.get('facebook',1)))
     for video_pass in (True, False):
         for n in range(15):
             day = now.astimezone(tz).date() + timedelta(days=n)
-            kind = 'video' if video_pass else plan.CONFIG['calendar'][day.strftime('%A')]
-            if kind == 'newsletter' or (kind == 'video' and n > int(plan.CONFIG.get('video_queue_days',3))):
-                continue
-            slot_floor = now + timedelta(minutes=15) if kind == 'video' else floor
-            services_for_kind = publish.ALL_CHANNELS if kind == 'video' else publish.CHANNELS
-            # Ledger prevents repeated content AND reusing a date even after a post is sent.
-            if any(e['kind'] == kind and any(publish.instant(t).astimezone(tz).date() == day
-                   for t in e['due'].values()) for e in ledger.data['entries']):
-                continue
-            if kind == 'video':
-                dues, reduced = video_slots(day,now,posts,services_for_kind)
-                if all(publish.instant(t) <= now + timedelta(minutes=15) for t in dues.values()):
+            if video_pass:
+                if n > int(plan.CONFIG.get('video_queue_days',3)):
                     continue
-                if reduced:
-                    log.append(f'{day} VIDEO PRIORITY: two-hour spacing unavailable; existing posts preserved')
-                if any(publish.instant(t).astimezone(tz).strftime('%H:%M') != plan.CONFIG['video_time'] for t in dues.values()):
-                    log.append(f'{day} VIDEO PRIORITY: using an alternate time to preserve daily coverage')
-            else:
-                dues = {}
-                for service,cid in services_for_kind.items():
-                    c = channels[cid]
-                    candidates = [datetime.combine(day,time.fromisoformat(t),ZoneInfo(c['timezone']))
-                        for s in c['postingSchedule'] if s['day'] == day.strftime('%a').lower() and not s['paused']
-                        for t in s['times']]
-                    busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
-                        if p['channelId'] == cid and (p.get('sentAt') or p.get('dueAt'))]
-                    video_slot = datetime.combine(day,time.fromisoformat(plan.CONFIG['video_time']),tz)
-                    chosen = [t for t in candidates if t > slot_floor
-                        and abs(t-video_slot) >= timedelta(hours=2)
-                        and not any(abs(t-b) < timedelta(hours=2) for b in busy)]
-                    if candidates and not chosen:
-                        candidate = datetime.combine(day,time(12),tz)
-                        if candidate > slot_floor and not any(abs(candidate-b) < timedelta(hours=2) for b in busy):
-                            chosen = [candidate]
-                    if chosen:
-                        dues[service] = min(chosen).astimezone(timezone.utc).isoformat()
-                if len(dues) != len(services_for_kind):
-                    continue
-            if not banks[kind]:
-                log.append(f'{day} BLOCKED: no approved unused {kind}')
+                required_slots = default_slots
+                existing = [e for e in ledger.data['entries'] if e['kind'] == 'video'
+                            and any(publish.instant(t).astimezone(tz).date() == day for t in e['due'].values())]
+                occupied_slots = {int(e.get('slot',1)) for e in existing}
+                for slot in range(1, required_slots + 1):
+                    if slot in occupied_slots:
+                        continue
+                    services_for_kind = publish.ALL_CHANNELS if slot == 1 else publish.CHANNELS
+                    due_map, reduced = video_slots(day,now,posts,services_for_kind)
+                    if all(publish.instant(t) <= now + timedelta(minutes=15) for t in due_map.values()):
+                        continue
+                    if reduced:
+                        log.append(f'{day} VIDEO PRIORITY: two-hour spacing unavailable; existing posts preserved')
+                    if any(publish.instant(t).astimezone(tz).strftime('%H:%M') != plan.CONFIG['video_time']
+                           for t in due_map.values()):
+                        log.append(f'{day} VIDEO PRIORITY: using alternate times to preserve daily coverage')
+                    if not banks['video']:
+                        log.append(f'{day} BLOCKED: no approved unused video')
+                        break
+                    row = banks['video'][0]
+                    if any(e.get('sha256') == row['sha256'] for e in ledger.data['entries']):
+                        raise RuntimeError('Video bytes already used; renamed duplicate blocked')
+                    is_test_day = day.isoformat() in test_dates or len(test_dates) < test_days
+                    entry = {'post_id':row['post_id'],'kind':'video','slot':slot,'due':due_map,
+                             'channels':{},'sha256':row['sha256'],'content_test':is_test_day}
+                    ledger.data['entries'].append(entry)
+                    occupied_slots.add(slot)
+                    banks['video'].pop(0)
+                    if is_test_day:
+                        test_dates.add(day.isoformat())
+                        ledger.data['content_test_dates'] = sorted(test_dates)
+                    send(entry)
                 continue
-            if kind != 'video' and any(publish.occupied(posts,cid) >= 9 for cid in services_for_kind.values()):
-                log.append(f'{day} {kind} CAPACITY: waiting for queue space on all required channels')
+
+            kind = plan.CONFIG['calendar'][day.strftime('%A')]
+            # Keep one image post on every day, including newsletter days.
+            previous_image = next((e['kind'] for e in reversed(ledger.data['entries'])
+                                   if e['kind'] in ('meme','stat')),None)
+            image_kind = 'stat' if previous_image == 'meme' else 'meme'
+            if not banks.get(image_kind):
+                image_kind = 'meme' if image_kind == 'stat' else 'stat'
+            if not banks.get(image_kind) or any(e['kind'] in ('meme','stat')
+                    and any(publish.instant(t).astimezone(tz).date() == day for t in e['due'].values())
+                    for e in ledger.data['entries']):
                 continue
-            row = banks[kind].pop(0)
-            entry = {'post_id':row['post_id'],'kind':kind,'due':dues,'channels':{}}
-            if kind == 'video':
-                entry['sha256'] = row['sha256']
-                if any(e.get('sha256') == row['sha256'] for e in ledger.data['entries']):
-                    raise RuntimeError('Video bytes already used; renamed duplicate blocked')
+            dues = {}
+            for service,cid in publish.CHANNELS.items():
+                c = channels[cid]
+                candidates = [datetime.combine(day,time.fromisoformat(t),ZoneInfo(c['timezone']))
+                    for sched in c['postingSchedule'] if sched['day'] == day.strftime('%a').lower()
+                    and not sched['paused'] for t in sched['times']]
+                busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
+                    if p['channelId'] == cid and (p.get('sentAt') or p.get('dueAt'))]
+                video_slot = datetime.combine(day,time.fromisoformat(plan.CONFIG['video_time']),ZoneInfo(c['timezone']))
+                chosen = [t for t in candidates if t > now + timedelta(minutes=15)
+                    and abs(t-video_slot) >= timedelta(hours=2)
+                    and not any(abs(t-b) < timedelta(hours=2) for b in busy)]
+                if not chosen:
+                    fallback = [datetime.combine(day,time.fromisoformat(t),ZoneInfo(c['timezone']))
+                                for t in ('12:00','15:00','17:00','10:00','08:00')]
+                    chosen = [t for t in fallback if t > now + timedelta(minutes=15)
+                              and abs(t-video_slot) >= timedelta(hours=2)
+                              and not any(abs(t-b) < timedelta(hours=2) for b in busy)]
+                if chosen:
+                    dues[service] = min(chosen).astimezone(timezone.utc).isoformat()
+            if len(dues) != len(publish.CHANNELS):
+                continue
+            if any(publish.occupied(posts,cid) >= 9 for cid in publish.CHANNELS.values()):
+                log.append(f'{day} image CAPACITY: waiting for queue space on both channels')
+                continue
+            row = banks[image_kind][0]
+            is_test_day = day.isoformat() in test_dates or len(test_dates) < test_days
+            entry = {'post_id':row['post_id'],'kind':image_kind,'due':dues,'channels':{},
+                     'content_test':is_test_day}
             ledger.data['entries'].append(entry)
+            banks[image_kind].pop(0)
+            if is_test_day:
+                test_dates.add(day.isoformat())
+                ledger.data['content_test_dates'] = sorted(test_dates)
             send(entry)
     return log

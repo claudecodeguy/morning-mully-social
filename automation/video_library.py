@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Discover MP4 uploads; preserve reviewed captions and require explicit approval."""
+"""Discover MP4 uploads; automatically approve valid, unique repository uploads."""
 import argparse
 import csv
 import hashlib
 import json
 import os
+import re
 import tempfile
 import subprocess
 import urllib.request
@@ -55,6 +56,53 @@ def category(filename):
     return 'root' if parent == Path('.') else parent.name
 
 
+def generated_copy(row):
+    """Create conservative post copy from the filename/category; never invent a claim or scene."""
+    stem = Path(row['filename']).stem
+    stem = re.sub(r'^MM_B\d+_\d+_', '', stem, flags=re.I)
+    stem = re.sub(r'^(?:MM_)?(?:Nov\d+_)?\d+[_-]+', '', stem, flags=re.I)
+    stem = re.sub(r'^(?:myth|pov|rank|rules|tiger|trivia)[_-]*\d*[_-]*', '', stem, flags=re.I)
+    topic = re.sub(r'[_-]+', ' ', stem).strip()
+    topic = re.sub(r'\s+', ' ', topic).title() or 'Golf'
+    group = category(row['filename'])
+    hashtags = '#Golf #GolfHumor #MorningMully'
+    if group == 'myth':
+        caption = f'Golf myth check: {topic}. What is your take?'
+        title = f'Golf Myth: {topic}'
+    elif group == 'pov':
+        caption = f'A golfer point of view: {topic}. Does this feel familiar?'
+        title = f'POV: {topic} | Golf'
+    elif group == 'rank':
+        caption = f'Golf ranking debate: {topic}. What would you put first?'
+        title = f'Golf Rankings: {topic}'
+    elif group == 'rules':
+        caption = f'A golf rules question about {topic}. What is your call?'
+        title = f'Golf Rules: {topic}'
+    elif group == 'tiger':
+        caption = 'A Tiger Woods golf moment for your feed. Which one stands out to you?'
+        title = f'Tiger Woods: {topic}'
+    elif group == 'trivia':
+        caption = f'Golf trivia: {topic}. What is your answer?'
+        title = f'Golf Trivia: {topic}'
+    else:
+        caption = f'Golf humour: {topic}. Tag the golfer this reminds you of.'
+        title = f'{topic} | Golf Humour'
+    return {
+        'instagram_caption': caption,
+        'facebook_caption': caption,
+        'hashtags': hashtags,
+        'youtube_title': (title[:90] + ' #Shorts')[:100],
+        'youtube_description': caption + '\n\nMore golf from Morning Mully. #Shorts',
+    }
+
+
+def fill_missing_copy(row):
+    """Fill blanks only so supplied captions and titles remain unchanged."""
+    for field, value in generated_copy(row).items():
+        if not row.get(field, '').strip():
+            row[field] = value
+
+
 def migrate(records, discovered):
     """Resolve legacy basenames by their saved hosted path, never by basename alone."""
     base = plan.CONFIG['pages_base_url'].rstrip('/') + '/'
@@ -85,21 +133,40 @@ def sync():
     if len(known) != len(records):
         raise ValueError('Duplicate video paths')
     for name, path in sorted(discovered.items()):
-        with path.open('rb') as source:
-            digest = hashlib.file_digest(source, 'sha256').hexdigest()
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        valid_mp4_header = len(data) >= 8 and data[4:8] == b'ftyp'
         if name not in known:
             number = max([int(r['post_id'][1:]) for r in records] + [0]) + 1
             row = dict.fromkeys(FIELDS, '')
             row.update(post_id=f'V{number:03}', filename=name, category=category(name), sha256=digest,
-                       public_url=public_url(name), approval_status='NEEDS_REVIEW',
-                       review_notes='New upload: review video/audio and add captions before approval.')
+                       public_url=public_url(name),
+                       approval_status='APPROVED' if valid_mp4_header else 'BLOCKED',
+                       review_notes=('Auto-approved by repository owner instruction; copy generated conservatively from filename/category.'
+                                     if valid_mp4_header else 'Blocked: file is not a valid MP4 container.'))
+            row.update(generated_copy(row))
             records.append(row)
         else:
             row = known[name]
             if row['sha256'] != digest:
-                row.update(sha256=digest, approval_status='NEEDS_REVIEW',
-                           review_notes='File replaced; review again. Publication history is retained.')
+                row.update(sha256=digest,
+                           approval_status='APPROVED' if valid_mp4_header else 'BLOCKED',
+                           review_notes=('Auto-approved by repository owner instruction; existing ID and publication history retained.'
+                                         if valid_mp4_header else 'Blocked: replacement is not a valid MP4 container; existing history retained.'))
+                fill_missing_copy(row)
             row['public_url'] = public_url(name)
+            if row.get('approval_status') not in ('APPROVED', 'BLOCKED', 'DUPLICATE') and not row.get('duplicate_of'):
+                fill_missing_copy(row)
+                row['approval_status'] = 'APPROVED' if valid_mp4_header else 'BLOCKED'
+                row['review_notes'] = ('Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
+                                       if valid_mp4_header else 'Blocked: file is not a valid MP4 container; existing history retained.')
+    # The owner has authorized automatic approval for all non-duplicate repository uploads.
+    for row in records:
+        fill_missing_copy(row)
+        if row.get('approval_status') in ('', 'NEEDS_REVIEW') and not row.get('duplicate_of'):
+            row['approval_status'] = 'APPROVED'
+            if not row.get('review_notes'):
+                row['review_notes'] = 'Auto-approved by repository owner instruction; existing ID, captions, and publication history retained.'
     # Keep the original identity/approval; quarantine aliases instead of silently dropping files.
     hashes = {}
     for row in records:
@@ -107,7 +174,7 @@ def sync():
         row['duplicate_of'] = '' if original is row else original['post_id']
         if original is not row:
             row['approval_status'] = 'NEEDS_REVIEW'
-            note = 'Duplicate bytes of ' + original['post_id'] + '; resolve before approval.'
+            note = 'Duplicate bytes of ' + original['post_id'] + '; blocked from publishing.'
             if note not in row['review_notes']:
                 row['review_notes'] = (row['review_notes'] + ' ' + note).strip()
     write(records)
@@ -158,7 +225,9 @@ def validate(remote=False):
         url = public_url(r['filename'])
         path = discovered[r['filename']]
         data = path.read_bytes()
-        if r['public_url'] != url or hashlib.sha256(data).hexdigest() != r['sha256'] or data[4:8] != b'ftyp':
+        invalid_container = len(data) < 8 or data[4:8] != b'ftyp'
+        if r['public_url'] != url or hashlib.sha256(data).hexdigest() != r['sha256'] or (
+                invalid_container and r.get('approval_status') not in ('BLOCKED','NEEDS_REVIEW')):
             raise ValueError('Video mapping/checksum/MP4 mismatch: ' + r['post_id'])
         if r['approval_status'] == 'APPROVED':
             if any(not r[f].strip() for f in ['instagram_caption','facebook_caption','youtube_title','youtube_description']):
@@ -176,45 +245,50 @@ def validate(remote=False):
 
 
 def probe():
-    """Conservative format shared by Reels and Shorts; no transcoding or paid services."""
-    for r in validate():
-        result = subprocess.check_output(['ffprobe','-v','quiet','-show_streams','-show_format',
-            '-of','json',str(files()[r['filename']])], text=True)
-        info = json.loads(result)
-        stream = next(s for s in info['streams'] if s['codec_type'] == 'video')
-        if stream['codec_name'] != 'h264' or stream['width'] > stream['height'] or not 3 <= float(info['format']['duration']) <= 60:
-            raise ValueError('Requires manual format review: ' + r['filename'])
-        print(r['post_id'], r['filename'], stream['width'], stream['height'], info['format']['duration'])
+    """Block corrupt or incompatible videos without stopping other valid uploads."""
+    records = validate()
+    paths = files()
+    changed = False
+    for row in records:
+        if row.get('duplicate_of'):
+            print('BLOCKED', row['post_id'], row['filename'], 'duplicate of ' + row['duplicate_of'])
+            continue
+        if row.get('approval_status') == 'BLOCKED':
+            print('BLOCKED', row['post_id'], row['filename'], row.get('review_notes',''))
+            continue
+        try:
+            result = subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format',
+                '-of','json',str(paths[row['filename']])], text=True, stderr=subprocess.DEVNULL)
+            info = json.loads(result)
+            stream = next(s for s in info['streams'] if s.get('codec_type') == 'video')
+            duration = float(info['format']['duration'])
+            valid = (stream.get('codec_name') == 'h264' and stream.get('width',0) < stream.get('height',0)
+                     and 3 <= duration <= 60)
+            reason = 'requires portrait H.264 MP4 between 3 and 60 seconds'
+        except (OSError, subprocess.CalledProcessError, ValueError, StopIteration, KeyError):
+            valid = False
+            reason = 'ffprobe could not read a valid video stream'
+        if not valid:
+            row['approval_status'] = 'BLOCKED'
+            row['review_notes'] = 'Blocked: ' + reason
+            print('BLOCKED', row['post_id'], row['filename'], reason)
+            changed = True
+            continue
+        print(row['post_id'], row['filename'], stream['width'], stream['height'], duration)
+    if changed:
+        write(records)
+    validate()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['sync','verify','probe','approve'])
+    parser.add_argument('command', choices=['sync','verify','probe'])
     parser.add_argument('--remote', action='store_true')
-    parser.add_argument('--id')
-    for field in ['instagram_caption','facebook_caption','youtube_title','youtube_description','hashtags']:
-        parser.add_argument('--' + field.replace('_','-'))
     args = parser.parse_args()
     if args.command == 'sync':
         sync()
     elif args.command == 'probe':
         probe()
-    elif args.command == 'approve':
-        records = sync()
-        row = next((r for r in records if r['post_id'] == args.id), None)
-        if row is None:
-            parser.error('Unknown video ID')
-        for field in ['instagram_caption','facebook_caption','youtube_title','youtube_description','hashtags']:
-            if getattr(args, field) is not None:
-                row[field] = getattr(args, field)
-        row.update(approval_status='APPROVED', review_notes='Explicitly approved by repository owner.')
-        # Validate before replacing the library on disk.
-        original = (plan.ROOT / 'data/videos.csv').read_bytes()
-        try:
-            write(records); validate()
-        except Exception:
-            (plan.ROOT / 'data/videos.csv').write_bytes(original)
-            raise
     else:
         print('Verified',len(validate(args.remote)), 'videos')
 

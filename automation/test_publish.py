@@ -48,12 +48,14 @@ class PublishingTests(unittest.TestCase):
             return publish.refill(self.api, self.ledger, self.records, self.now, live)
 
     def test_newsletter_capacity_is_reserved(self):
-        with patch.dict(plan.CONFIG, {"evergreen_queue_target": 9}):
+        # Capacity behavior is independent of whether real statistics have cleared the fact gate.
+        with patch.object(plan, 'eligible', return_value=True), patch.dict(
+                plan.CONFIG, {"evergreen_queue_target": 9}):
             publish.refill(self.api, self.ledger, self.records, self.now, True)
         self.assertEqual(len(self.api.writes), 18)
 
     def test_all_assets_and_urls(self):
-        self.assertEqual(len(self.records),61)
+        self.assertEqual(len(self.records),len(plan.rows('memes.csv')) + len(plan.rows('statistics.csv')))
         for row in self.records:
             self.assertTrue(plan.image_url(row).endswith(row['image_path']))
 
@@ -111,11 +113,14 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(self.api.writes[0]['channelId'],publish.CHANNELS['facebook'])
         self.assertEqual(sum(b['text']==first['channels']['instagram']['payload']['text'] and b['channelId']==publish.CHANNELS['instagram'] for b in self.api.writes),0)
 
-    def test_preexisting_caption_blocks_duplicate(self):
-        body=publish.payload(self.records[0],'instagram','2026-11-14T17:00:00+00:00')
+    def test_preexisting_asset_is_skipped_without_stopping_refill(self):
+        row=self.records[0]
+        body=publish.payload(row,'instagram','2026-11-14T17:00:00+00:00')
         self.api.items=[{**body,'id':'external','status':'sent'}]
-        with self.assertRaisesRegex(RuntimeError,'matching caption'): self.run_refill()
-        self.assertEqual(self.api.writes,[])
+        self.run_refill()
+        source=plan.image_url(row)
+        self.assertFalse(any(source in publish.asset_urls(post) for post in self.api.writes))
+        self.assertTrue(self.api.writes)
 
     def test_channel_error_stops_refill(self):
         self.run_refill()

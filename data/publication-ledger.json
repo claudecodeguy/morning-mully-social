@@ -1650,7 +1650,7 @@
       "due": {
         "instagram": "2026-12-02T17:00:00.000Z",
         "facebook": "2026-12-02T15:00:00.000Z",
-        "youtube": "2026-12-03T00:00:00+00:00"
+        "youtube": "2026-12-02T23:00:00.000Z"
       },
       "channels": {
         "instagram": {
@@ -1713,7 +1713,7 @@
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-03T00:00:00+00:00",
+            "dueAt": "2026-12-02T23:00:00.000Z",
             "assets": [
               {
                 "video": {
@@ -1743,7 +1743,7 @@
       "due": {
         "instagram": "2026-12-03T17:00:00.000Z",
         "facebook": "2026-12-03T15:00:00.000Z",
-        "youtube": "2026-12-04T00:00:00+00:00"
+        "youtube": "2026-12-03T23:00:00.000Z"
       },
       "channels": {
         "instagram": {
@@ -1806,7 +1806,7 @@
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-04T00:00:00+00:00",
+            "dueAt": "2026-12-03T23:00:00.000Z",
             "assets": [
               {
                 "video": {

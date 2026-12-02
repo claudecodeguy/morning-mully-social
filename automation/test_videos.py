@@ -248,7 +248,7 @@ class VideoTests(unittest.TestCase):
         self.assertEqual(set(old.values()),{'2026-12-02T00:00:00+00:00'})
         self.assertEqual(primary,{'instagram':'2026-12-02T17:00:00+00:00',
                                   'facebook':'2026-12-02T15:00:00+00:00',
-                                  'youtube':'2026-12-02T23:00:00+00:00'})
+                                  'youtube':'2026-12-02T17:00:00+00:00'})
         self.assertEqual(secondary,{'instagram':'2026-12-03T00:00:00+00:00',
                                     'facebook':'2026-12-03T00:00:00+00:00'})
 
@@ -347,7 +347,7 @@ class VideoTests(unittest.TestCase):
             second=next(e for e in entries if int(e.get('slot',1))==2)
             self.assertEqual(set(first['channels']),set(publish.ALL_CHANNELS))
             expected_second = publish.ALL_CHANNELS if day >= date(2026,12,2) else publish.CHANNELS
-            self.assertEqual(set(second['channels']),set(expected_second))
+            self.assertEqual(set(second['channels']),set(expected_second), f'{day} missing: {set(expected_second)-set(second["channels"])}')
             for service,due in first['due'].items():
                 local=publish.instant(due).astimezone(ZoneInfo('America/Toronto'))
                 expected={'facebook':(10,0),'instagram':(12,0),'youtube':(12,0)}[service] if day.isoformat() >= '2026-12-02' else (19,0)

@@ -22,6 +22,28 @@ REPO = 'claudecodeguy/morning-mully-social'
 ROOT = plan.ROOT
 
 
+
+def email_issue_fallback(now):
+    """Use an explicitly date-pinned, sanitized delivered issue if RSS is late.
+
+    This is only a recovery path for an actual issue, never an invitation to
+    synthesize today's newsletter from a previous issue or general golf news.
+    """
+    date = now.astimezone(newsletter.TZ).date().isoformat()
+    path = ROOT / 'data' / f'newsletter-email-source-{date}.json'
+    if not path.exists():
+        return None
+    item = json.loads(path.read_text(encoding='utf-8'))
+    required = ('title', 'issue_date', 'issue_url', 'text', 'source_kind')
+    if (any(not item.get(field) for field in required)
+            or item['issue_date'] != date
+            or item['source_kind'] != 'delivered_email'
+            or not item['issue_url'].startswith('https://morningmully.beehiiv.com/')
+            or len(item['text']) < 400):
+        raise RuntimeError('Invalid date-pinned newsletter email recovery source')
+    return item
+
+
 def fetch(url, limit=12_000_000):
     req = urllib.request.Request(url, headers={'User-Agent': 'MorningMullyCloud/1.0'})
     with urllib.request.urlopen(req, timeout=30) as response:
@@ -70,8 +92,15 @@ class History:
         if self.data['issue_date'] != issue['issue_date'] or not isinstance(self.data['channels'], dict):
             raise RuntimeError('Invalid newsletter history')
         if self.data.get('issue_url') not in (None, issue['issue_url']):
-            raise RuntimeError('Another issue already used this date; manual review required')
+            # A delivered-email fallback may later acquire its canonical Beehiiv URL.
+            # Do not repost if it is the same date and exact headline.
+            if not (self.data.get('source_kind') == 'delivered_email'
+                    and self.data.get('issue_title') == issue['title']):
+                raise RuntimeError('Another issue already used this date; manual review required')
         self.data['issue_url'] = issue['issue_url']
+        self.data['issue_title'] = issue['title']
+        if issue.get('source_kind') == 'delivered_email':
+            self.data['source_kind'] = 'delivered_email'
 
     def save(self):
         if not self.store:
@@ -282,8 +311,15 @@ def main():
                     raise RuntimeError('Watchdog cannot confirm Buffer delivery: ' + service)
         print('Watchdog: both channels sent today’s newsletter')
         return
-    xml = Path(args.feed_file).read_bytes() if args.feed_file else fetch(plan.CONFIG['feed_url'],3_000_000)
-    issue = newsletter.select_issue(xml, now)
+    recovery = email_issue_fallback(now) if not args.feed_file else None
+    try:
+        xml = Path(args.feed_file).read_bytes() if args.feed_file else fetch(plan.CONFIG['feed_url'],3_000_000)
+        issue = newsletter.select_issue(xml, now)
+    except (urllib.error.URLError, TimeoutError, OSError):
+        if recovery is None:
+            raise
+        issue = None
+    issue = issue or recovery
     if not issue:
         if local.hour >= 18:
             raise RuntimeError('No same-day newsletter by final retry; alert required')

@@ -32,6 +32,38 @@ class CloudTests(unittest.TestCase):
         self.issue={'issue_date':'2026-11-16','title':'Monday golf: the weekend in review',
                     'issue_url':'https://morningmully.beehiiv.com/p/monday','images':[]}
 
+    def test_delivered_december_issue_fallback_is_date_pinned(self):
+        now = __import__('datetime').datetime.fromisoformat('2026-12-02T12:00:00-05:00')
+        issue = cloud.email_issue_fallback(now)
+        self.assertEqual(issue['issue_date'], '2026-12-02')
+        self.assertEqual(issue['title'], "Tiger's back, and I'm taking him at 150-1")
+        self.assertIn("Bryson's mystery driver", issue['text'])
+        self.assertNotIn('link.mail.beehiiv.com', issue['text'])
+        self.assertIsNone(cloud.email_issue_fallback(
+            __import__('datetime').datetime.fromisoformat('2026-12-03T12:00:00-05:00')))
+
+    def test_email_to_canonical_issue_upgrade_preserves_existing_history(self):
+        record = {'issue_date':'2026-12-02', 'issue_url':'https://morningmully.beehiiv.com/',
+                  'issue_title':"Tiger's back, and I'm taking him at 150-1",
+                  'source_kind':'delivered_email', 'channels':{'facebook':{'status':'sent'}}}
+        class Store:
+            def get(self, path):
+                return json.dumps(record).encode('utf-8'), 'testsha'
+        new_issue={'issue_date':'2026-12-02','title':record['issue_title'],
+                   'issue_url':'https://morningmully.beehiiv.com/p/new-verified-url'}
+        history = cloud.History(new_issue, Store())
+        self.assertEqual(history.data['issue_url'],new_issue['issue_url'])
+        self.assertEqual(history.data['channels'], record['channels'])
+        with self.assertRaisesRegex(RuntimeError, 'Another issue'):
+            cloud.History({**new_issue, 'title':'Different issue'}, Store())
+
+    def test_newsletter_workflow_has_independent_recovery_trigger(self):
+        workflow = (cloud.ROOT / '.github/workflows/newsletter-cloud.yml').read_text()
+        self.assertIn('workflow_run:', workflow)
+        self.assertIn("'Morning Mully - Buffer refill (activation gated)'", workflow)
+        self.assertIn('newsletter-recovery-trigger.json', workflow)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'",workflow)
+
     def test_publishes_once_and_readback_is_idempotent(self):
         cloud.deliver(self.api,self.history,self.issue)
         self.assertEqual(len(self.api.writes),2)

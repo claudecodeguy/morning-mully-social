@@ -19,6 +19,24 @@ class CarouselTest(unittest.TestCase):
             "mode": "shareNow", "schedulingType": "automatic",
         })
 
+    def test_december_two_pinned_slides_are_grounded_in_delivered_issue(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        import cloud_newsletter as cloud
+        issue=cloud.email_issue_fallback(datetime.fromisoformat('2026-12-02T12:00:00-05:00'))
+        pinned=carousel.ROOT/'data/newsletter-slides-2026-12-02.json'
+        self.assertTrue(pinned.exists())
+        data=json.loads(pinned.read_text(encoding='utf-8'))
+        self.assertEqual(data['issue_day'],'Wednesday')
+        with tempfile.TemporaryDirectory() as tmp:
+            slides=Path(tmp)/'slides.json'
+            text=Path(tmp)/'issue.txt'
+            slides.write_text(json.dumps(data,ensure_ascii=False))
+            text.write_text(issue['text'])
+            code,problems=carousel.validate_copy(slides,text)
+            self.assertEqual(code,0,problems)
+
     def test_image_readback_preserves_asset_order(self):
         urls = [f"https://example.com/slide{i}.png" for i in range(1, 7)]
         post = {"assets": [{"source": url} for url in urls]}

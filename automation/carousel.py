@@ -82,6 +82,28 @@ def build(issue, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     slides_path, issue_path = out_dir / "slides.json", out_dir / "issue.txt"
+    # Author-verified exact issue copy can be pinned for urgent recovery.
+    # It still passes the same strict schema, fact-number, quote, and
+    # overflow checks, and never uses an AI-generated image.
+    pinned = ROOT / "data" / f"newsletter-slides-{issue['issue_date']}.json"
+    if pinned.exists():
+        data = json.loads(pinned.read_text(encoding="utf-8"))
+        schema = json.loads((CAROUSEL / "slides.schema.json").read_text(encoding="utf-8"))
+        validate_schema(instance=data, schema=schema)
+        expected_date, expected_day = issue_date_fields(issue)
+        if (data["issue_date"] != expected_date or data["issue_day"] != expected_day
+                or data["issue_url"] != issue["issue_url"]):
+            raise RuntimeError("Pinned carousel identity does not match exact newsletter issue")
+        slides_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        issue_path.write_text(issue["text"], encoding="utf-8")
+        valid, problems = validate_copy(slides_path, issue_path)
+        if valid:
+            raise RuntimeError("Pinned carousel failed exact-issue validation: " + problems)
+        output = out_dir / "out"
+        code, report = render(slides_path, output)
+        if code:
+            raise RuntimeError("Pinned carousel template render failed: " + report)
+        return data, [output / f"slide{i}.png" for i in range(1, 7)]
     data = model_json(issue, slides_path, issue_path)
     code, problems = validate_copy(slides_path, issue_path)
     if code:

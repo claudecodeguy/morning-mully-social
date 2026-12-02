@@ -32,7 +32,9 @@ def inspect(posts, channels, ledger, videos, now):
         if count > 10:
             issues.append(f'CAPACITY: {service} has {count} occupied posts (Free-plan limit 10).')
     for entry in entries:
-        for service in publish.ALL_CHANNELS:
+        # Only channels in the durable due-map belong to this historical entry.
+        # Older second reels intentionally excluded YouTube before the rollout.
+        for service in entry['due']:
             record = entry['channels'].get(service)
             if record is None and service in entry['due'] and publish.instant(entry['due'][service]) > now + timedelta(hours=24):
                 continue  # Normal rolling reservation; the next refill can complete this later slot.
@@ -69,6 +71,33 @@ def inspect(posts, channels, ledger, videos, now):
                     and publish.instant(p['dueAt']).astimezone(tz).date() == day for e,r in records)
                 if not queued:
                     issues.append(f'SCHEDULE GAP: {day} {service} daily video is not queued; check capacity and existing post conflicts.')
+    # One confirmed YouTube Short must not mask a missing second daily Short.
+    rollout = plan.CONFIG.get('youtube_second_short_from','9999-12-31')
+    second_clock = plan.CONFIG.get('video_post_times',{}).get('youtube',['12:00','19:00'])[-1]
+    for offset in (0,1):
+        day=local.date()+timedelta(days=offset)
+        if day.isoformat()<rollout or int(plan.CONFIG.get('video_posts_per_day',{}).get('youtube',1))<2:
+            continue
+        second = next((e for e in entries if e.get('kind')=='video'
+                       and int(e.get('slot',1))==2
+                       and any(publish.instant(t).astimezone(tz).date()==day
+                               for t in e['due'].values())),None)
+        due = (publish.instant(second['due']['youtube'])
+               if second and second['due'].get('youtube')
+               else datetime.combine(day, datetime.strptime(second_clock,'%H:%M').time(),tz))
+        record = second['channels'].get('youtube') if second else None
+        confirmed = record and (record['status']=='sent'
+                    or by_id.get(record.get('id'),{}).get('status')=='sent')
+        queued = record and (p := by_id.get(record.get('id'))) and p['status']=='scheduled' \
+                 and p['channelId']==publish.ALL_CHANNELS['youtube'] \
+                 and p.get('dueAt') and publish.instant(p['dueAt'])==due
+        if confirmed:
+            continue
+        if offset==0 and now>=due+timedelta(minutes=90):
+            issues.append(f'MISSING DELIVERY: {day} youtube second Short not confirmed.')
+        elif now<due<=now+timedelta(hours=24) and not queued:
+            issues.append(f'SCHEDULE GAP: {day} youtube second Short is not queued.')
+
     return {'checked_at': now.isoformat(), 'timezone': plan.CONFIG['timezone'],
             'approved_unscheduled_videos': remaining, 'issues': issues, 'healthy': not issues}
 

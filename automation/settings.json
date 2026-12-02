@@ -29,7 +29,7 @@
   "video_posts_per_day": {
     "instagram": 2,
     "facebook": 2,
-    "youtube": 1
+    "youtube": 2
   },
   "daily_image_posts": 1,
   "content_test_days": 14,
@@ -59,8 +59,10 @@
       "19:00"
     ],
     "youtube": [
-      "18:00"
+      "12:00",
+      "19:00"
     ]
   },
-  "daily_image_time": "15:00"
+  "daily_image_time": "15:00",
+  "youtube_second_short_from": "2026-12-02"
 }

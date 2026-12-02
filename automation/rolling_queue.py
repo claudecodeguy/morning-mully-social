@@ -47,6 +47,16 @@ def capacity_limit(service, kind, due, posts, now):
     return 10 if due < deadline or any(now < t < deadline for t in releases) else 9
 
 
+def video_services(day, slot):
+    """Choose channel targets while retaining the pre-rollout one-Short history."""
+    import publish
+    targets = plan.CONFIG.get('video_posts_per_day', {})
+    short_rollout = plan.CONFIG.get('youtube_second_short_from', '9999-12-31')
+    return {service: cid for service, cid in publish.ALL_CHANNELS.items()
+            if slot <= int(targets.get(service, 1)) and not (
+                service == 'youtube' and slot > 1 and day.isoformat() < short_rollout)}
+
+
 def video_slots(day, now, posts, services, slot=1):
     """Use per-platform local times from the effective date, with safe same-day fallbacks."""
     import publish
@@ -61,7 +71,8 @@ def video_slots(day, now, posts, services, slot=1):
                      2: ['20:00','21:00','18:00','17:00']},
         'instagram': {1: ['11:00','13:00','10:00','14:00','09:00','15:00'],
                       2: ['20:00','21:00','18:00','17:00']},
-        'youtube': {1: ['17:00','19:00','16:00','20:00','15:00','21:00']}
+        'youtube': {1: ['11:00','13:00','10:00','14:00','09:00','15:00'],
+                    2: ['20:00','21:00','18:00','17:00']}
     }
 
     def clock_times(service):
@@ -147,10 +158,13 @@ def refill(api, ledger, images, videos, now, live=False):
     if len(test_dates) >= test_days:
         log.append('14-day content test complete; continuing regular rolling queue.')
 
+
     def services(entry):
-        if entry['kind'] == 'video' and int(entry.get('slot', 1)) == 2:
+        if entry['kind'] != 'video':
             return publish.CHANNELS
-        return publish.ALL_CHANNELS if entry['kind'] == 'video' else publish.CHANNELS
+        local_day = min(publish.instant(t).astimezone(tz).date()
+                        for t in entry['due'].values())
+        return video_services(local_day, int(entry.get('slot', 1)))
 
     def send(entry):
         row = rows.get(entry['post_id'])
@@ -163,8 +177,20 @@ def refill(api, ledger, images, videos, now, live=False):
         for service,cid in services(entry).items():
             if service in entry['channels']:
                 continue  # scheduled/sent/accepted IDs are NEVER recreated
-            due = entry['due'][service]
             fresh = api.posts() if live else posts
+            if service not in entry['due']:
+                # Safely backfill the newly enabled YouTube channel on a future
+                # second-slot entry; never retroactively publish a past slot.
+                day = min(publish.instant(t).astimezone(tz).date()
+                          for t in entry['due'].values())
+                if day < now.astimezone(tz).date():
+                    log.append(f'MISSED: {entry["post_id"]}/{service}; past slot retained')
+                    complete = False
+                    continue
+                new_times, _ = video_slots(day, now, fresh, {service:cid},
+                                           slot=int(entry.get('slot',1)))
+                entry['due'][service] = new_times[service]
+            due = entry['due'][service]
             if entry['kind'] == 'video':
                 day = publish.instant(due).astimezone(tz).date()
                 if day < now.astimezone(tz).date():
@@ -232,7 +258,7 @@ def refill(api, ledger, images, videos, now, live=False):
         if set(entry['channels']) != set(services(entry)):
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
-    default_slots = max(int(daily_targets.get('instagram',1)),int(daily_targets.get('facebook',1)))
+    default_slots = max(int(daily_targets.get(service,1)) for service in publish.ALL_CHANNELS)
     for queue_pass in ('daily_image', 'primary_video', 'extra_video'):
         for n in range(15):
             day = now.astimezone(tz).date() + timedelta(days=n)
@@ -247,7 +273,9 @@ def refill(api, ledger, images, videos, now, live=False):
                 for slot in slots:
                     if slot in occupied_slots:
                         continue
-                    services_for_kind = publish.ALL_CHANNELS if slot == 1 else publish.CHANNELS
+                    services_for_kind = video_services(day, slot)
+                    if not services_for_kind:
+                        continue
                     due_map, reduced = video_slots(day,now,posts,services_for_kind,slot=slot)
                     if all(publish.instant(t) <= now + timedelta(minutes=15) for t in due_map.values()):
                         continue

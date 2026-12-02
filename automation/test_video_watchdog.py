@@ -70,6 +70,27 @@ class WatchdogTests(unittest.TestCase):
         self.assertTrue(any('UNCERTAIN:' in i for i in issues))
         self.assertTrue(any('PARTIAL:' in i for i in issues))
 
+    def test_second_youtube_short_is_monitored_after_rollout(self):
+        self.now=datetime.fromisoformat('2026-12-02T18:00:00+00:00')
+        issues=self.check()['issues']
+        self.assertTrue(any('youtube second Short is not queued' in x for x in issues))
+        due='2026-12-03T00:00:00Z'
+        self.ledger['entries'].append({
+            'post_id':'V099','kind':'video','slot':2,
+            'due':{'youtube':due},
+            'channels':{'youtube':{'id':'second-short','status':'scheduled'}}})
+        self.posts.append({'id':'second-short','channelId':publish.ALL_CHANNELS['youtube'],
+                           'status':'scheduled','dueAt':due})
+        self.assertFalse(any('youtube second Short' in x for x in self.check()['issues']))
+
+    def test_legacy_second_reel_has_no_missing_youtube_channel(self):
+        self.ledger['entries'].append({
+            'post_id':'V098','kind':'video','slot':2,
+            'due':{'instagram':'2026-11-27T02:00:00Z','facebook':'2026-11-27T02:00:00Z'},
+            'channels':{'facebook':{'id':'legacy-fb','status':'sent'},
+                        'instagram':{'id':'legacy-ig','status':'sent'}}})
+        self.assertFalse(any('PARTIAL: V098/youtube' in x for x in self.check()['issues']))
+
     def test_low_stock_warns_before_exhaustion(self):
         self.videos=self.videos[:9]  # two in ledger, seven unused
         self.assertTrue(any('LOW STOCK: 7' in i for i in self.check()['issues']))

@@ -59,9 +59,9 @@ class CarouselTest(unittest.TestCase):
                'issue_url':'https://morningmully.beehiiv.com/p/verified-dec2',
                'title':"Tiger's back, and I'm taking him at 150-1",
                'text':'Recovered newsletter source for the same day.'}
-        with tempfile.TemporaryDirectory() as tmp, \\
-             patch.object(carousel, 'validate_copy', return_value=(0,'OK')), \\
-             patch.object(carousel, 'render', return_value=(0,'')):
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.object(carousel, 'validate_copy', return_value=(0,'OK')),
+              patch.object(carousel, 'render', return_value=(0,''))):
             data,files=carousel.build(issue,Path(tmp))
             self.assertEqual(data['issue_url'],issue['issue_url'])
             saved=json.loads((Path(tmp)/'slides.json').read_text())

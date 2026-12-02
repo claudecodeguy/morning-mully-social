@@ -1980,7 +1980,8 @@
           "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b10329460a27615f9355d6f",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf humour: Too Late Gimme. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2005,7 +2006,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
         }
       },
       "sha256": "569e1a223713e61fb6693938c4e5aee5d2c0a79e72db6b49a47a50d2822c418b",

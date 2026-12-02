@@ -35,6 +35,9 @@ on:
     paths:
       - '.github/workflows/newsletter-cloud.yml'
       - 'data/newsletter-recovery-trigger.json'
+      # ChatGPT's independent email intake commits the verified issue source
+      # after creating and validating that day's six-slide JSON.
+      - 'data/newsletter-email-source-*.json'
 permissions:
   contents: read
 concurrency:

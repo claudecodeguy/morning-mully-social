@@ -192,6 +192,28 @@ def confirm(post, payload, urls):
     return post["status"]
 
 
+
+def await_buffer_delivery(api, post, payload, urls, draft=False, checks=18, pause=5):
+    """Allow Buffer's asynchronous shareNow state to settle before alerting.
+
+    An accepted carousel can remain 'sending' while Instagram processes all
+    six images. Retain the original post ID and check it again; never create
+    a replacement merely because a post has not yet become 'sent'.
+    """
+    ready = ("draft",) if draft else ("scheduled", "sent")
+    transitional = ("accepted", "sending", "processing", "pending")
+    for attempt in range(checks):
+        status = confirm(post, payload, urls)
+        if status in ready or status not in transitional:
+            return status
+        if attempt + 1 < checks:
+            time.sleep(pause)
+            current = next((p for p in api.posts() if p["id"] == post["id"]), None)
+            if current:
+                post = current
+    return status
+
+
 def schedule_fields(now):
     from zoneinfo import ZoneInfo
     local = now.astimezone(ZoneInfo(TZ_NAME))
@@ -224,7 +246,7 @@ def deliver(api, history, data, urls, now, draft=False):
                 post = matches[0] if len(matches) == 1 else None
             if not post:
                 raise RuntimeError("Uncertain carousel intent needs manual reconciliation: " + service)
-            status = confirm(post, old["payload"], urls)
+            status = await_buffer_delivery(api, post, old["payload"], urls, draft=draft)
             old.update(buffer_id=post["id"], status=status)
             if status == "sent":
                 old["sent_at"] = datetime.now(timezone.utc).isoformat()
@@ -250,7 +272,7 @@ def deliver(api, history, data, urls, now, draft=False):
         check = next((p for p in api.posts() if p["id"] == post["id"]), None)
         if not check:
             raise RuntimeError("Buffer accepted the carousel but readback is pending; ID retained")
-        status = confirm(check, body, urls)
+        status = await_buffer_delivery(api, check, body, urls, draft=draft)
         old["status"] = status
         if status == "sent":
             old["sent_at"] = datetime.now(timezone.utc).isoformat()

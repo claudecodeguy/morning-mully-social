@@ -68,6 +68,39 @@ class CarouselTest(unittest.TestCase):
             self.assertEqual(saved['issue_url'],issue['issue_url'])
             self.assertEqual(len(files),6)
 
+    def test_sending_carousel_becomes_sent_without_duplicate_creation(self):
+        from unittest.mock import patch
+        urls = [f'https://example.com/slide{i}.png' for i in range(1,7)]
+        body = {'channelId':'6af61a2f62b70b94b00da2ab',
+                'text':'December 2 carousel','assets':[{'image':{'url':url}} for url in urls]}
+        post = {'id':'saved-id','channelId':body['channelId'],'text':body['text'],
+                'assets':[{'source':url} for url in urls],'status':'sending'}
+        class Api:
+            calls = 0
+            def posts(self):
+                self.calls += 1
+                return [{**post, 'status':'sent' if self.calls>=2 else 'sending'}]
+        api=Api()
+        with patch.object(carousel.time,'sleep') as sleep:
+            status=carousel.await_buffer_delivery(api,post,body,urls,checks=6,pause=0)
+        self.assertEqual(status,'sent')
+        self.assertEqual(api.calls,2)
+        self.assertEqual(sleep.call_count,2)
+
+    def test_pending_carousel_never_creates_second_post_or_claims_success(self):
+        from unittest.mock import patch
+        urls = [f'https://example.com/slide{i}.png' for i in range(1,7)]
+        body={'channelId':'6af61a2f62b70b94b00da2ab','text':'Same carousel',
+              'assets':[{'image':{'url':url}} for url in urls]}
+        post={'id':'known-id','channelId':body['channelId'],'text':body['text'],
+              'assets':[{'source':url} for url in urls],'status':'sending'}
+        class Api:
+            def posts(self):
+                return [post]
+        with patch.object(carousel.time,'sleep'):
+            status=carousel.await_buffer_delivery(Api(),post,body,urls,checks=2,pause=0)
+        self.assertEqual(status,'sending')
+
     def test_image_readback_preserves_asset_order(self):
         urls = [f"https://example.com/slide{i}.png" for i in range(1, 7)]
         post = {"assets": [{"source": url} for url in urls]}

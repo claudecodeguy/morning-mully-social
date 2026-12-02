@@ -164,7 +164,8 @@ def refill(api, ledger, images, videos, now, live=False):
             return publish.CHANNELS
         local_day = min(publish.instant(t).astimezone(tz).date()
                         for t in entry['due'].values())
-        return video_services(local_day, int(entry.get('slot', 1)))
+        return {service: cid for service, cid in video_services(local_day, int(entry.get('slot', 1))).items()
+                if service not in entry.get('excluded_services', [])}
 
     def send(entry):
         row = rows.get(entry['post_id'])

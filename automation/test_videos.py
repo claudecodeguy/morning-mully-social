@@ -341,7 +341,8 @@ class VideoTests(unittest.TestCase):
             day = publish.instant(clock).astimezone(ZoneInfo('America/Toronto')).date()
             dates[day].append(entry)
         for n in range(7):
-            entries=dates[(start + timedelta(days=n)).date()]
+            day=(start + timedelta(days=n)).date()
+            entries=dates[day]
             self.assertEqual({int(e.get('slot',1)) for e in entries},{1,2})
             first=next(e for e in entries if int(e.get('slot',1))==1)
             second=next(e for e in entries if int(e.get('slot',1))==2)

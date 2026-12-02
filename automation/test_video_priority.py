@@ -100,7 +100,7 @@ class PriorityTests(unittest.TestCase):
                 for service,cid in publish.ALL_CHANNELS.items():
                     delivered=[p for p in api.items if p['channelId']==cid and p['status']=='sent'
                         and 'video' in p['assets'][0] and publish.instant(p['dueAt']).astimezone(tz).date()==day]
-                    expected=1 if service=='youtube' else 2
+                    expected=1 if service=='youtube' and day < datetime(2026,12,2).date() else 2
                     self.assertEqual(len(delivered),expected,f'{day} {service}: daily video coverage')
                     if service in ('instagram','facebook'):
                         daily_images=[p for p in api.items if p['channelId']==cid and p['status']=='sent'

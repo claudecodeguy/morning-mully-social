@@ -2112,7 +2112,8 @@
       },
       "channels": {
         "youtube": {
-          "status": "pending",
+          "id": "6b1032a860a27615f935896f",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A golf rules question about Putting Green. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2137,7 +2138,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
         }
       },
       "sha256": "3662c5ada28d514240282b79179150c1b7e1939968b78a8a1dd7005ad2a34ab5",

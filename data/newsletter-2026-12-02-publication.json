@@ -1,0 +1,85 @@
+{
+  "issue_date": "2026-12-02",
+  "channels": {},
+  "issue_url": "https://morningmully.beehiiv.com/p/tiger-s-back-and-i-m-taking-him-at-150-1",
+  "issue_title": "Tiger's back, and I'm taking him at 150-1",
+  "carousel": {
+    "slides": {
+      "issue_url": "https://morningmully.beehiiv.com/p/tiger-s-back-and-i-m-taking-him-at-150-1",
+      "issue_date": "Dec. 2",
+      "issue_day": "Wednesday",
+      "hook": {
+        "label": "TIGER RETURNS",
+        "setup": "Tiger Woods tees it up Thursday after",
+        "big": "30",
+        "big_suffix": "months off",
+        "mike_line": "Tiger is the GOAT of the GOATs.",
+        "teaser": "His tee time, my picks and two golf shoe deals"
+      },
+      "story": {
+        "label": "HERO WORLD CHALLENGE",
+        "headline": "Tiger's first round back is Thursday",
+        "bullets": [
+          "**Tiger Woods** tees off at 11:57am ET with Justin Thomas.",
+          "**20 players**, no cut, a $5 million purse at Albany.",
+          "**Scheffler (+215)**, **Spaun (+1850)** and **Tiger (+15000)** are my picks."
+        ],
+        "mike_label": "MIKE",
+        "mike_line": null
+      },
+      "quote": {
+        "label": "SCOTTIE ON TIGER",
+        "headline": "Scheffler liked what he saw",
+        "quote": "Definitely healthy",
+        "context": "Scheffler told Golf Channel's Todd Lewis he saw Woods at a TaylorMade shoot last week.",
+        "mike_line": null
+      },
+      "deals": {
+        "headline": "Two Cyber Week shoe deals",
+        "items": [
+          {
+            "badge": "EXTRA 40% OFF",
+            "name": "adidas Samba Spikeless",
+            "detail": "About $47 with code CYBER. Ends today.",
+            "price": "$47",
+            "was_price": "$120"
+          },
+          {
+            "badge": "50% OFF",
+            "name": "adidas Tour360 24 BOOST",
+            "detail": "As low as $99.99 in select sizes and colors.",
+            "price": "$99.99",
+            "was_price": "$199.99"
+          }
+        ],
+        "mike_line": null
+      },
+      "number": {
+        "big": "1,000",
+        "line": "creditors in LIV Golf's bankruptcy",
+        "context": "Debts are estimated at $500 million to $1 billion.",
+        "source": "Morning Mully"
+      },
+      "caption": "Tiger Woods is back after 30 months off.\n\nHis Hero tee time, my three picks, Scheffler's reaction and two golf shoe deals.\n\nThis was Wednesday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nWould a top-10 finish count as a win for Tiger?",
+      "hashtags_instagram": [
+        "#golf",
+        "#tigerwoods",
+        "#golfdeals",
+        "#pgatour",
+        "#golfhumor"
+      ],
+      "hashtags_facebook": [
+        "#golf",
+        "#tigerwoods"
+      ]
+    },
+    "image_urls": [
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/dadc7a3bca271c14cf122ad0aad61e6cb082726a/assets/newsletters/carousel-2026-12-02-slide1.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/59f81fabda4865f5e0a6c4ac06359209bb8a9a41/assets/newsletters/carousel-2026-12-02-slide2.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/5c8ff6508c47e67d730a6aa717e3f89bbfdbd5c6/assets/newsletters/carousel-2026-12-02-slide3.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/19ee29911b4c48625cd1cd04a3440e848fb51444/assets/newsletters/carousel-2026-12-02-slide4.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/f1df884bc03816ddaff7d3e4a2ced3cc0c363b40/assets/newsletters/carousel-2026-12-02-slide5.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/206095edf644c0a66cea7e357ae80f5331eaa017/assets/newsletters/carousel-2026-12-02-slide6.png"
+    ]
+  }
+}

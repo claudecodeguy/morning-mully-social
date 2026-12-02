@@ -91,9 +91,20 @@ def build(issue, out_dir):
         schema = json.loads((CAROUSEL / "slides.schema.json").read_text(encoding="utf-8"))
         validate_schema(instance=data, schema=schema)
         expected_date, expected_day = issue_date_fields(issue)
-        if (data["issue_date"] != expected_date or data["issue_day"] != expected_day
-                or data["issue_url"] != issue["issue_url"]):
-            raise RuntimeError("Pinned carousel identity does not match exact newsletter issue")
+        if data["issue_date"] != expected_date or data["issue_day"] != expected_day:
+            raise RuntimeError("Pinned carousel identity does not match exact newsletter date")
+        if data["issue_url"] != issue["issue_url"]:
+            # The emailed issue can be available before its public RSS URL.
+            # Only upgrade the home-page fallback to a confirmed /p/ permalink
+            # when the matching date-pinned email has exactly the same title.
+            recovered = ROOT / "data" / f"newsletter-email-source-{issue['issue_date']}.json"
+            source = json.loads(recovered.read_text(encoding="utf-8")) if recovered.exists() else {}
+            if not (data["issue_url"] == "https://morningmully.beehiiv.com/"
+                    and issue["issue_url"].startswith("https://morningmully.beehiiv.com/p/")
+                    and source.get("issue_date") == issue["issue_date"]
+                    and source.get("title") == issue["title"]):
+                raise RuntimeError("Pinned carousel URL does not match the verified issue")
+            data["issue_url"] = issue["issue_url"]
         slides_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         issue_path.write_text(issue["text"], encoding="utf-8")
         valid, problems = validate_copy(slides_path, issue_path)
@@ -136,15 +147,28 @@ def host(files, issue_date, store, fetch):
         _, sha = store.get(remote_path)
         result = store.put(remote_path, body, sha)
         url = f"https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/{result['commit']['sha']}/{remote_path}"
-        if hashlib.sha256(fetch(url)).hexdigest() != digest:
-            raise RuntimeError("Public slide checksum failed: slide " + str(i))
+        for attempt in range(6):
+            try:
+                if hashlib.sha256(fetch(url)).hexdigest() == digest:
+                    break
+            except (OSError, ValueError):
+                pass  # GitHub raw CDN may not have the just-created commit yet.
+            if attempt == 5:
+                raise RuntimeError("Public slide checksum failed: slide " + str(i))
+            time.sleep(2 * (attempt + 1))
         urls.append(url)
     return urls
 
 
 def caption_payload(data, service):
     hashtags = data["hashtags_instagram"] if service == "instagram" else data["hashtags_facebook"]
-    return data["caption"].strip() + "\n\n" + " ".join(hashtags)
+    caption = data["caption"].strip()
+    if service == "facebook":
+        # Facebook readers can click; "link in bio" is Instagram-specific.
+        caption = caption.replace("Link in bio to get the next one.",
+                                  "Read the full issue and subscribe:")
+        caption += "\n\n" + data["issue_url"]
+    return caption + "\n\n" + " ".join(hashtags)
 
 
 def image_sources(post):

@@ -348,8 +348,13 @@ def main():
         print('DRY RUN: carousel already prepared; zero Buffer or GitHub writes')
         return
     # A durable carousel manifest and all six public, checksum-verified URLs exist before Buffer is called.
+    # Rendering and GitHub image hosting may take past 11:30 ET. Decide
+    # shareNow vs customScheduled using the actual delivery time, never the
+    # clock captured before image generation and remote uploads began.
+    delivery_now = datetime.now(newsletter.TZ) if args.live else now
     carousel.deliver(publish.Buffer(os.environ.get('BUFFER_API_KEY')), history,
-                     history.data['carousel']['slides'], history.data['carousel']['image_urls'], now, draft=args.draft)
+                     history.data['carousel']['slides'], history.data['carousel']['image_urls'],
+                     delivery_now, draft=args.draft)
 
 
 if __name__ == '__main__':

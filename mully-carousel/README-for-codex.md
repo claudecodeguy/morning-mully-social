@@ -35,7 +35,7 @@ Do not use an AI image model for these slides. AI images misspell words and drif
 - **Rate limits:** Buffer's free plan allows 1,000 API requests per channel every 30 days, which is far more than this needs.
 
 ## Approval
-For the first week, create the posts as drafts (`saveToDraft: true`) and send Mike a message with the 6 images and the caption so he can approve them in Buffer. After that week, post automatically, unless he says otherwise.
+As of December 2, 2026, the publisher is authorized to **publish automatically** after validating that day's source, text, six rendered slides, and both target channels. This replaces the earlier first-week draft-only policy. If validation fails, a source is missing, or an existing post is ambiguous, stop safely and alert rather than publishing unverified work.
 
 ## Rules that must never change
 - Every fact, number, price and quote on a slide comes from that day's issue. The validator enforces this. Don't loosen it.

@@ -1,5 +1,36 @@
 # Cloud newsletter publisher — active, no Mac required
 
+## Automatic six-slide issue carousel (effective December 4, 2026)
+
+Every Monday, Wednesday and Friday, the newsletter pipeline builds one six-slide carousel
+using the unchanged `mully-carousel/template.html`, validates it against that day's issue,
+uploads six distinct 1080×1440 PNGs to GitHub, and publishes the ordered images through
+Buffer to Instagram and Facebook with platform-specific captions and hashtags. The intended
+release is **11:30 a.m. America/Toronto**. If the issue appears later or GitHub is delayed,
+it publishes later that same day, but never invents an issue or schedules an expired slot.
+
+Source detection has two independent paths:
+- **Beehiiv RSS:** the existing `newsletter-cloud.yml` scheduled and refill-triggered polling.
+- **Delivered email:** the separate ChatGPT scheduled Morning Mully carousel intake reads
+  today's genuine Morning Mully email in connected Gmail, writes a strictly matching
+  `data/newsletter-slides-YYYY-MM-DD.json` first and the sanitized
+  `data/newsletter-email-source-YYYY-MM-DD.json` last to `main`. The latter triggers the
+  same GitHub Actions publisher. If RSS has the verified permalink, it replaces the
+  email fallback's homepage URL. This path also avoids dependency on an interactive
+  Copilot login for that issue's slide copy.
+
+All publication uses one date-specific manifest
+(`data/newsletter-YYYY-MM-DD-publication.json`). Buffer post IDs and pending intents
+are saved before or immediately after creation. Never repost a previously sent
+channel, silently reset the manifest, overwrite another issue's content or retry
+an uncertain Buffer mutation. Existing video/image queues must remain unchanged.
+This new user instruction supersedes the carousel README's old initial draft-only week.
+
+The extra ChatGPT automation is an **independent email intake and publication watchdog**,
+not a replacement graphics worker. The Chromium renderer still executes in GitHub Actions.
+A GitHub Actions outage can therefore delay publishing even if intake succeeds; alerts must
+state that plainly. Chrome extension sessions are interactive, not recurring schedulers.
+
 This supersedes the former Codex heartbeat. That heartbeat is PAUSED to avoid two publishers.
 
 GitHub Actions workflow `newsletter-cloud.yml` polls Monday/Wednesday/Friday hourly from 11:30 a.m. through 6:30 p.m. America/Toronto (UTC cron covers both daylight-saving offsets; Python enforces local hours). It uses the existing `BUFFER_API_KEY` secret and automatic `GITHUB_TOKEN`; no local app, Mac, AI service or new credential is required. Both workflows honor repository variable `PUBLISHING_ENABLED=true`.

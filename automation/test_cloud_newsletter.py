@@ -62,6 +62,7 @@ class CloudTests(unittest.TestCase):
         self.assertIn('workflow_run:', workflow)
         self.assertIn("'Morning Mully - Buffer refill (activation gated)'", workflow)
         self.assertIn('newsletter-recovery-trigger.json', workflow)
+        self.assertIn("'data/newsletter-email-source-*.json'", workflow)
         self.assertIn("github.event.workflow_run.conclusion == 'success'",workflow)
 
     def test_publishes_once_and_readback_is_idempotent(self):

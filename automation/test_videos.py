@@ -58,8 +58,10 @@ class VideoTests(unittest.TestCase):
             self.assertEqual(b['dueAt'],'2026-12-01T00:00:00+00:00')
         video_dates=[publish.instant(e['due']['youtube']).astimezone(ZoneInfo('America/Toronto')).date().isoformat()
                      for e in self.ledger.data['entries'] if e['kind']=='video' and int(e.get('slot',1))==1]
-        self.assertTrue(all('youtube' not in e['due'] for e in self.ledger.data['entries']
-                            if e['kind']=='video' and int(e.get('slot',1))==2))
+        for e in self.ledger.data['entries']:
+            if e['kind']=='video' and int(e.get('slot',1))==2:
+                day=publish.instant(next(iter(e['due'].values()))).astimezone(ZoneInfo('America/Toronto')).date()
+                self.assertEqual('youtube' in e['due'],day>=date(2026,12,2))
         self.assertEqual(video_dates[:3],['2026-11-30','2026-12-01','2026-12-02'])
         for s,cid in publish.ALL_CHANNELS.items():
             self.assertLessEqual(publish.occupied(self.api.items,cid),10)
@@ -201,6 +203,42 @@ class VideoTests(unittest.TestCase):
         with patch.dict('os.environ',{'PUBLISHING_ENABLED':'true','GITHUB_REF':'refs/heads/main'},clear=True),patch.object(sys,'argv',['publish.py','--live','--video-preview']):
             with self.assertRaisesRegex(RuntimeError,'cannot be combined'): publish.main()
 
+    def test_youtube_two_short_slots_and_historical_safety(self):
+        now=datetime.fromisoformat('2026-12-01T18:00:00+00:00')
+        with patch.object(rolling_queue,'newsletter_deadline',return_value=datetime.fromisoformat('2026-12-05T16:00:00+00:00')):
+            first,_=rolling_queue.video_slots(date(2026,12,2),now,[],
+                {'youtube':publish.ALL_CHANNELS['youtube']},slot=1)
+            second,_=rolling_queue.video_slots(date(2026,12,2),now,[],
+                {'youtube':publish.ALL_CHANNELS['youtube']},slot=2)
+        self.assertEqual(first['youtube'],'2026-12-02T17:00:00+00:00')
+        self.assertEqual(second['youtube'],'2026-12-03T00:00:00+00:00')
+        self.assertNotIn('youtube',rolling_queue.video_services(date(2026,12,1),2))
+        self.assertIn('youtube',rolling_queue.video_services(date(2026,12,2),2))
+
+    def test_future_existing_second_reel_is_backfilled_once_on_youtube(self):
+        self.now=datetime.fromisoformat('2026-12-01T21:00:00+00:00')
+        video=next(row for row in self.videos if row['post_id']=='V041')
+        due='2026-12-03T00:00:00+00:00'
+        e={'post_id':video['post_id'],'kind':'video','slot':2,
+           'due':{'instagram':due,'facebook':due},'channels':{},'sha256':video['sha256']}
+        for service in publish.CHANNELS:
+            body=rolling_queue.video_payload(video,service,due)
+            post=self.api.create(body)
+            e['channels'][service]={'id':post['id'],'status':'scheduled','payload':body}
+        self.ledger.data['entries']=[e]
+        prior=len(self.api.writes)
+        self.run_queue()
+        added=[p for p in self.api.writes[prior:] if 'video' in p['assets'][0] and
+               p['assets'][0]['video']['url']==video['public_url']]
+        self.assertEqual(len(added),1)
+        self.assertEqual(added[0]['channelId'],publish.ALL_CHANNELS['youtube'])
+        self.assertEqual(e['due']['youtube'],'2026-12-03T00:00:00+00:00')
+        ids=[p['id'] for p in self.api.items if p['assets'][0].get('video',{}).get('url')==video['public_url']]
+        self.assertEqual(len(ids),3)
+        self.run_queue()
+        ids2=[p['id'] for p in self.api.items if p['assets'][0].get('video',{}).get('url')==video['public_url']]
+        self.assertEqual(ids2,ids)
+
     def test_platform_schedule_effective_december_two(self):
         now = datetime(2026,12,1,18,tzinfo=timezone.utc)
         with patch.object(rolling_queue,'newsletter_deadline',return_value=datetime(2026,12,5,16,tzinfo=timezone.utc)):
@@ -219,7 +257,7 @@ class VideoTests(unittest.TestCase):
         self.run_queue()
         dates=[e['due']['youtube'] for e in self.ledger.data['entries']
                if e['kind']=='video' and int(e.get('slot',1))==1]
-        self.assertEqual(dates[:2],['2027-03-13T23:00:00+00:00','2027-03-14T22:00:00+00:00'])
+        self.assertEqual(dates[:2],['2027-03-13T17:00:00+00:00','2027-03-14T16:00:00+00:00'])
 
     def test_capacity_race_retains_partial_without_overfilling(self):
         original=self.api.create
@@ -308,10 +346,11 @@ class VideoTests(unittest.TestCase):
             first=next(e for e in entries if int(e.get('slot',1))==1)
             second=next(e for e in entries if int(e.get('slot',1))==2)
             self.assertEqual(set(first['channels']),set(publish.ALL_CHANNELS))
-            self.assertEqual(set(second['channels']),set(publish.CHANNELS))
+            expected_second = publish.ALL_CHANNELS if day >= date(2026,12,2) else publish.CHANNELS
+            self.assertEqual(set(second['channels']),set(expected_second))
             for service,due in first['due'].items():
                 local=publish.instant(due).astimezone(ZoneInfo('America/Toronto'))
-                expected={'facebook':(10,0),'instagram':(12,0),'youtube':(18,0)}[service] if day.isoformat() >= '2026-12-02' else (19,0)
+                expected={'facebook':(10,0),'instagram':(12,0),'youtube':(12,0)}[service] if day.isoformat() >= '2026-12-02' else (19,0)
                 # A full queue or an already booked post can force a safe alternate slot.
                 if (local.hour,local.minute) != expected:
                     self.assertEqual(local.minute,0)

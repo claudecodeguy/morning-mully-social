@@ -2068,7 +2068,8 @@
       },
       "channels": {
         "youtube": {
-          "status": "pending",
+          "id": "6b1032a360a27615f93580c0",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A golf rules question about Free Drops. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2093,7 +2094,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
         }
       },
       "sha256": "79343c852a7a2efe49faca1c3a937728c0402d41df0226e4214f27672d9cc200",

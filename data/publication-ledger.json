@@ -1929,7 +1929,7 @@
       "slot": 1,
       "due": {
         "instagram": "2026-12-04T17:00:00+00:00",
-        "facebook": "2026-12-04T15:00:00+00:00",
+        "facebook": "2026-12-04T14:00:00+00:00",
         "youtube": "2026-12-04T17:00:00+00:00"
       },
       "channels": {
@@ -1988,6 +1988,29 @@
             }
           },
           "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Golf humour: Too Late Gimme. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-04T14:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/MM_B5_12_Too_Late_Gimme.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
         }
       },
       "sha256": "569e1a223713e61fb6693938c4e5aee5d2c0a79e72db6b49a47a50d2822c418b",

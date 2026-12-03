@@ -2414,7 +2414,8 @@
       },
       "channels": {
         "youtube": {
-          "status": "pending",
+          "id": "6b11b0ec410771d67efa720a",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A golf rules question about Trouble. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2439,7 +2440,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
         }
       },
       "sha256": "a412f09fd2d2d852e071a88c768e4c1ad9a73b3c3980e937e0e7d6a28b3de74f",

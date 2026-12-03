@@ -16,7 +16,6 @@ from pathlib import Path
 import newsletter
 import plan
 import publish
-import carousel
 
 REPO = 'claudecodeguy/morning-mully-social'
 ROOT = plan.ROOT
@@ -329,6 +328,9 @@ def main():
     if all(history.data['channels'].get(s,{}).get('status') == 'sent' for s in publish.CHANNELS):
         print('Both channels already sent this issue; zero Buffer writes')
         return
+    # Delivery monitoring needs only the standard library. Rendering dependencies
+    # belong to the publishing path, after the watchdog has returned.
+    import carousel
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     carousel_dir = out / 'carousel'

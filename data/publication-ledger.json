@@ -2075,7 +2075,8 @@
           "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b117dc9b513ce208726d4b3",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A golf rules question about Free Drops. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2095,7 +2096,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-03T14:33:35.307551+00:00"
         }
       },
       "sha256": "79343c852a7a2efe49faca1c3a937728c0402d41df0226e4214f27672d9cc200",

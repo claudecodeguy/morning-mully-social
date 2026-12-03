@@ -2061,7 +2061,8 @@
           "published_confirmed_at": "2026-12-03T14:33:35.810679+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b11b0ce410771d67efa5714",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: Putt It Out. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -2082,7 +2083,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
         }
       },
       "sha256": "4563b9519f940b8da9ccdf00bfc77163873ca77369d87763ca856bc4e280fc34",

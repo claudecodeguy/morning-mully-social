@@ -2,7 +2,7 @@ name: Morning Mully - Automatic media intake
 on:
   push:
     branches: [main]
-    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video_library.py', 'automation/media_preflight.py', 'automation/image_library.py', 'automation/plan.py', 'automation/publish.py', 'automation/rolling_queue.py', 'automation/settings.json', '.github/workflows/video-library.yml']
+    paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video_library.py', 'automation/media_preflight.py', 'automation/image_library.py', 'automation/plan.py', 'automation/publish.py', 'automation/rolling_queue.py', 'automation/settings.json', 'automation/test_*.py', '.github/workflows/video-library.yml']
   pull_request:
     paths: ['videos/**', '*.mp4', 'images/**', 'data/videos.csv', 'data/memes.csv', 'data/statistics.csv', 'data/asset_audit.csv', 'automation/video*.py', 'automation/media_preflight.py', 'automation/image_library.py', 'automation/rolling_queue.py', 'automation/plan.py', 'automation/publish.py', 'automation/settings.json', 'automation/test_*.py', '.github/workflows/video-library.yml']
   workflow_dispatch:

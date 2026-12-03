@@ -1973,7 +1973,7 @@
       "channels": {
         "youtube": {
           "id": "6b10329d40b7269fdfa67ef3",
-          "status": "scheduled",
+          "status": "retryable",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf humour: Putt It Out. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2003,7 +2003,7 @@
         },
         "facebook": {
           "id": "6b103c2cd6a04e456add0499",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: Putt It Out. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -2024,7 +2024,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-02T15:41:26.109421+00:00"
+          "scheduled_at": "2026-12-02T15:41:26.109421+00:00",
+          "published_at": "2026-12-03T00:01:05.258Z",
+          "published_confirmed_at": "2026-12-03T14:33:35.810679+00:00"
         }
       },
       "sha256": "4563b9519f940b8da9ccdf00bfc77163873ca77369d87763ca856bc4e280fc34",
@@ -2155,7 +2157,7 @@
         },
         "instagram": {
           "id": "6b0bfcce7efd61abd328e437",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "POV: You said you were only playing a quick nine.\n\nDoes this feel familiar?\n\n#GolfMemes #GolfHumor #MorningMully",
@@ -2175,11 +2177,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-02T17:13:29.014Z",
+          "published_confirmed_at": "2026-12-03T14:33:35.810711+00:00"
         },
         "youtube": {
           "id": "6b0bfcd6b0c89c1e601c5350",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "POV: A quick nine. Famous last words.\n\nMore golf humour from Morning Mully. #Shorts #GolfMemes",
@@ -2203,7 +2207,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-02T17:07:53.677Z",
+          "published_confirmed_at": "2026-12-03T14:33:35.810714+00:00"
         }
       },
       "sha256": "1dd4483d9e13da259b56aed3c68fa823a63219a0dce20e6f27491bded8c67826",

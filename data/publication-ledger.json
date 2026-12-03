@@ -1889,7 +1889,8 @@
         }
       },
       "sha256": "a353c00e8eed6e28141b82e1c034fb02bb02a265aac0d7c1b41ce6ad910eb3cb",
-      "content_test": true
+      "content_test": true,
+      "schedule_day": "2026-12-01"
     },
     {
       "post_id": "V107",
@@ -1968,19 +1969,18 @@
       "due": {
         "instagram": "2026-12-03T00:00:00+00:00",
         "facebook": "2026-12-03T00:00:00+00:00",
-        "youtube": "2026-12-03T00:00:00+00:00"
+        "youtube": "2026-12-07T00:00:00+00:00"
       },
       "channels": {
         "youtube": {
-          "id": "6b10329d40b7269fdfa67ef3",
-          "status": "retryable",
+          "status": "pending",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf humour: Putt It Out. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-03T00:00:00+00:00",
+            "dueAt": "2026-12-07T00:00:00+00:00",
             "assets": [
               {
                 "video": {
@@ -1999,7 +1999,8 @@
               }
             }
           },
-          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
+          "id": "6b10329d40b7269fdfa67ef3",
+          "operation": "reschedule"
         },
         "facebook": {
           "id": "6b103c2cd6a04e456add0499",
@@ -2030,7 +2031,8 @@
         }
       },
       "sha256": "4563b9519f940b8da9ccdf00bfc77163873ca77369d87763ca856bc4e280fc34",
-      "content_test": true
+      "content_test": true,
+      "schedule_day": "2026-12-02"
     },
     {
       "post_id": "V067",

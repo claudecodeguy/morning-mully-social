@@ -86,7 +86,7 @@ class CapacityTests(unittest.TestCase):
 
     def test_draft_is_preserved_without_blocking_the_last_scheduled_slot(self):
         cid=publish.CHANNELS['facebook']
-        self.api.items += [{'id':f'queued-{n}','channelId':cid,'status':'scheduled',
+        self.api.items += [{'id':f'queued-{n}','channelId':cid,'status':'scheduled','text':'existing',
                             'dueAt':f'2026-12-{5+n:02}T16:00:00Z'} for n in range(9)]
         draft={'id':'draft','channelId':cid,'status':'draft','text':'keep me'}
         self.api.items.append(copy.deepcopy(draft))

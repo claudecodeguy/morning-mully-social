@@ -1998,7 +1998,7 @@
       "kind": "video",
       "slot": 2,
       "due": {
-        "instagram": "2026-12-03T00:00:00+00:00",
+        "instagram": "2026-12-04T02:00:00+00:00",
         "facebook": "2026-12-03T00:00:00+00:00",
         "youtube": "2026-12-07T00:00:00+00:00"
       },
@@ -2059,6 +2059,30 @@
           "scheduled_at": "2026-12-02T15:41:26.109421+00:00",
           "published_at": "2026-12-03T00:01:05.258Z",
           "published_confirmed_at": "2026-12-03T14:33:35.810679+00:00"
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: Putt It Out. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-04T02:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/MM_B5_08_Putt_It_Out.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
         }
       },
       "sha256": "4563b9519f940b8da9ccdf00bfc77163873ca77369d87763ca856bc4e280fc34",

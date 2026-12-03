@@ -1758,7 +1758,8 @@
           "published_confirmed_at": "2026-12-03T18:11:17.353007+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b0d5f446192a8b7461ec201",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Scratch golfer. Just one small department left to fix.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1784,8 +1785,7 @@
               }
             }
           },
-          "id": "6b0d5f446192a8b7461ec201",
-          "operation": "reschedule"
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
         }
       },
       "sha256": "6ddef4d98c5b36b65905205060ed2ddbe4228a5d63b4bb3edf5968ad0ebefc48",

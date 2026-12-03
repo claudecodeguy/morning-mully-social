@@ -1704,7 +1704,7 @@
       "channels": {
         "instagram": {
           "id": "6b0d5f3c8c031e5c765affba",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Scratch golfer. Just one small department left to fix.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1726,11 +1726,13 @@
               }
             }
           },
-          "scheduled_at": "2026-11-30T11:34:17.564303+00:00"
+          "scheduled_at": "2026-11-30T11:34:17.564303+00:00",
+          "published_at": "2026-12-03T17:14:02.081Z",
+          "published_confirmed_at": "2026-12-03T18:11:17.352989+00:00"
         },
         "facebook": {
           "id": "6b0d5f40d37dfcbb4a1d503d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I\u2019d be scratch if I could putt. The scorecard continues to include putting. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1751,11 +1753,13 @@
               }
             }
           },
-          "scheduled_at": "2026-11-30T11:34:17.564303+00:00"
+          "scheduled_at": "2026-11-30T11:34:17.564303+00:00",
+          "published_at": "2026-12-03T15:05:36.310Z",
+          "published_confirmed_at": "2026-12-03T18:11:17.353007+00:00"
         },
         "youtube": {
           "id": "6b0d5f446192a8b7461ec201",
-          "status": "scheduled",
+          "status": "retryable",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Scratch golfer. Just one small department left to fix.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",

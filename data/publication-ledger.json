@@ -1699,7 +1699,7 @@
       "due": {
         "instagram": "2026-12-03T17:00:00.000Z",
         "facebook": "2026-12-03T15:00:00.000Z",
-        "youtube": "2026-12-03T17:00:00.000Z"
+        "youtube": "2026-12-08T17:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -1758,15 +1758,14 @@
           "published_confirmed_at": "2026-12-03T18:11:17.353007+00:00"
         },
         "youtube": {
-          "id": "6b0d5f446192a8b7461ec201",
-          "status": "retryable",
+          "status": "pending",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Scratch golfer. Just one small department left to fix.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-03T17:00:00.000Z",
+            "dueAt": "2026-12-08T17:00:00+00:00",
             "assets": [
               {
                 "video": {
@@ -1785,10 +1784,12 @@
               }
             }
           },
-          "scheduled_at": "2026-11-30T11:34:17.564303+00:00"
+          "id": "6b0d5f446192a8b7461ec201",
+          "operation": "reschedule"
         }
       },
-      "sha256": "6ddef4d98c5b36b65905205060ed2ddbe4228a5d63b4bb3edf5968ad0ebefc48"
+      "sha256": "6ddef4d98c5b36b65905205060ed2ddbe4228a5d63b4bb3edf5968ad0ebefc48",
+      "schedule_day": "2026-12-03"
     },
     {
       "post_id": "S008",

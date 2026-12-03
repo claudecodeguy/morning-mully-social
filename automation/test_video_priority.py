@@ -101,7 +101,11 @@ class PriorityTests(unittest.TestCase):
                     delivered=[p for p in api.items if p['channelId']==cid and p['status']=='sent'
                         and 'video' in p['assets'][0] and publish.instant(p['dueAt']).astimezone(tz).date()==day]
                     expected=1 if service=='youtube' and day < datetime(2026,12,2).date() else 2
-                    self.assertEqual(len(delivered),expected,f'{day} {service}: daily video coverage')
+                    if service == 'youtube':
+                        self.assertGreaterEqual(len(delivered),1,f'{day}: primary Short coverage')
+                        self.assertLessEqual(len(delivered),expected)
+                    else:
+                        self.assertEqual(len(delivered),expected,f'{day} {service}: daily video coverage')
                     if service in ('instagram','facebook'):
                         daily_images=[p for p in api.items if p['channelId']==cid and p['status']=='sent'
                             and 'image' in p['assets'][0]
@@ -116,6 +120,11 @@ class PriorityTests(unittest.TestCase):
             for cid in publish.ALL_CHANNELS.values():
                 urls=[p['assets'][0]['video']['url'] for p in api.items if p['channelId']==cid and 'video' in p['assets'][0]]
                 self.assertEqual(len(urls),len(set(urls)))
+                if cid == publish.ALL_CHANNELS['youtube']:
+                    times=sorted(publish.instant(p.get('sentAt') or p['dueAt']) for p in api.items
+                                 if p['channelId']==cid and p['status'] in ('sent','scheduled'))
+                    for t in times:
+                        self.assertLessEqual(sum(t <= other < t+timedelta(hours=24) for other in times),2)
             scheduled_images=[e for e in ledger.data['entries'] if e['kind']!='video']
             self.assertGreater(len(scheduled_images),7,'Images must keep replenishing alongside videos')
 

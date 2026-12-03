@@ -39,3 +39,37 @@ python3 automation/video_library.py verify
 python3 automation/video_library.py probe
 python3 automation/publish.py
 ```
+
+## Buffer Free capacity and recovery
+
+The hourly refill checks every channel independently before each write. Its hard ceiling
+is 10 occupied records, conservatively including drafts, approvals, and failed posts;
+only sent posts release this reservation. The watchdog reports the actual
+scheduled/sending count, so 10 scheduled posts plus a draft is not an overflow alarm.
+Newsletter capacity reservations still apply on Instagram and Facebook.
+
+Every existing scheduled post, including the external Tiger series, keeps its ID,
+caption, assets, and time. New videos keep two hours of spacing from live posts;
+there is no fallback that relaxes this spacing. YouTube additionally permits at most
+two posts in any rolling 24-hour window, with a five-minute scheduling margin,
+counting actual sends and future scheduled posts across calendar dates and DST.
+This can reduce the number of Shorts on a calendar day below the configured target.
+Existing schedules can already violate that limit; the watchdog flags them without
+moving or removing content.
+
+Missing channel deliveries (including V041, V103, and V067) get priority over new
+content and can move independently into safe slots in the next 15 days. Their
+original planned day remains recorded so recovery cannot consume another day's
+content allocation. Successful channels are never recreated. A confirmed YouTube
+daily-limit failure is rescheduled using the same Buffer ID and saved payload,
+at least 24 hours ahead. Explicit queue/daily-limit mutation rejections defer for
+24 hours and five minutes. Timeouts remain uncertain durable intents and require
+review before another mutation. Other failed/missing IDs stay blocked and visible
+in the watchdog, while unrelated video deliveries can continue.
+
+Both newsletter and refill workflows retain their shared Buffer writer concurrency
+group. Manual edits and other integrations do not participate in that lock: the
+fresh API count and Buffer's own plan enforcement remain the final capacity checks.
+YouTube can impose additional account upload limits, and Buffer's temporary fair
+use allowance can change. Do not promise an exact daily delivery count under
+those constraints.

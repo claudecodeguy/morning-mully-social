@@ -16,7 +16,7 @@ STATE_PATH = 'data/publication-ledger.json'
 ORG = '6af5e859fc6295e47dd61383'
 CHANNELS = {s: plan.CONFIG[s + '_channel_id'] for s in ('instagram', 'facebook')}
 ALL_CHANNELS = {**CHANNELS, 'youtube': plan.CONFIG['youtube_channel_id']}
-POST_FIELDS = 'id channelId status text dueAt sentAt assets { __typename ... on ImageAsset { source } ... on VideoAsset { source } }'
+POST_FIELDS = 'id channelId status text dueAt sentAt error { message } assets { __typename ... on ImageAsset { source } ... on VideoAsset { source } }'
 POSTS = '''query($input: PostsInput!, $after: String) {
  posts(input: $input, first: 100, after: $after) {
  edges { node { %s } } pageInfo { endCursor hasNextPage }
@@ -25,6 +25,7 @@ CREATE = '''mutation($input: CreatePostInput!) { createPost(input: $input) {
  ... on PostActionSuccess { post { %s } }
  ... on MutationError { message }
  }}''' % POST_FIELDS
+EDIT = CREATE.replace('CreatePostInput', 'EditPostInput').replace('createPost', 'editPost')
 
 
 def request(url, token, body=None, method=None):
@@ -37,6 +38,16 @@ def request(url, token, body=None, method=None):
             return json.load(response)
     except Exception:
         raise RuntimeError('API request failed; inspect ledger before retrying (response/token suppressed).') from None
+
+
+class BufferDeferred(RuntimeError):
+    """A definite rejection made no write; safe to defer, unlike a timeout."""
+
+
+def check_rejection(result):
+    message = result.get('message', '').lower()
+    if 'daily posting limit' in message or 'queue is full' in message:
+        raise BufferDeferred('Buffer capacity or daily limit rejected this write')
 
 
 class Buffer:
@@ -73,7 +84,17 @@ class Buffer:
     def create(self, payload):
         result = self.query(CREATE, {'input': payload})['createPost']
         if not result.get('post'):
+            check_rejection(result)
             raise RuntimeError('Buffer rejected post; intent retained for manual reconciliation')
+        return result['post']
+
+    def reschedule(self, post_id, payload):
+        # Retry the same failed object; never create a second copy of this asset.
+        body = {k:v for k,v in payload.items() if k not in ('channelId', 'needsApproval')}
+        result = self.query(EDIT, {'input': {**body, 'id':post_id}})['editPost']
+        if not result.get('post'):
+            check_rejection(result)
+            raise RuntimeError('Buffer rejected reschedule; intent retained for reconciliation')
         return result['post']
 
 
@@ -177,7 +198,12 @@ def matching(post, body):
     return bool(expected and expected.intersection(asset_urls(post)))
 
 
-def reconcile(ledger, posts):
+def quota_failure(post):
+    return post.get('status') == 'error' and 'daily posting limit' in (
+        (post.get('error') or {}).get('message', '').lower())
+
+
+def reconcile(ledger, posts, recover_videos=False, persist=True):
     by_id = {p['id']: p for p in posts}
     for entry in ledger.data['entries']:
         for service, record in entry['channels'].items():
@@ -188,12 +214,19 @@ def reconcile(ledger, posts):
                     '; reconcile in Buffer and ledger manually before any retry')
             post = by_id.get(record['id'])
             if not post or post['status'] in ('error', 'draft', 'needs_approval'):
+                if recover_videos and entry['kind'] == 'video':
+                    # Keep the ID and payload. Only a confirmed YouTube quota error
+                    # is eligible for an in-place retry; all other failures stay visible.
+                    record['status'] = 'retryable' if (service == 'youtube' and post
+                        and quota_failure(post) and record.get('payload')) else 'blocked'
+                    continue
                 raise RuntimeError('Missing, failed, or unscheduled Buffer post: ' + record['id'])
             record['status'] = post['status']
             if post['status'] == 'sent':
                 record['published_at'] = post.get('sentAt')
                 record['published_confirmed_at'] = datetime.now(timezone.utc).isoformat()
-    ledger.save()
+    if persist:
+        ledger.save()
 
 
 def refill(api, ledger, records, now, live=False):

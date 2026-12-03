@@ -117,6 +117,21 @@ class WatchdogTests(unittest.TestCase):
         self.check()
         self.assertEqual((self.posts,self.channels,self.ledger,self.videos),original)
 
+    def test_drafts_do_not_trigger_a_scheduled_capacity_alarm(self):
+        cid=publish.CHANNELS['instagram']
+        self.posts=[p for p in self.posts if p['channelId']!=cid]+[
+            {'id':str(i),'channelId':cid,'status':'scheduled','dueAt':'2026-12-01T17:00:00Z'} for i in range(10)]
+        self.posts.append({'id':'draft','channelId':cid,'status':'draft'})
+        self.assertFalse(any('CAPACITY:' in issue for issue in self.check()['issues']))
+
+    def test_existing_youtube_overbooking_is_reported_without_changes(self):
+        cid=publish.ALL_CHANNELS['youtube']
+        self.posts.extend({'id':str(i),'channelId':cid,'status':'scheduled',
+                           'dueAt':f'2026-11-28T{hour:02}:00:00Z'} for i,hour in enumerate((2,4)))
+        before=copy.deepcopy(self.posts)
+        self.assertTrue(any('YOUTUBE LIMIT:' in issue for issue in self.check()['issues']))
+        self.assertEqual(self.posts,before)
+
     def test_toronto_summer_time_and_delivery_grace(self):
         self.now=datetime.fromisoformat('2027-03-15T00:00:00+00:00')  # 20:00 EDT
         self.ledger['entries']=[];self.posts=[]

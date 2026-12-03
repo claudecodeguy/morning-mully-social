@@ -28,9 +28,18 @@ def inspect(posts, channels, ledger, videos, now):
         if (not channel or channel.get('service') != service or any(channel.get(k, True)
                 for k in ('isDisconnected', 'isLocked', 'isQueuePaused'))):
             issues.append(f'CHANNEL: {service} is missing, disconnected, locked or paused; check Buffer.')
-        count = publish.occupied(posts, cid)
+        count = sum(p['channelId'] == cid and p['status'] in ('scheduled', 'sending') for p in posts)
         if count > 10:
-            issues.append(f'CAPACITY: {service} has {count} occupied posts (Free-plan limit 10).')
+            issues.append(f'CAPACITY: {service} has {count} scheduled/sending posts (Free-plan limit 10).')
+    youtube_times = sorted(publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
+        if p['channelId'] == publish.ALL_CHANNELS['youtube']
+        and p['status'] in ('scheduled','sending','sent') and (p.get('sentAt') or p.get('dueAt'))
+        and publish.instant(p.get('sentAt') or p['dueAt']) > now-timedelta(hours=24))
+    for start in youtube_times:
+        if sum(start <= t < start+timedelta(hours=24) for t in youtube_times) > 2:
+            issues.append('YOUTUBE LIMIT: existing posts exceed two Shorts in a rolling 24-hour window near '
+                          + start.isoformat() + '; existing schedules are preserved; later failures will retry.')
+            break
     for entry in entries:
         # Only channels in the durable due-map belong to this historical entry.
         # Older second reels intentionally excluded YouTube before the rollout.

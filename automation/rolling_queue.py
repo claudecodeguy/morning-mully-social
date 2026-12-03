@@ -57,6 +57,31 @@ def video_services(day, slot):
                 service == 'youtube' and slot > 1 and day.isoformat() < short_rollout)}
 
 
+def safe_time(service, due, posts, now, exclude_id=None):
+    """Reserve against every live post, including external Tiger posts and actual sends."""
+    import publish
+    if due <= now + timedelta(minutes=15):
+        return False
+    if any(p['channelId'] == publish.ALL_CHANNELS[service] and p['status'] == 'sending'
+           and not (p.get('sentAt') or p.get('dueAt')) for p in posts):
+        return False  # An in-flight post with no timestamp cannot be safely placed.
+    busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
+            if p['channelId'] == publish.ALL_CHANNELS[service] and p.get('id') != exclude_id
+            and p['status'] in ('scheduled', 'sending', 'sent')
+            and (p.get('sentAt') or p.get('dueAt'))]
+    if any(abs(due-t) < timedelta(hours=2) for t in busy):
+        return False
+    if service == 'youtube':
+        # Free plan: two Shorts per rolling 24h. Add a grace margin for late sends.
+        limit = min(2, max(1, int(plan.CONFIG.get('youtube_rolling_24h_limit', 2))))
+        window = timedelta(hours=24, minutes=5)
+        times = sorted([t for t in busy if abs(due-t) <= window] + [due])
+        for start in times:
+            if start <= due <= start + window and sum(start <= t <= start + window for t in times) > limit:
+                return False
+    return True
+
+
 def video_slots(day, now, posts, services, slot=1):
     """Use per-platform local times from the effective date, with safe same-day fallbacks."""
     import publish
@@ -83,13 +108,11 @@ def video_slots(day, now, posts, services, slot=1):
         return list(dict.fromkeys([configured[index]] +
                     alternatives[service][index + 1]))
 
-    def possible(t, service, spaced=True):
+    def possible(t, service):
         cid = services[service]
-        busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
-                if p['channelId'] == cid and (p.get('sentAt') or p.get('dueAt'))]
-        return (t > now + timedelta(minutes=15)
+        return (safe_time(service, t, posts, now)
                 and publish.occupied(posts,cid) < capacity_limit(service,'video',t,posts,now)
-                and not any(abs(t-b) < timedelta(hours=2) if spaced else t == b for b in busy))
+                )
 
     # Preserve the original same-time, all-channel behavior before December 2.
     if not new_schedule:
@@ -105,9 +128,6 @@ def video_slots(day, now, posts, services, slot=1):
         candidates = [datetime.combine(day, time.fromisoformat(value), tz)
                       for value in clock_times(service)]
         chosen = next((t for t in candidates if possible(t, service)), None)
-        if chosen is None:
-            chosen = next((t for t in candidates if possible(t, service, False)), None)
-            reduced_spacing |= chosen is not None
         preferred = candidates[0]
         planned = chosen or preferred  # Keep an intent if the channel is temporarily full.
         result[service] = planned.astimezone(timezone.utc).isoformat()
@@ -125,10 +145,7 @@ def refill(api, ledger, images, videos, now, live=False):
         c = channels.get(cid)
         if not c or c['service'] != service or any(c[k] for k in ('isDisconnected','isLocked','isQueuePaused')):
             raise RuntimeError('Channel unavailable: ' + service)
-    if live:
-        publish.reconcile(ledger, posts)
-    elif any(r['status'] == 'pending' for e in ledger.data['entries'] for r in e['channels'].values()):
-        raise RuntimeError('Uncertain intent; manual reconciliation required')
+    publish.reconcile(ledger, posts, recover_videos=True, persist=live)
     # Preserve the historical boundary as metadata, but place new posts into free
     # slots around the existing queue instead of waiting behind its final date.
     boundary = ledger.data.get('video_schedule_after')
@@ -162,12 +179,18 @@ def refill(api, ledger, images, videos, now, live=False):
     def services(entry):
         if entry['kind'] != 'video':
             return publish.CHANNELS
+        if 'target_services' in entry:
+            return {s:publish.ALL_CHANNELS[s] for s in entry['target_services']}
         local_day = min(publish.instant(t).astimezone(tz).date()
                         for t in entry['due'].values())
-        return {service: cid for service, cid in video_services(local_day, int(entry.get('slot', 1))).items()
+        return {service: cid for service, cid in {**video_services(local_day, int(entry.get('slot', 1))),
+                                                **{s:publish.ALL_CHANNELS[s] for s in entry['due']}}.items()
                 if service not in entry.get('excluded_services', [])}
 
-    def send(entry):
+    def send(entry, recovery=True):
+        if entry['kind'] == 'video':
+            entry.setdefault('schedule_day', min(publish.instant(t).astimezone(tz).date()
+                for t in entry['due'].values()).isoformat())
         row = rows.get(entry['post_id'])
         if not row or (entry['kind'] == 'video' and (row['approval_status'] != 'APPROVED' or row.get('duplicate_of'))) or (
                 entry['kind'] != 'video' and not plan.eligible(row)):
@@ -176,9 +199,26 @@ def refill(api, ledger, images, videos, now, live=False):
             raise RuntimeError('Partial video bytes changed; manual review required')
         complete = True
         for service,cid in services(entry).items():
-            if service in entry['channels']:
+            record = entry['channels'].get(service)
+            retry_id = record['id'] if record and record['status'] == 'retryable' else None
+            if record and not retry_id:
                 continue  # scheduled/sent/accepted IDs are NEVER recreated
+            not_before = entry.get('retry_after', {}).get(service)
+            if not_before and now < publish.instant(not_before):
+                log.append(f'WAITING: {entry["post_id"]}/{service}; Buffer limit cooldown')
+                complete = False
+                continue
             fresh = api.posts() if live else posts
+            if publish.occupied(fresh,cid) - bool(retry_id) >= 10:
+                log.append(f'WAITING: {entry["post_id"]}/{service}; channel at capacity')
+                complete = False
+                continue
+            if retry_id:
+                failed = next((p for p in fresh if p['id'] == retry_id), None)
+                if not failed or not publish.quota_failure(failed) or not publish.matching(failed, record['payload']):
+                    log.append(f'BLOCKED: {entry["post_id"]}/{service}; failed ID needs review')
+                    complete = False
+                    continue
             if service not in entry['due']:
                 # Safely backfill the newly enabled YouTube channel on a future
                 # second-slot entry; never retroactively publish a past slot.
@@ -194,41 +234,70 @@ def refill(api, ledger, images, videos, now, live=False):
             due = entry['due'][service]
             if entry['kind'] == 'video':
                 day = publish.instant(due).astimezone(tz).date()
-                if day < now.astimezone(tz).date():
-                    log.append(f'MISSED: {entry["post_id"]}/{service}; prior-day partial retained, no duplicate retry')
+                candidates = [publish.instant(due)]
+                start = max(day, now.astimezone(tz).date())
+                # Missing deliveries can move forward independently; successful
+                # channels and all existing scheduled posts remain untouched.
+                for offset in range(15 if recovery else 1):
+                    slots, _ = video_slots(start + timedelta(days=offset), now, fresh,
+                                          {service:cid}, slot=int(entry.get('slot',1)))
+                    candidates.append(publish.instant(slots[service]))
+                chosen = next((t for t in candidates if safe_time(service,t,fresh,now,retry_id)
+                    and (not retry_id or t > now + timedelta(hours=24))
+                    and publish.occupied(fresh,cid) - bool(retry_id) <
+                        capacity_limit(service,'video',t,fresh,now)), None)
+                if chosen is None:
+                    log.append(f'WAITING: {entry["post_id"]}/{service}; capacity or safe slot unavailable')
                     complete = False
                     continue
-                busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in fresh
-                        if p['channelId'] == cid and (p.get('sentAt') or p.get('dueAt'))]
-                limit = capacity_limit(service,'video',publish.instant(due),fresh,now)
-                if (publish.instant(due) <= now + timedelta(minutes=15)
-                        or publish.occupied(fresh,cid) >= limit
-                        or any(abs(publish.instant(due)-t) < timedelta(hours=2) for t in busy)):
-                    slots, _ = video_slots(day,now,fresh,{service:cid},slot=int(entry.get('slot',1)))
-                    due = slots[service]
-                    entry['due'][service] = due
+                due = chosen.astimezone(timezone.utc).isoformat()
+                entry['due'][service] = due
+            elif not safe_time(service, publish.instant(due), fresh, now):
+                candidates = [datetime.combine(now.astimezone(tz).date() + timedelta(days=n),
+                    time.fromisoformat(clock), tz) for n in range(15)
+                    for clock in (plan.CONFIG.get('daily_image_time','15:00'),'16:00','14:00','09:00')]
+                chosen = next((t for t in candidates if safe_time(service,t,fresh,now)), None)
+                if chosen is None:
+                    log.append(f'WAITING: {entry["post_id"]}/{service}; safe image slot unavailable')
+                    complete = False
+                    continue
+                due = chosen.astimezone(timezone.utc).isoformat()
+                entry['due'][service] = due
             if publish.instant(due) <= now + timedelta(minutes=15):
                 if entry['kind'] != 'video':
                     raise RuntimeError('Partial schedule expired; manual review required')
                 log.append(f'BLOCKED: {entry["post_id"]}/{service}; no remaining same-day slot')
                 complete = False
                 continue
-            body = (video_payload(row,service,due) if entry['kind'] == 'video'
+            body = ({**record['payload'], 'dueAt':due} if retry_id else
+                    video_payload(row,service,due) if entry['kind'] == 'video'
                     else publish.payload(row,service,due))
             limit = capacity_limit(service,entry['kind'],publish.instant(due),fresh,now)
-            if publish.occupied(fresh,cid) >= limit:
+            if publish.occupied(fresh,cid) - bool(retry_id) >= limit:
                 log.append('CAPACITY: ' + service + '; partial retained for next run')
                 complete = False
                 continue
-            if any(publish.matching(p,body) or (entry['kind'] == 'video' and p['channelId'] == cid
-                   and any(a.get('source') == row['public_url'] for a in p.get('assets',[]))) for p in fresh):
+            if any(p.get('id') != retry_id and (publish.matching(p,body) or (entry['kind'] == 'video' and p['channelId'] == cid
+                   and row['public_url'] in publish.asset_urls(p))) for p in fresh):
                 raise RuntimeError('Unrecorded duplicate detected for ' + row['post_id'] + '/' + service + '; reconcile before creating')
             log.append(f"{'SCHEDULE' if live else 'WOULD SCHEDULE'} {row['post_id']} {service} "
                        f"{publish.instant(due).astimezone(tz).isoformat()}")
             if live:
-                entry['channels'][service] = {'status':'pending','payload':body}
+                entry['channels'][service] = {'status':'pending','payload':body,
+                    **({'id':retry_id, 'operation':'reschedule'} if retry_id else {})}
                 ledger.save()  # durable intent BEFORE mutation; ambiguity is never retried
-                post = api.create(body)
+                try:
+                    post = api.reschedule(retry_id,body) if retry_id else api.create(body)
+                except publish.BufferDeferred:
+                    if retry_id:
+                        entry['channels'][service] = record
+                    else:
+                        del entry['channels'][service]
+                    entry.setdefault('retry_after', {})[service] = (now + timedelta(hours=24,minutes=5)).isoformat()
+                    ledger.save()
+                    log.append(f'WAITING: {entry["post_id"]}/{service}; explicit Buffer limit rejection')
+                    complete = False
+                    continue
                 entry['channels'][service] = {'id':post['id'],'status':'accepted','payload':body,
                                              'scheduled_at':now.isoformat()}
                 ledger.save()
@@ -239,7 +308,7 @@ def refill(api, ledger, images, videos, now, live=False):
                     raise RuntimeError('Video asset readback failed; saved ID retained')
                 entry['channels'][service]['status'] = 'scheduled'
                 ledger.save()
-                posts.append(check)
+                posts[:] = [p for p in posts if p['id'] != check['id']] + [check]
             else:
                 posts.append({**body,'id':'preview-'+row['post_id']+service,'status':'scheduled'})
                 entry['channels'][service] = {'status':'scheduled','id':'preview','payload':body}
@@ -256,7 +325,8 @@ def refill(api, ledger, images, videos, now, live=False):
 
     # Fill each date's required video/image pair before optional second reels.
     for entry in sorted(ledger.data['entries'], key=refill_priority):
-        if set(entry['channels']) != set(services(entry)):
+        if set(entry['channels']) != set(services(entry)) or any(
+                r['status'] == 'retryable' for r in entry['channels'].values()):
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
     default_slots = max(int(daily_targets.get(service,1)) for service in publish.ALL_CHANNELS)
@@ -269,13 +339,15 @@ def refill(api, ledger, images, videos, now, live=False):
                 required_slots = default_slots
                 slots = [1] if queue_pass == 'primary_video' else range(2, required_slots + 1)
                 existing = [e for e in ledger.data['entries'] if e['kind'] == 'video'
-                            and any(publish.instant(t).astimezone(tz).date() == day for t in e['due'].values())]
-                occupied_slots = {int(e.get('slot',1)) for e in existing}
+                            and e.get('schedule_day', min(publish.instant(t).astimezone(tz).date()
+                                for t in e['due'].values()).isoformat()) == day.isoformat()]
                 for slot in slots:
-                    if slot in occupied_slots:
+                    if any(int(e.get('slot',1)) == slot for e in existing):
                         continue
                     services_for_kind = video_services(day, slot)
                     if not services_for_kind:
+                        continue
+                    if all(publish.occupied(posts,cid) >= 10 for cid in services_for_kind.values()):
                         continue
                     due_map, reduced = video_slots(day,now,posts,services_for_kind,slot=slot)
                     if all(publish.instant(t) <= now + timedelta(minutes=15) for t in due_map.values()):
@@ -296,14 +368,15 @@ def refill(api, ledger, images, videos, now, live=False):
                         raise RuntimeError('Video bytes already used; renamed duplicate blocked')
                     is_test_day = day.isoformat() in test_dates or len(test_dates) < test_days
                     entry = {'post_id':row['post_id'],'kind':'video','slot':slot,'due':due_map,
-                             'channels':{},'sha256':row['sha256'],'content_test':is_test_day}
+                             'channels':{},'sha256':row['sha256'],'content_test':is_test_day,
+                             'target_services':list(services_for_kind), 'schedule_day':day.isoformat()}
                     ledger.data['entries'].append(entry)
-                    occupied_slots.add(slot)
+                    existing.append(entry)
                     banks['video'].pop(0)
                     if is_test_day:
                         test_dates.add(day.isoformat())
                         ledger.data['content_test_dates'] = sorted(test_dates)
-                    send(entry)
+                    send(entry, recovery=False)
                 continue
 
             if n > int(plan.CONFIG.get('video_queue_days', 2)):
@@ -352,8 +425,8 @@ def refill(api, ledger, images, videos, now, live=False):
                     dues[service] = min(chosen).astimezone(timezone.utc).isoformat()
             if len(dues) != len(publish.CHANNELS):
                 continue
-            if any(publish.occupied(posts,cid) >= 9 for cid in publish.CHANNELS.values()):
-                log.append(f'{day} image CAPACITY: waiting for queue space on both channels')
+            if all(publish.occupied(posts,cid) >= 9 for cid in publish.CHANNELS.values()):
+                log.append(f'{day} image CAPACITY: waiting for queue space')
                 continue
             row = banks[image_kind][0]
             is_test_day = day.isoformat() in test_dates or len(test_dates) < test_days
@@ -365,4 +438,6 @@ def refill(api, ledger, images, videos, now, live=False):
                 test_dates.add(day.isoformat())
                 ledger.data['content_test_dates'] = sorted(test_dates)
             send(entry)
+    if live:
+        ledger.save()  # Persist fully deferred entries as well as completed writes.
     return log

@@ -2410,9 +2410,38 @@
       "due": {
         "instagram": "2026-12-06T00:00:00+00:00",
         "facebook": "2026-12-06T00:00:00+00:00",
-        "youtube": "2026-12-06T00:00:00+00:00"
+        "youtube": "2026-12-09T00:00:00+00:00"
       },
-      "channels": {},
+      "channels": {
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "A golf rules question about Trouble. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-09T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_04_trouble.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Golf Rules: Trouble #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
+        }
+      },
       "sha256": "a412f09fd2d2d852e071a88c768e4c1ad9a73b3c3980e937e0e7d6a28b3de74f",
       "content_test": true,
       "target_services": [

@@ -1892,7 +1892,8 @@
           "published_confirmed_at": "2026-12-02T15:00:05.896119+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b11b0c9ea8b8caf76655968",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Three mulligans for him. One foot wedge for me. Suddenly we\u2019re discussing the rules.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1913,7 +1914,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
         }
       },
       "sha256": "a353c00e8eed6e28141b82e1c034fb02bb02a265aac0d7c1b41ce6ad910eb3cb",

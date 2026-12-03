@@ -43,8 +43,8 @@ python3 automation/publish.py
 ## Buffer Free capacity and recovery
 
 The hourly refill checks every channel independently before each write. Its hard ceiling
-is 10 occupied records, conservatively including drafts, approvals, and failed posts;
-only sent posts release this reservation. The watchdog reports the actual
+is 10 queue reservations, conservatively including approvals and failed posts.
+Sent posts release reservations; drafts have a separate allowance and stay untouched. The watchdog reports the actual
 scheduled/sending count, so 10 scheduled posts plus a draft is not an overflow alarm.
 Newsletter capacity reservations still apply on Instagram and Facebook.
 

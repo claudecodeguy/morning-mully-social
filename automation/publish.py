@@ -175,8 +175,9 @@ def instant(value):
 
 
 def occupied(posts, channel):
-    # Include drafts, approvals, and errors conservatively; only sent posts release capacity.
-    return sum(p['channelId'] == channel and p['status'] != 'sent' for p in posts)
+    # Drafts have their own allowance and do not occupy scheduled queue slots.
+    # Keep approvals, failures, and unknown/in-flight states reserved conservatively.
+    return sum(p['channelId'] == channel and p['status'] not in ('sent', 'draft') for p in posts)
 
 
 def asset_urls(post):

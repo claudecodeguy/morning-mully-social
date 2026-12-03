@@ -137,7 +137,7 @@ class VideoTests(unittest.TestCase):
 
     def test_full_youtube_stops_video_without_touching_posts(self):
         self.api.items=[{'id':str(i),'channelId':publish.ALL_CHANNELS['youtube'],'text':'manual',
-                         'status':'draft','dueAt':None} for i in range(10)]
+                         'status':'scheduled','dueAt':None} for i in range(10)]
         self.run_queue()
         self.assertTrue(self.api.writes)
         self.assertTrue(any('video' in p['assets'][0] for p in self.api.writes))
@@ -265,7 +265,7 @@ class VideoTests(unittest.TestCase):
             result=original(body)
             if body['channelId']==publish.CHANNELS['instagram'] and not any(p['id'].startswith('manual-') for p in self.api.items):
                 self.api.items.extend({'id':'manual-'+str(i),'channelId':publish.CHANNELS['facebook'],
-                    'text':'manual','status':'draft'} for i in range(10))
+                    'text':'manual','status':'scheduled'} for i in range(10))
             return result
         self.api.create=create
         self.run_queue()

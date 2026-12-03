@@ -84,6 +84,17 @@ class CapacityTests(unittest.TestCase):
         # Moving a candidate beyond the old send does not collide with the future post.
         self.assertTrue(rolling_queue.safe_time('youtube',due+timedelta(hours=26),posts,self.now))
 
+    def test_draft_is_preserved_without_blocking_the_last_scheduled_slot(self):
+        cid=publish.CHANNELS['facebook']
+        self.api.items += [{'id':f'queued-{n}','channelId':cid,'status':'scheduled',
+                            'dueAt':f'2026-12-{5+n:02}T16:00:00Z'} for n in range(9)]
+        draft={'id':'draft','channelId':cid,'status':'draft','text':'keep me'}
+        self.api.items.append(copy.deepcopy(draft))
+        self.run_queue()
+        self.assertEqual(publish.occupied(self.api.items,cid),10)
+        self.assertEqual(next(p for p in self.api.items if p['id']=='draft'),draft)
+        self.assertTrue(any(p['channelId']==cid for p in self.api.writes))
+
     def test_no_fallback_can_overlap_an_existing_tiger_post(self):
         cid=publish.CHANNELS['instagram']
         for hour in range(8,23):

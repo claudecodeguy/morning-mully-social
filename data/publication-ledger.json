@@ -2590,7 +2590,8 @@
           "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b12fb7dd8e0a5f40b9f7efb",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A golf rules question about Trouble. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2611,7 +2612,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-04T17:42:18.020498+00:00"
         }
       },
       "sha256": "a412f09fd2d2d852e071a88c768e4c1ad9a73b3c3980e937e0e7d6a28b3de74f",

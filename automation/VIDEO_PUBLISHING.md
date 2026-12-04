@@ -87,8 +87,8 @@ on main, providing recovery independently of the hourly refill schedule. The sha
 writer lock and activation gates remain in force. This trigger is one-way, so it
 cannot form a watchdog/refill loop.
 
-Delivery issues stay in the open GitHub alert and workflow summary. New or changed
-issues fail the watchdog run once; an unchanged, already reported issue is a
+Delivery issues stay in the open GitHub alert and workflow summary. New or worsening
+issues fail the watchdog run once; partial recovery updates the issue quietly; an unchanged, already reported issue is a
 successful monitoring check with a notice, not another failure email. A missing or
 unreadable health report remains a failed check. A healthy report closes the issue.
 Completed YouTube bursts are historical events rather than active quota conflicts;

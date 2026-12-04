@@ -54,7 +54,13 @@ jobs:
               const fingerprint = items => JSON.stringify(items.map(item => item.startsWith('YOUTUBE LIMIT:') ? 'YOUTUBE LIMIT: existing scheduled conflict' : item).sort());
               if (fingerprint(previous) !== fingerprint(report.issues)) {
                 await github.rest.issues.update({...context.repo, issue_number:existing.number, body});
-                core.setFailed('Video delivery issues changed; see the updated alert. Capacity-aware refill will attempt recovery.');
+                const normalize = item => item.startsWith('YOUTUBE LIMIT:') ? 'YOUTUBE LIMIT: existing scheduled conflict' : item;
+                const known = new Set(previous.map(normalize));
+                if (report.issues.some(item => !known.has(normalize(item)))) {
+                  core.setFailed('New video delivery issues; see the updated alert. Capacity-aware refill will attempt recovery.');
+                } else {
+                  core.notice('Some delivery issues resolved; remaining issues stay tracked in the open alert.');
+                }
               } else {
                 core.notice('Unchanged delivery issues remain tracked in the open alert. Capacity-aware refill will attempt recovery.');
               }

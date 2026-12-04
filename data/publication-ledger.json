@@ -2563,6 +2563,29 @@
             }
           },
           "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "A golf rules question about Trouble. What is your call?\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-06T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_04_trouble.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
         }
       },
       "sha256": "a412f09fd2d2d852e071a88c768e4c1ad9a73b3c3980e937e0e7d6a28b3de74f",

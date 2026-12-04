@@ -2749,7 +2749,8 @@
       },
       "channels": {
         "youtube": {
-          "status": "pending",
+          "id": "6b12fb8c31ea7d1e8fc79ba7",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf myth check: Golf. What is your take?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2774,7 +2775,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-04T17:42:18.020498+00:00"
         }
       },
       "sha256": "8f05d18586f24efcc2e172ad56473109dc4779cf5b4b5e7e657a6548b09f3b8f",

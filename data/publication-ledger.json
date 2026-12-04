@@ -2236,7 +2236,7 @@
       "kind": "video",
       "slot": 2,
       "due": {
-        "instagram": "2026-12-05T00:00:00+00:00",
+        "instagram": "2026-12-05T02:00:00+00:00",
         "facebook": "2026-12-05T00:00:00+00:00",
         "youtube": "2026-12-05T00:00:00+00:00"
       },
@@ -2295,6 +2295,30 @@
             }
           },
           "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "A golf rules question about Putting Green. What is your call?\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-05T02:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_02_putting_green.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
         }
       },
       "sha256": "3662c5ada28d514240282b79179150c1b7e1939968b78a8a1dd7005ad2a34ab5",

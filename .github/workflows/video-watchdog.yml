@@ -1,7 +1,7 @@
 name: Morning Mully - Video delivery watchdog
 on:
   schedule:
-    - cron: '45 * * * *'
+    - cron: '47 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check delivery, coverage, channels and remaining stock
+        id: health
+        continue-on-error: true
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python3 automation/video_watchdog.py >> "$GITHUB_STEP_SUMMARY"
@@ -38,7 +40,7 @@ jobs:
             const path = '/tmp/morning-mully-video-health.json';
             let report;
             try { report = JSON.parse(fs.readFileSync(path, 'utf8')); }
-            catch { report = {healthy:false, issues:['The independent video health check could not complete. Inspect the workflow logs.']}; }
+            catch { core.setFailed('The independent video health check could not complete. Inspect the workflow logs.'); return; }
             const issues = await github.paginate(github.rest.issues.listForRepo, {...context.repo, state:'open', creator:'github-actions[bot]', per_page:100});
             const existing = issues.find(i => !i.pull_request && i.title === title);
             if (report.healthy) {
@@ -48,7 +50,15 @@ jobs:
             const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const body = `@claudecodeguy Video publishing needs attention.\n\n${report.issues.map(x => '- '+x).join('\n')}\n\nCheck: ${report.checked_at || 'unavailable'}\nRun: ${run}\n\nThis monitor never deletes, reschedules or recreates posts. Resolve uncertain writes by checking Buffer and the ledger first. This alert closes automatically after all checks pass.`;
             if (existing) {
-              await github.rest.issues.update({...context.repo, issue_number:existing.number, body});
+              const previous = (existing.body || '').split('\n').filter(line => line.startsWith('- ')).map(line => line.slice(2));
+              const fingerprint = items => JSON.stringify(items.map(item => item.startsWith('YOUTUBE LIMIT:') ? 'YOUTUBE LIMIT: existing scheduled conflict' : item).sort());
+              if (fingerprint(previous) !== fingerprint(report.issues)) {
+                await github.rest.issues.update({...context.repo, issue_number:existing.number, body});
+                core.setFailed('Video delivery issues changed; see the updated alert. Capacity-aware refill will attempt recovery.');
+              } else {
+                core.notice('Unchanged delivery issues remain tracked in the open alert. Capacity-aware refill will attempt recovery.');
+              }
             } else {
               await github.rest.issues.create({...context.repo, title, body, assignees:['claudecodeguy']});
+              core.setFailed('New video delivery issues; see the alert. Capacity-aware refill will attempt recovery.');
             }

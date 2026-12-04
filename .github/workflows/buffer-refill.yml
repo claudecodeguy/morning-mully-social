@@ -11,7 +11,11 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '15 * * * *'
+    - cron: '17 * * * *'
+  # Independent recovery when a monitor finds a gap; no refill->watchdog loop.
+  workflow_run:
+    workflows: ['Morning Mully - Video delivery watchdog']
+    types: [completed]
 permissions:
   contents: read
 concurrency:
@@ -23,6 +27,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,7 +49,9 @@ jobs:
     # Unset by default. Pushing this workflow alone cannot create posts.
     if: >-
       github.ref == 'refs/heads/main' && vars.PUBLISHING_ENABLED == 'true' &&
-      (github.event_name == 'schedule' || inputs.live == true)
+      (github.event_name == 'schedule' || inputs.live == true ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' &&
+        (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

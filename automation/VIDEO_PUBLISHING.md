@@ -73,3 +73,23 @@ fresh API count and Buffer's own plan enforcement remain the final capacity chec
 YouTube can impose additional account upload limits, and Buffer's temporary fair
 use allowance can change. Do not promise an exact daily delivery count under
 those constraints.
+
+### Temporary fetch failures and recurring alerts
+
+Image/video verification and GitHub ledger GETs retry temporary HTTP 408/429/5xx
+responses, timeouts, connection failures, and incomplete reads up to four times,
+with 1/2/4-second pauses. Checksums still must match. Permanent failures stop the
+run. Buffer mutations never enter this retry helper: uncertain publishing intents
+still require reconciliation rather than a blind retry.
+
+The video watchdog also triggers the capacity-aware refill when its run completes
+on main, providing recovery independently of the hourly refill schedule. The shared
+writer lock and activation gates remain in force. This trigger is one-way, so it
+cannot form a watchdog/refill loop.
+
+Delivery issues stay in the open GitHub alert and workflow summary. New or changed
+issues fail the watchdog run once; an unchanged, already reported issue is a
+successful monitoring check with a notice, not another failure email. A missing or
+unreadable health report remains a failed check. A healthy report closes the issue.
+Completed YouTube bursts are historical events rather than active quota conflicts;
+windows containing scheduled/in-flight posts remain actionable.

@@ -12,6 +12,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import quote, unquote
 import plan
+import http_reads
 
 FIELDS = ['post_id','filename','category','duplicate_of','public_url','sha256','instagram_caption','facebook_caption',
           'hashtags','youtube_title','youtube_description','approval_status','review_notes']
@@ -235,10 +236,9 @@ def validate(remote=False):
             if len(captions(r)['instagram']) > 2200 or len(r['youtube_title']) > 100 or len(captions(r)['youtube']) > 5000:
                 raise ValueError('Video copy exceeds platform limits')
         if remote:
-            with urllib.request.urlopen(url, timeout=30) as response:
-                hosted = response.read()
-                if response.status != 200 or hashlib.sha256(hosted).hexdigest() != r['sha256']:
-                    raise ValueError('Hosted video mismatch: ' + r['post_id'])
+            hosted = http_reads.read_bytes(url)
+            if hashlib.sha256(hosted).hexdigest() != r['sha256']:
+                raise ValueError('Hosted video mismatch: ' + r['post_id'])
     if set(discovered) != names:
         raise ValueError('Run video_library.py sync for new uploads')
     return records

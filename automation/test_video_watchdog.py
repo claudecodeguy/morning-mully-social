@@ -132,6 +132,13 @@ class WatchdogTests(unittest.TestCase):
         self.assertTrue(any('YOUTUBE LIMIT:' in issue for issue in self.check()['issues']))
         self.assertEqual(self.posts,before)
 
+    def test_completed_youtube_burst_does_not_keep_a_quota_alert_open(self):
+        cid=publish.ALL_CHANNELS['youtube']
+        self.posts=[p for p in self.posts if p['channelId']!=cid]
+        self.posts.extend({'id':str(i),'channelId':cid,'status':'sent',
+                           'sentAt':f'2026-11-27T{hour:02}:00:00Z'} for i,hour in enumerate((0,1,2)))
+        self.assertFalse(any('YOUTUBE LIMIT:' in issue for issue in self.check()['issues']))
+
     def test_toronto_summer_time_and_delivery_grace(self):
         self.now=datetime.fromisoformat('2027-03-15T00:00:00+00:00')  # 20:00 EDT
         self.ledger['entries']=[];self.posts=[]

@@ -31,12 +31,13 @@ def inspect(posts, channels, ledger, videos, now):
         count = sum(p['channelId'] == cid and p['status'] in ('scheduled', 'sending') for p in posts)
         if count > 10:
             issues.append(f'CAPACITY: {service} has {count} scheduled/sending posts (Free-plan limit 10).')
-    youtube_times = sorted(publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
+    youtube_events = sorted((publish.instant(p.get('sentAt') or p['dueAt']),p['status']) for p in posts
         if p['channelId'] == publish.ALL_CHANNELS['youtube']
         and p['status'] in ('scheduled','sending','sent') and (p.get('sentAt') or p.get('dueAt'))
         and publish.instant(p.get('sentAt') or p['dueAt']) > now-timedelta(hours=24))
-    for start in youtube_times:
-        if sum(start <= t < start+timedelta(hours=24) for t in youtube_times) > 2:
+    for start,_ in youtube_events:
+        window = [(t,status) for t,status in youtube_events if start <= t < start+timedelta(hours=24)]
+        if len(window) > 2 and any(status != 'sent' for _,status in window):
             issues.append('YOUTUBE LIMIT: existing posts exceed two Shorts in a rolling 24-hour window near '
                           + start.isoformat() + '; existing schedules are preserved; later failures will retry.')
             break

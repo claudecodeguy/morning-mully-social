@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import plan
+import http_reads
 
 STATE_PATH = 'data/publication-ledger.json'
 ORG = '6af5e859fc6295e47dd61383'
@@ -34,6 +35,8 @@ def request(url, token, body=None, method=None):
                  'Accept': 'application/json', 'User-Agent': 'MorningMullyScheduler'}, method=method)
     # No automatic mutation retries: a timeout can mean that Buffer accepted the post.
     try:
+        if req.get_method() == 'GET':
+            return json.loads(http_reads.read_bytes(req))
         with urllib.request.urlopen(req, timeout=30) as response:
             return json.load(response)
     except Exception:
@@ -155,9 +158,8 @@ def validate_library(remote=False):
         if len(plan.make_captions(row)['instagram']) > 2200:
             raise RuntimeError('Instagram caption exceeds limit: ' + row['post_id'])
         if remote:
-            with urllib.request.urlopen(url, timeout=30) as response:
-                if hashlib.sha256(response.read()).hexdigest() != a['sha256']:
-                    raise RuntimeError('Hosted image mismatch: ' + row['post_id'])
+            if hashlib.sha256(http_reads.read_bytes(url)).hexdigest() != a['sha256']:
+                raise RuntimeError('Hosted image mismatch: ' + row['post_id'])
     # Uncatalogued uploads may be awaiting the image-intake workflow. Validate every
     # catalog row above, while intake handles new files independently and atomically.
     return records

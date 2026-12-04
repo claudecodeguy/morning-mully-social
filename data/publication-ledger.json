@@ -2136,7 +2136,7 @@
       "kind": "video",
       "slot": 2,
       "due": {
-        "instagram": "2026-12-04T00:00:00+00:00",
+        "instagram": "2026-12-05T00:00:00+00:00",
         "facebook": "2026-12-04T00:00:00+00:00",
         "youtube": "2026-12-04T00:00:00+00:00"
       },
@@ -2199,6 +2199,30 @@
           "scheduled_at": "2026-12-03T14:33:35.307551+00:00",
           "published_at": "2026-12-04T00:00:56.846Z",
           "published_confirmed_at": "2026-12-04T17:39:13.921763+00:00"
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "A golf rules question about Free Drops. What is your call?\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-05T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_01_free_drops.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
         }
       },
       "sha256": "79343c852a7a2efe49faca1c3a937728c0402d41df0226e4214f27672d9cc200",
@@ -2480,6 +2504,7 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
   ]
 }

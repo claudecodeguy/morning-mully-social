@@ -722,7 +722,7 @@
       "channels": {
         "instagram": {
           "id": "6afe0bf224f63f6d4cb3ab83",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Eleven years between majors. One green jacket to finish the set. Rory McIlroy won the 2025 Masters nearly 11 years after his 2014 PGA Championship and became the sixth man to complete the career Grand Slam. Free Morning Mully newsletter in bio.\n\n#RoryMcIlroy #TheMasters #CareerGrandSlam #GolfHistory #Golf",
@@ -745,11 +745,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-03T20:07:13.243Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921709+00:00"
         },
         "facebook": {
           "id": "6afe0bf6750db4a2bff5db40",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Eleven years between majors. One green jacket to finish the set. Rory McIlroy won the 2025 Masters nearly 11 years after his 2014 PGA Championship and became the sixth man to complete the career Grand Slam. Free Morning Mully newsletter in bio.\n\n#RoryMcIlroy #TheMasters #CareerGrandSlam #GolfHistory #Golf",
@@ -771,7 +773,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-03T20:04:28.037Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921724+00:00"
         }
       }
     },
@@ -1894,7 +1898,7 @@
         },
         "instagram": {
           "id": "6b11b0c9ea8b8caf76655968",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Three mulligans for him. One foot wedge for me. Suddenly we\u2019re discussing the rules.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1916,7 +1920,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00",
+          "published_at": "2026-12-04T00:02:11.263Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921749+00:00"
         }
       },
       "sha256": "a353c00e8eed6e28141b82e1c034fb02bb02a265aac0d7c1b41ce6ad910eb3cb",
@@ -1935,7 +1941,7 @@
       "channels": {
         "instagram": {
           "id": "6b10328660a27615f93536aa",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: Too Late Gimme. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -1957,11 +1963,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
+          "scheduled_at": "2026-12-02T15:00:02.873421+00:00",
+          "published_at": "2026-12-04T17:09:21.177Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921752+00:00"
         },
         "youtube": {
           "id": "6b10329460a27615f9355d6f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf humour: Too Late Gimme. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -1987,11 +1995,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
+          "scheduled_at": "2026-12-02T15:00:02.873421+00:00",
+          "published_at": "2026-12-04T17:05:47.246Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921754+00:00"
         },
         "facebook": {
           "id": "6b11b0dce7e84c9dad0079b8",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: Too Late Gimme. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -2012,7 +2022,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00",
+          "published_at": "2026-12-04T14:02:41.805Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921756+00:00"
         }
       },
       "sha256": "569e1a223713e61fb6693938c4e5aee5d2c0a79e72db6b49a47a50d2822c418b",
@@ -2088,7 +2100,7 @@
         },
         "instagram": {
           "id": "6b11b0ce410771d67efa5714",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: Putt It Out. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -2110,7 +2122,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00",
+          "published_at": "2026-12-04T02:01:23.534Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921759+00:00"
         }
       },
       "sha256": "4563b9519f940b8da9ccdf00bfc77163873ca77369d87763ca856bc4e280fc34",
@@ -2129,7 +2143,7 @@
       "channels": {
         "youtube": {
           "id": "6b1032a360a27615f93580c0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A golf rules question about Free Drops. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2155,11 +2169,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
+          "scheduled_at": "2026-12-02T15:00:02.873421+00:00",
+          "published_at": "2026-12-04T00:01:35.540Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921762+00:00"
         },
         "facebook": {
           "id": "6b117dc9b513ce208726d4b3",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A golf rules question about Free Drops. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2180,7 +2196,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T14:33:35.307551+00:00"
+          "scheduled_at": "2026-12-03T14:33:35.307551+00:00",
+          "published_at": "2026-12-04T00:00:56.846Z",
+          "published_confirmed_at": "2026-12-04T17:39:13.921763+00:00"
         }
       },
       "sha256": "79343c852a7a2efe49faca1c3a937728c0402d41df0226e4214f27672d9cc200",

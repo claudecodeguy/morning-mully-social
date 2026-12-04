@@ -2745,9 +2745,38 @@
       "due": {
         "instagram": "2026-12-07T00:00:00+00:00",
         "facebook": "2026-12-07T00:00:00+00:00",
-        "youtube": "2026-12-07T00:00:00+00:00"
+        "youtube": "2026-12-10T01:00:00+00:00"
       },
-      "channels": {},
+      "channels": {
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf myth check: Golf. What is your take?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T01:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/myth/myth_01.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Golf Myth: Golf #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
+        }
+      },
       "sha256": "8f05d18586f24efcc2e172ad56473109dc4779cf5b4b5e7e657a6548b09f3b8f",
       "content_test": true,
       "target_services": [

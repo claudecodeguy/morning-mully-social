@@ -2669,10 +2669,34 @@
       "slot": 1,
       "due": {
         "instagram": "2026-12-06T17:00:00+00:00",
-        "facebook": "2026-12-06T15:00:00+00:00",
+        "facebook": "2026-12-06T14:00:00+00:00",
         "youtube": "2026-12-06T17:00:00+00:00"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "A golf rules question about Cost Strokes. What is your call?\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-06T14:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_05_cost_strokes.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "sha256": "4faec97ec3ab40aeddffee6dcbbaba02ed7dffeb0fc28f7cb1dc8c6a9ec75332",
       "content_test": true,
       "target_services": [

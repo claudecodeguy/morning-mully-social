@@ -2464,7 +2464,8 @@
           "scheduled_at": "2026-12-03T14:35:54.466466+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b12face88def3dc6eb43b12",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A golf rules question about Buddies Make Up. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2485,7 +2486,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
         }
       },
       "sha256": "4719b00e6df2e5897b5de83e35c330f83a77de3e8b51b1337f8adf6a3626f662",

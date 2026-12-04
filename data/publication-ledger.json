@@ -2636,6 +2636,44 @@
         }
       },
       "content_test": true
+    },
+    {
+      "post_id": "V071",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "instagram": "2026-12-06T17:00:00+00:00",
+        "facebook": "2026-12-06T15:00:00+00:00",
+        "youtube": "2026-12-06T17:00:00+00:00"
+      },
+      "channels": {},
+      "sha256": "4faec97ec3ab40aeddffee6dcbbaba02ed7dffeb0fc28f7cb1dc8c6a9ec75332",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-06"
+    },
+    {
+      "post_id": "V052",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-07T00:00:00+00:00",
+        "facebook": "2026-12-07T00:00:00+00:00",
+        "youtube": "2026-12-07T00:00:00+00:00"
+      },
+      "channels": {},
+      "sha256": "8f05d18586f24efcc2e172ad56473109dc4779cf5b4b5e7e657a6548b09f3b8f",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-06"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

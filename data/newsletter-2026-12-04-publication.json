@@ -52,7 +52,7 @@
       "sent_at": "2026-12-04T17:40:57.372917+00:00"
     },
     "facebook": {
-      "status": "scheduled",
+      "status": "sent",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -97,7 +97,8 @@
           }
         }
       },
-      "buffer_id": "6b12e845aff190f1c33d36a2"
+      "buffer_id": "6b12e845aff190f1c33d36a2",
+      "sent_at": "2026-12-04T17:40:58.388229+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-shot-77-the-361-yard-drive-says-he-s-not-done",

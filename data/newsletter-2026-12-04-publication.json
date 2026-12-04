@@ -1,6 +1,55 @@
 {
   "issue_date": "2026-12-04",
-  "channels": {},
+  "channels": {
+    "instagram": {
+      "status": "pending",
+      "payload": {
+        "channelId": "6af61a2f62b70b94b00da2ab",
+        "mode": "customScheduled",
+        "schedulingType": "automatic",
+        "dueAt": "2026-12-04T16:30:00Z",
+        "text": "Tiger shot 77 and hit a 361-yard drive, the longest of the day.\n\nScheffler's bogey-free 67, Tiger's reaction and a $399 Cobra driver.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nWhat would you consider a good second round for Tiger?\n\n#golf #tigerwoods #golfdeals #pgatour #golfhumor",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/c1697282a9df0bb2122d81de7de35fa2c58f7543/assets/newsletters/carousel-2026-12-04-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/b4c2160da29534a1fb6249e916856db1b28c62e5/assets/newsletters/carousel-2026-12-04-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/89ab5e9df1054f65a0651048ba3ea64c5a96a4b6/assets/newsletters/carousel-2026-12-04-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/19de15eab3c51080f786a9bf9175d1b1e73b0552/assets/newsletters/carousel-2026-12-04-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/e423560c350ba6556ba81ff83f43fd01f8f0956d/assets/newsletters/carousel-2026-12-04-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/e83d3f6f74ca61de52b0a75df15dd0097de3af8b/assets/newsletters/carousel-2026-12-04-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "post",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    }
+  },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-shot-77-the-361-yard-drive-says-he-s-not-done",
   "issue_title": "Tiger shot 77. The 361-yard drive says he's not done.",
   "carousel": {

@@ -1,0 +1,85 @@
+{
+  "issue_date": "2026-12-04",
+  "channels": {},
+  "issue_url": "https://morningmully.beehiiv.com/p/tiger-shot-77-the-361-yard-drive-says-he-s-not-done",
+  "issue_title": "Tiger shot 77. The 361-yard drive says he's not done.",
+  "carousel": {
+    "slides": {
+      "issue_url": "https://morningmully.beehiiv.com/p/tiger-shot-77-the-361-yard-drive-says-he-s-not-done",
+      "issue_date": "Dec. 4",
+      "issue_day": "Friday",
+      "hook": {
+        "label": "TIGER RETURNS",
+        "setup": "Tiger shot 77 but hit the longest drive of the day at",
+        "big": "361",
+        "big_suffix": "yards",
+        "mike_line": null,
+        "teaser": "Tiger's return, my picks and a $399 Cobra driver"
+      },
+      "story": {
+        "label": "HERO WORLD CHALLENGE",
+        "headline": "My picks after Round 1",
+        "bullets": [
+          "**Scottie Scheffler:** T3 at -5 after a bogey-free 67.",
+          "**J.J. Spaun:** T8 at -2, five back of Fitzpatrick.",
+          "**Tiger Woods:** 20th at +5 after a 77."
+        ],
+        "mike_label": "MIKE",
+        "mike_line": "Yes, I picked him. No, I don't want to talk about it."
+      },
+      "quote": {
+        "label": "TIGER ON TIGER",
+        "headline": "Rust or reality? Both.",
+        "quote": "Physically, I was fine.",
+        "context": "Tiger walked all 18 holes and buried a 47-footer for birdie on 17.",
+        "mike_line": null
+      },
+      "deals": {
+        "headline": "Weekend gear, cheap",
+        "items": [
+          {
+            "badge": "$200 OFF",
+            "name": "Cobra OPTM drivers",
+            "detail": "All four models. No end date shown.",
+            "price": "$399",
+            "was_price": "$599"
+          },
+          {
+            "badge": "26% OFF",
+            "name": "Srixon Q-Star Tour",
+            "detail": "3 dozen on Amazon, per Golf Monthly.",
+            "price": "$79.99",
+            "was_price": "$107.97"
+          }
+        ],
+        "mike_line": null
+      },
+      "number": {
+        "big": "361",
+        "line": "yards on Tiger's drive at the par-5 3rd",
+        "context": "Longest drive of the day. He still shot 77.",
+        "source": "Morning Mully"
+      },
+      "caption": "Tiger shot 77 and hit a 361-yard drive, the longest of the day.\n\nScheffler's bogey-free 67, Tiger's reaction and a $399 Cobra driver.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nWhat would you consider a good second round for Tiger?",
+      "hashtags_instagram": [
+        "#golf",
+        "#tigerwoods",
+        "#golfdeals",
+        "#pgatour",
+        "#golfhumor"
+      ],
+      "hashtags_facebook": [
+        "#golf",
+        "#tigerwoods"
+      ]
+    },
+    "image_urls": [
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/c1697282a9df0bb2122d81de7de35fa2c58f7543/assets/newsletters/carousel-2026-12-04-slide1.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/b4c2160da29534a1fb6249e916856db1b28c62e5/assets/newsletters/carousel-2026-12-04-slide2.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/89ab5e9df1054f65a0651048ba3ea64c5a96a4b6/assets/newsletters/carousel-2026-12-04-slide3.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/19de15eab3c51080f786a9bf9175d1b1e73b0552/assets/newsletters/carousel-2026-12-04-slide4.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/e423560c350ba6556ba81ff83f43fd01f8f0956d/assets/newsletters/carousel-2026-12-04-slide5.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/e83d3f6f74ca61de52b0a75df15dd0097de3af8b/assets/newsletters/carousel-2026-12-04-slide6.png"
+    ]
+  }
+}

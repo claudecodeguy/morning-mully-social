@@ -2429,7 +2429,7 @@
       "slot": 1,
       "due": {
         "instagram": "2026-12-05T18:00:00+00:00",
-        "facebook": "2026-12-05T15:00:00+00:00",
+        "facebook": "2026-12-05T14:00:00+00:00",
         "youtube": "2026-12-07T17:00:00+00:00"
       },
       "channels": {
@@ -2488,6 +2488,29 @@
             }
           },
           "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "A golf rules question about Buddies Make Up. What is your call?\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-05T14:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_03_buddies_make_up.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
         }
       },
       "sha256": "4719b00e6df2e5897b5de83e35c330f83a77de3e8b51b1337f8adf6a3626f662",

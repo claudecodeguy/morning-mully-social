@@ -2699,7 +2699,8 @@
           "scheduled_at": "2026-12-04T17:42:18.020498+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b12fb87806128bcd4427be0",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A golf rules question about Cost Strokes. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2724,7 +2725,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-04T17:42:18.020498+00:00"
         }
       },
       "sha256": "4faec97ec3ab40aeddffee6dcbbaba02ed7dffeb0fc28f7cb1dc8c6a9ec75332",

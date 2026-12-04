@@ -2598,6 +2598,42 @@
         "youtube"
       ],
       "schedule_day": "2026-12-05"
+    },
+    {
+      "post_id": "M009",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-04T20:00:00+00:00",
+        "facebook": "2026-12-04T19:00:00+00:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "My insurance should cover green fees. This is preventative care.\n\nHow many rounds a month would your doctor prescribe?\n\n#GolfTherapy #GolfLife #GolfMemes #GolfHumor #WeekendGolfer",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-04T19:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M009.jpg",
+                  "metadata": {
+                    "altText": "Mustached deadpan office-comedy figure holds a mug beside the joke that golf is a mental health plan."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      },
+      "content_test": true
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -2297,7 +2297,8 @@
           "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b12fac9806128bcd442060d",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A golf rules question about Putting Green. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2318,7 +2319,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
         }
       },
       "sha256": "3662c5ada28d514240282b79179150c1b7e1939968b78a8a1dd7005ad2a34ab5",

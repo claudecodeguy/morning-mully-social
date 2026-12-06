@@ -2926,7 +2926,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b156ad78f3fff7d72fbd809",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 04A Missing Ball Double Standard. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -2947,7 +2948,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
         }
       },
       "sha256": "8c15180f50943bbb0c1caf53a224c14422a786a9f2d99524f9868ec861843ccb",

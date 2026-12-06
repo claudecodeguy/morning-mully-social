@@ -2683,7 +2683,8 @@
           "published_confirmed_at": "2026-12-06T14:01:30.399689+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b156abe8f3fff7d72fbc32d",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "My insurance should cover green fees. This is preventative care.\n\nHow many rounds a month would your doctor prescribe?\n\n#GolfTherapy #GolfLife #GolfMemes #GolfHumor #WeekendGolfer",
@@ -2706,7 +2707,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
         }
       },
       "content_test": true

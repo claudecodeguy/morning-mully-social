@@ -3256,7 +3256,8 @@
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b1596b7d2f760b733884e0c",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Six breakfast balls and a 79. That is a very generous breakfast.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -3277,7 +3278,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-06T17:09:01.911951+00:00"
         }
       },
       "sha256": "d8027f356d3fe455822c7cff306539af015aa2bcce7f048563ccdec0078be672",

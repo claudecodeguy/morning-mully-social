@@ -2985,6 +2985,50 @@
         "youtube"
       ],
       "schedule_day": "2026-12-07"
+    },
+    {
+      "post_id": "V115",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "instagram": "2026-12-08T17:00:00+00:00",
+        "facebook": "2026-12-08T15:00:00+00:00",
+        "youtube": "2026-12-08T17:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: 03A Four Putt Confession. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-08T17:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/03A_Four_Putt_Confession.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "sha256": "2ac47299cde1af0ff6a253a76e4a2d3008c3bae34f368f5f944e0cd96136f9a3",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-08"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -2855,7 +2855,8 @@
           "scheduled_at": "2026-12-04T17:42:18.020498+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b156aca1835e1e9e956bdfa",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf myth check: Golf. What is your take?\n\n#Golf #GolfHumor #MorningMully",
@@ -2876,7 +2877,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
         }
       },
       "sha256": "8f05d18586f24efcc2e172ad56473109dc4779cf5b4b5e7e657a6548b09f3b8f",

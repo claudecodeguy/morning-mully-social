@@ -2924,7 +2924,7 @@
       "due": {
         "instagram": "2026-12-07T17:00:00+00:00",
         "facebook": "2026-12-07T15:00:00+00:00",
-        "youtube": "2026-12-07T17:00:00+00:00"
+        "youtube": "2026-12-10T19:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -2977,6 +2977,34 @@
             }
           },
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: 04A Missing Ball Double Standard. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T19:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/04A_Missing_Ball_Double_Standard.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "04A Missing Ball Double Standard | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
         }
       },
       "sha256": "8c15180f50943bbb0c1caf53a224c14422a786a9f2d99524f9868ec861843ccb",

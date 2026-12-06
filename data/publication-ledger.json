@@ -3023,7 +3023,8 @@
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b156aeb8f3fff7d72fbf037",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: 03A Four Putt Confession. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3043,7 +3044,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
         }
       },
       "sha256": "2ac47299cde1af0ff6a253a76e4a2d3008c3bae34f368f5f944e0cd96136f9a3",

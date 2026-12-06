@@ -3127,6 +3127,49 @@
         "youtube"
       ],
       "schedule_day": "2026-12-07"
+    },
+    {
+      "post_id": "V031",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-09T00:00:00+00:00",
+        "facebook": "2026-12-09T00:00:00+00:00",
+        "youtube": "2026-12-09T00:00:00+00:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Six breakfast balls and a 79. That is a very generous breakfast. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-09T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/MM_B2_07_Six_Breakfast_Balls.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "d8027f356d3fe455822c7cff306539af015aa2bcce7f048563ccdec0078be672",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-08"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

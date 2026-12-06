@@ -329,7 +329,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "From college golf to the Ryder Cup before his first major start. Ludvig Åberg turned professional in June 2023 and made history for Team Europe that September as the first player to appear in a Ryder Cup before playing a major championship. Free Morning Mully newsletter in bio.\n\n#LudvigAberg #RyderCup #TeamEurope #GolfHistory #Golf",
+            "text": "From college golf to the Ryder Cup before his first major start. Ludvig \u00c5berg turned professional in June 2023 and made history for Team Europe that September as the first player to appear in a Ryder Cup before playing a major championship. Free Morning Mully newsletter in bio.\n\n#LudvigAberg #RyderCup #TeamEurope #GolfHistory #Golf",
             "schedulingType": "automatic",
             "mode": "customScheduled",
             "dueAt": "2026-11-23T03:36:00+00:00",
@@ -338,7 +338,7 @@
                 "image": {
                   "url": "https://claudecodeguy.github.io/morning-mully-social/images/statistics/S003.jpg",
                   "metadata": {
-                    "altText": "Morning Mully golf statistic graphic explaining that Ludvig Åberg became the first player to compete in the Ryder Cup before making a major championship appearance."
+                    "altText": "Morning Mully golf statistic graphic explaining that Ludvig \u00c5berg became the first player to compete in the Ryder Cup before making a major championship appearance."
                   }
                 }
               }
@@ -356,7 +356,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "From college golf to the Ryder Cup before his first major start. Ludvig Åberg turned professional in June 2023 and made history for Team Europe that September as the first player to appear in a Ryder Cup before playing a major championship. Free Morning Mully newsletter in bio.\n\n#LudvigAberg #RyderCup #TeamEurope #GolfHistory #Golf",
+            "text": "From college golf to the Ryder Cup before his first major start. Ludvig \u00c5berg turned professional in June 2023 and made history for Team Europe that September as the first player to appear in a Ryder Cup before playing a major championship. Free Morning Mully newsletter in bio.\n\n#LudvigAberg #RyderCup #TeamEurope #GolfHistory #Golf",
             "schedulingType": "automatic",
             "mode": "customScheduled",
             "dueAt": "2026-11-22T15:24:00+00:00",
@@ -365,7 +365,7 @@
                 "image": {
                   "url": "https://claudecodeguy.github.io/morning-mully-social/images/statistics/S003.jpg",
                   "metadata": {
-                    "altText": "Morning Mully golf statistic graphic explaining that Ludvig Åberg became the first player to compete in the Ryder Cup before making a major championship appearance."
+                    "altText": "Morning Mully golf statistic graphic explaining that Ludvig \u00c5berg became the first player to compete in the Ryder Cup before making a major championship appearance."
                   }
                 }
               }
@@ -591,7 +591,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "Five starts. Five wins. One record-tying run. Nelly Korda's 2024 streak matched the LPGA mark shared by Nancy Lopez and Annika Sörenstam. The fifth win was a major at the Chevron Championship. Free Morning Mully newsletter in bio.\n\n#NellyKorda #LPGATour #WomensGolf #GolfStats #Golf",
+            "text": "Five starts. Five wins. One record-tying run. Nelly Korda's 2024 streak matched the LPGA mark shared by Nancy Lopez and Annika S\u00f6renstam. The fifth win was a major at the Chevron Championship. Free Morning Mully newsletter in bio.\n\n#NellyKorda #LPGATour #WomensGolf #GolfStats #Golf",
             "schedulingType": "automatic",
             "mode": "customScheduled",
             "dueAt": "2026-11-30T03:36:00+00:00",
@@ -620,7 +620,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Five starts. Five wins. One record-tying run. Nelly Korda's 2024 streak matched the LPGA mark shared by Nancy Lopez and Annika Sörenstam. The fifth win was a major at the Chevron Championship. Free Morning Mully newsletter in bio.\n\n#NellyKorda #LPGATour #WomensGolf #GolfStats #Golf",
+            "text": "Five starts. Five wins. One record-tying run. Nelly Korda's 2024 streak matched the LPGA mark shared by Nancy Lopez and Annika S\u00f6renstam. The fifth win was a major at the Chevron Championship. Free Morning Mully newsletter in bio.\n\n#NellyKorda #LPGATour #WomensGolf #GolfStats #Golf",
             "schedulingType": "automatic",
             "mode": "customScheduled",
             "dueAt": "2026-11-29T15:24:00+00:00",
@@ -789,7 +789,7 @@
       "channels": {
         "instagram": {
           "id": "6aff5ebdc233673006c2b7de",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "6:30 a.m. tee time. Back before the kids notice. That's the plan, anyway.\n\nWhat time does your 'quick round' become a family incident?\n\n#GolfDad #GolfMemes #EarlyTeeTime #GolfHumor #WeekendGolfer",
@@ -812,11 +812,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-05T20:05:32.420Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399603+00:00"
         },
         "facebook": {
           "id": "6aff5ec1c233673006c2b88e",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "6:30 a.m. tee time. Back before the kids notice. That's the plan, anyway.\n\nWhat time does your 'quick round' become a family incident?\n\n#GolfDad #GolfMemes #EarlyTeeTime #GolfHumor #WeekendGolfer",
@@ -838,7 +840,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-05T16:05:07.237Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399623+00:00"
         }
       }
     },
@@ -1208,7 +1212,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Finding your lost Pro V1 in your buddy’s bag is a very specific trust exercise. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "Finding your lost Pro V1 in your buddy\u2019s bag is a very specific trust exercise. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -1306,7 +1310,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "The scorecard gets easier when you start subtracting the shots you didn’t enjoy. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "The scorecard gets easier when you start subtracting the shots you didn\u2019t enjoy. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "schedulingType": "automatic",
             "mode": "shareNow",
             "assets": [
@@ -1532,7 +1536,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "The gimme radius apparently changes depending on who’s holding the putter. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "The gimme radius apparently changes depending on who\u2019s holding the putter. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -1571,7 +1575,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Five minutes ago I had the exact location. Now we’re conducting a search operation. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "Five minutes ago I had the exact location. Now we\u2019re conducting a search operation. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -1668,7 +1672,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "It’s a $20 match, but two holes in I’m already planning the victory speech. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "It\u2019s a $20 match, but two holes in I\u2019m already planning the victory speech. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -1739,7 +1743,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "I’d be scratch if I could putt. The scorecard continues to include putting. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "I\u2019d be scratch if I could putt. The scorecard continues to include putting. Who in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -1874,7 +1878,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Three mulligans for him. One foot wedge for me. Suddenly we’re discussing the rules. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "Three mulligans for him. One foot wedge for me. Suddenly we\u2019re discussing the rules. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -1901,7 +1905,7 @@
           "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "Three mulligans for him. One foot wedge for me. Suddenly we’re discussing the rules.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "text": "Three mulligans for him. One foot wedge for me. Suddenly we\u2019re discussing the rules.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -2202,7 +2206,7 @@
         },
         "instagram": {
           "id": "6b12fac5ff336df634f6e8d1",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A golf rules question about Free Drops. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2224,7 +2228,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00",
+          "published_at": "2026-12-05T00:02:13.549Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399656+00:00"
         }
       },
       "sha256": "79343c852a7a2efe49faca1c3a937728c0402d41df0226e4214f27672d9cc200",
@@ -2243,7 +2249,7 @@
       "channels": {
         "youtube": {
           "id": "6b1032a860a27615f935896f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Funny how every questionable stroke disappears when your buddy adds up his score. Who does the scorecard audit in your foursome?\n\n#Golf #GolfHumor #GolfMemes #MorningMully\n\n#Shorts",
@@ -2269,11 +2275,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-02T15:00:02.873421+00:00"
+          "scheduled_at": "2026-12-02T15:00:02.873421+00:00",
+          "published_at": "2026-12-05T00:02:01.202Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399661+00:00"
         },
         "facebook": {
           "id": "6b11b0e3b350f8672564fa64",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Funny how every questionable stroke disappears when your buddy adds up his score. Who does the scorecard audit in your foursome?\n\n#Golf #GolfHumor #GolfMemes #MorningMully",
@@ -2294,11 +2302,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00",
+          "published_at": "2026-12-05T00:01:46.057Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399664+00:00"
         },
         "instagram": {
           "id": "6b12fac9806128bcd442060d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Funny how every questionable stroke disappears when your buddy adds up his score. Who does the scorecard audit in your foursome?\n\n#Golf #GolfHumor #GolfMemes #MorningMully",
@@ -2320,7 +2330,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00",
+          "published_at": "2026-12-05T02:02:12.779Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399667+00:00"
         }
       },
       "sha256": "e4781935956d56e1e42b4b428d4436f4e90fbb568feb5731f551617325a01acc",
@@ -2465,7 +2477,7 @@
         },
         "instagram": {
           "id": "6b12face88def3dc6eb43b12",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A golf rules question about Buddies Make Up. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2487,11 +2499,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00",
+          "published_at": "2026-12-05T18:03:59.054Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399673+00:00"
         },
         "facebook": {
           "id": "6b12fad3d8e0a5f40b9f1f26",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A golf rules question about Buddies Make Up. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2512,7 +2526,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00",
+          "published_at": "2026-12-05T14:01:32.297Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399676+00:00"
         }
       },
       "sha256": "4719b00e6df2e5897b5de83e35c330f83a77de3e8b51b1337f8adf6a3626f662",
@@ -2566,7 +2582,7 @@
         },
         "facebook": {
           "id": "6b12fad89220c29b36e46314",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A golf rules question about Trouble. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2587,11 +2603,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00",
+          "published_at": "2026-12-06T00:01:43.839Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399681+00:00"
         },
         "instagram": {
           "id": "6b12fb7dd8e0a5f40b9f7efb",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A golf rules question about Trouble. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2613,7 +2631,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-04T17:42:18.020498+00:00"
+          "scheduled_at": "2026-12-04T17:42:18.020498+00:00",
+          "published_at": "2026-12-06T00:04:11.862Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399685+00:00"
         }
       },
       "sha256": "a412f09fd2d2d852e071a88c768e4c1ad9a73b3c3980e937e0e7d6a28b3de74f",
@@ -2635,7 +2655,7 @@
       "channels": {
         "facebook": {
           "id": "6b12fadcff336df634f6f556",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "My insurance should cover green fees. This is preventative care.\n\nHow many rounds a month would your doctor prescribe?\n\n#GolfTherapy #GolfLife #GolfMemes #GolfHumor #WeekendGolfer",
@@ -2658,7 +2678,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-04T17:39:13.275479+00:00"
+          "scheduled_at": "2026-12-04T17:39:13.275479+00:00",
+          "published_at": "2026-12-04T19:00:28.468Z",
+          "published_confirmed_at": "2026-12-06T14:01:30.399689+00:00"
         }
       },
       "content_test": true

@@ -3096,7 +3096,7 @@
       "due": {
         "instagram": "2026-12-08T00:00:00+00:00",
         "facebook": "2026-12-08T00:00:00+00:00",
-        "youtube": "2026-12-08T00:00:00+00:00"
+        "youtube": "2026-12-11T02:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -3149,6 +3149,34 @@
             }
           },
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: 04B Imaginary Driving Distance. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T02:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/04B_Imaginary_Driving_Distance.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "04B Imaginary Driving Distance | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
         }
       },
       "sha256": "7c5e36d136688cee34b7ed1b2529a4c4284794fb01a87811873200ee0f862639",

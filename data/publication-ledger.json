@@ -856,7 +856,7 @@
       "channels": {
         "instagram": {
           "id": "6b029139c72676f5e90bcc9c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Scottie finished outside the top 10 only three times all season. In 2024 he posted 16 top-10s in 19 PGA TOUR starts, an 84.2% rate, and missed zero cuts. Dominance can look boring when it happens every week. Free Morning Mully newsletter in bio.\n\n#ScottieScheffler #PGATour #GolfStats #GolfData #Golf",
@@ -879,11 +879,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-06T20:06:44.273Z",
+          "published_confirmed_at": "2026-12-06T22:07:17.461683+00:00"
         },
         "facebook": {
           "id": "6b02913c02479690922d2f62",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Scottie finished outside the top 10 only three times all season. In 2024 he posted 16 top-10s in 19 PGA TOUR starts, an 84.2% rate, and missed zero cuts. Dominance can look boring when it happens every week. Free Morning Mully newsletter in bio.\n\n#ScottieScheffler #PGATour #GolfStats #GolfData #Golf",
@@ -905,7 +907,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-06T20:03:33.665Z",
+          "published_confirmed_at": "2026-12-06T22:07:17.461704+00:00"
         }
       }
     },
@@ -2782,7 +2786,7 @@
         },
         "instagram": {
           "id": "6b156ac41c202fc1dc92aa50",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A golf rules question about Cost Strokes. What is your call?\n\n#Golf #GolfHumor #MorningMully",
@@ -2804,7 +2808,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-06T18:02:23.539Z",
+          "published_confirmed_at": "2026-12-06T22:07:17.461742+00:00"
         }
       },
       "sha256": "4faec97ec3ab40aeddffee6dcbbaba02ed7dffeb0fc28f7cb1dc8c6a9ec75332",

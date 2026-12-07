@@ -3370,7 +3370,8 @@
           "scheduled_at": "2026-12-07T08:10:25.097746+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b1669fc66486dea50b5a2c2",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A 12 handicap is just a 4 handicap interrupted by a series of completely avoidable disasters.\n\nWhat's your signature blow-up shot?\n\n#GolfHandicap #GolfMemes #BunkerShot #GolfHumor #AmateurGolf",
@@ -3392,7 +3393,8 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-07T08:10:25.097746+00:00"
         }
       },
       "content_test": true

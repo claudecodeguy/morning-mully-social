@@ -51,7 +51,7 @@
       "buffer_id": "6b16ddcfd2b93f464ce66e49"
     },
     "facebook": {
-      "status": "pending",
+      "status": "accepted",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -95,7 +95,8 @@
             "type": "post"
           }
         }
-      }
+      },
+      "buffer_id": "6b16ddd4d2b93f464ce6706e"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/three-caddies-one-trophy-and-my-215-cashed",

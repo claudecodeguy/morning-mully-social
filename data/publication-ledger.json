@@ -3469,6 +3469,49 @@
         "youtube"
       ],
       "schedule_day": "2026-12-09"
+    },
+    {
+      "post_id": "V123",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-10T00:00:00+00:00",
+        "facebook": "2026-12-10T00:00:00+00:00",
+        "youtube": "2026-12-10T00:00:00+00:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Golf humour: 07A Still Away Heckler. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/07A_Still_Away_Heckler.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
+      "sha256": "9db9ea28ccd0423404ae39475ca7a088e5dc766b9791f56135437bad5083313d",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-09"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -3294,7 +3294,8 @@
           "scheduled_at": "2026-12-06T17:09:01.911951+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b162d1133eb5c4cdc6d0af6",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Six breakfast balls and a 79. That is a very generous breakfast.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -3319,7 +3320,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-07T03:50:37.009430+00:00"
         }
       },
       "sha256": "d8027f356d3fe455822c7cff306539af015aa2bcce7f048563ccdec0078be672",

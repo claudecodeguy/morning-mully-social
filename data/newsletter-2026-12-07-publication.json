@@ -2,7 +2,7 @@
   "issue_date": "2026-12-07",
   "channels": {
     "instagram": {
-      "status": "pending",
+      "status": "accepted",
       "payload": {
         "channelId": "6af61a2f62b70b94b00da2ab",
         "mode": "customScheduled",
@@ -47,7 +47,8 @@
             "shouldShareToFeed": true
           }
         }
-      }
+      },
+      "buffer_id": "6b16ddcfd2b93f464ce66e49"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/three-caddies-one-trophy-and-my-215-cashed",

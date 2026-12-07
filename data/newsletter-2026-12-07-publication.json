@@ -2,7 +2,7 @@
   "issue_date": "2026-12-07",
   "channels": {
     "instagram": {
-      "status": "accepted",
+      "status": "scheduled",
       "payload": {
         "channelId": "6af61a2f62b70b94b00da2ab",
         "mode": "customScheduled",

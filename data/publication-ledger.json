@@ -3332,6 +3332,43 @@
         "youtube"
       ],
       "schedule_day": "2026-12-08"
+    },
+    {
+      "post_id": "M010",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-09T14:00:00+00:00",
+        "facebook": "2026-12-09T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "A 12 handicap is just a 4 handicap interrupted by a series of completely avoidable disasters.\n\nWhat's your signature blow-up shot?\n\n#GolfHandicap #GolfMemes #BunkerShot #GolfHumor #AmateurGolf",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-09T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M010.jpg",
+                  "metadata": {
+                    "altText": "Colorful cartoon of a frustrated golfer in a bunker after several promising golf shots."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": true
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",
@@ -3346,6 +3383,7 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
   ]
 }

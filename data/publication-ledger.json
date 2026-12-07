@@ -2051,7 +2051,7 @@
       "channels": {
         "youtube": {
           "id": "6b10329d40b7269fdfa67ef3",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf humour: Putt It Out. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2077,7 +2077,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T14:33:35.307551+00:00"
+          "scheduled_at": "2026-12-03T14:33:35.307551+00:00",
+          "published_at": "2026-12-07T00:02:18.582Z",
+          "published_confirmed_at": "2026-12-07T03:50:37.741326+00:00"
         },
         "facebook": {
           "id": "6b103c2cd6a04e456add0499",
@@ -2864,7 +2866,7 @@
         },
         "instagram": {
           "id": "6b156aca1835e1e9e956bdfa",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf myth check: Golf. What is your take?\n\n#Golf #GolfHumor #MorningMully",
@@ -2886,11 +2888,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-07T00:02:07.521Z",
+          "published_confirmed_at": "2026-12-07T03:50:37.741361+00:00"
         },
         "facebook": {
           "id": "6b156ad11c202fc1dc92b1f2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf myth check: Golf. What is your take?\n\n#Golf #GolfHumor #MorningMully",
@@ -2911,7 +2915,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-07T00:00:51.879Z",
+          "published_confirmed_at": "2026-12-07T03:50:37.741364+00:00"
         }
       },
       "sha256": "8f05d18586f24efcc2e172ad56473109dc4779cf5b4b5e7e657a6548b09f3b8f",

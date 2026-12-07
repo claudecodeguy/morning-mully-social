@@ -3398,6 +3398,50 @@
         }
       },
       "content_test": true
+    },
+    {
+      "post_id": "V126",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "instagram": "2026-12-09T17:00:00+00:00",
+        "facebook": "2026-12-09T15:00:00+00:00",
+        "youtube": "2026-12-09T17:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: 08B Stolen Pro V1. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-09T17:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/08B_Stolen_Pro_V1.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "sha256": "2b0c191940d0c71317e556408a71d4efb7e646f16a89471b4445943eb247921a",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-09"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

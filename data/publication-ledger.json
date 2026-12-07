@@ -3239,7 +3239,7 @@
       "due": {
         "instagram": "2026-12-09T00:00:00+00:00",
         "facebook": "2026-12-09T00:00:00+00:00",
-        "youtube": "2026-12-09T00:00:00+00:00"
+        "youtube": "2026-12-13T00:00:00+00:00"
       },
       "channels": {
         "facebook": {
@@ -3292,6 +3292,34 @@
             }
           },
           "scheduled_at": "2026-12-06T17:09:01.911951+00:00"
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Six breakfast balls and a 79. That is a very generous breakfast.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-13T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/MM_B2_07_Six_Breakfast_Balls.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Six breakfast balls. Somehow a 79. #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
         }
       },
       "sha256": "d8027f356d3fe455822c7cff306539af015aa2bcce7f048563ccdec0078be672",

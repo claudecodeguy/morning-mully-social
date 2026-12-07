@@ -51,7 +51,7 @@
       "buffer_id": "6b16ddcfd2b93f464ce66e49"
     },
     "facebook": {
-      "status": "accepted",
+      "status": "scheduled",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",

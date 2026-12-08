@@ -923,7 +923,7 @@
       "channels": {
         "instagram": {
           "id": "6b03ee829c207fed9582ec66",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "'I just play for the exercise,' she says, before beating the whole foursome by 20 shots.\n\nWho's the suspiciously good 'casual' golfer in your group?\n\n#WomenWhoGolf #GolfMemes #GolfHumor #GolfLife #GolfSwing",
@@ -946,11 +946,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-08T20:07:36.036Z",
+          "published_confirmed_at": "2026-12-08T20:27:23.604446+00:00"
         },
         "facebook": {
           "id": "6b03ee8600ec56c26fe6df57",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "'I just play for the exercise,' she says, before beating the whole foursome by 20 shots.\n\nWho's the suspiciously good 'casual' golfer in your group?\n\n#WomenWhoGolf #GolfMemes #GolfHumor #GolfLife #GolfSwing",
@@ -972,7 +974,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-08T20:05:20.538Z",
+          "published_confirmed_at": "2026-12-08T20:27:23.604468+00:00"
         }
       }
     },

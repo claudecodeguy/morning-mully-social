@@ -3473,7 +3473,8 @@
           "scheduled_at": "2026-12-07T08:10:25.097746+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b17959ae9a01f6c1ca0bc37",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf humour: 08B Stolen Pro V1. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -3498,7 +3499,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00"
         }
       },
       "sha256": "2b0c191940d0c71317e556408a71d4efb7e646f16a89471b4445943eb247921a",

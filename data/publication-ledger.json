@@ -1771,7 +1771,7 @@
         },
         "youtube": {
           "id": "6b0d5f446192a8b7461ec201",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Scratch golfer. Just one small department left to fix.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -1797,7 +1797,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00",
+          "published_at": "2026-12-08T17:09:26.051Z",
+          "published_confirmed_at": "2026-12-08T17:14:25.095185+00:00"
         }
       },
       "sha256": "6ddef4d98c5b36b65905205060ed2ddbe4228a5d63b4bb3edf5968ad0ebefc48",
@@ -3050,7 +3052,7 @@
       "channels": {
         "instagram": {
           "id": "6b156ae41c202fc1dc92c406",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 03A Four Putt Confession. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3072,11 +3074,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-08T17:09:43.519Z",
+          "published_confirmed_at": "2026-12-08T17:14:25.095226+00:00"
         },
         "facebook": {
           "id": "6b156aeb8f3fff7d72fbf037",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: 03A Four Putt Confession. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3097,7 +3101,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-08T15:05:18.832Z",
+          "published_confirmed_at": "2026-12-08T17:14:25.095230+00:00"
         },
         "youtube": {
           "id": "6b1596b21c3199c0f2b3be85",

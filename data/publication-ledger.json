@@ -3620,7 +3620,8 @@
           "scheduled_at": "2026-12-08T05:28:54.207512+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b1795abe9a01f6c1ca0c161",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: 08A Breaking 90 Pressure. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3640,7 +3641,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00"
         }
       },
       "sha256": "d2f99528347940750a886b1931f347a9d75b8e1f4297cbe1eed731e599a022fa",

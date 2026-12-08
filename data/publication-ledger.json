@@ -2453,7 +2453,7 @@
       "channels": {
         "youtube": {
           "id": "6b117e51b513ce2087271a02",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A golf rules question about Buddies Make Up. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2479,7 +2479,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T14:35:54.466466+00:00"
+          "scheduled_at": "2026-12-03T14:35:54.466466+00:00",
+          "published_at": "2026-12-07T17:16:34.475Z",
+          "published_confirmed_at": "2026-12-08T05:28:54.657607+00:00"
         },
         "instagram": {
           "id": "6b12face88def3dc6eb43b12",
@@ -2690,7 +2692,7 @@
         },
         "instagram": {
           "id": "6b156abe8f3fff7d72fbc32d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "My insurance should cover green fees. This is preventative care.\n\nHow many rounds a month would your doctor prescribe?\n\n#GolfTherapy #GolfLife #GolfMemes #GolfHumor #WeekendGolfer",
@@ -2714,7 +2716,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-07T20:03:51.331Z",
+          "published_confirmed_at": "2026-12-08T05:28:54.657631+00:00"
         }
       },
       "content_test": true
@@ -2941,7 +2945,7 @@
       "channels": {
         "instagram": {
           "id": "6b156ad78f3fff7d72fbd809",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 04A Missing Ball Double Standard. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -2963,7 +2967,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-07T17:07:25.558Z",
+          "published_confirmed_at": "2026-12-08T05:28:54.657640+00:00"
         },
         "facebook": {
           "id": "6b156adeb4760ec00e864ad8",
@@ -3145,7 +3151,7 @@
       "channels": {
         "instagram": {
           "id": "6b156af16f7991d6c551bdc5",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 04B Imaginary Driving Distance. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3167,11 +3173,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-08T00:05:30.509Z",
+          "published_confirmed_at": "2026-12-08T05:28:54.657647+00:00"
         },
         "facebook": {
           "id": "6b156af71c202fc1dc92d27e",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: 04B Imaginary Driving Distance. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3192,7 +3200,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-08T00:02:25.894Z",
+          "published_confirmed_at": "2026-12-08T05:28:54.657649+00:00"
         },
         "youtube": {
           "id": "6b156fa9b4760ec00e893520",

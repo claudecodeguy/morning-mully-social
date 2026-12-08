@@ -3653,6 +3653,50 @@
         "youtube"
       ],
       "schedule_day": "2026-12-10"
+    },
+    {
+      "post_id": "V092",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-11T00:00:00+00:00",
+        "facebook": "2026-12-11T00:00:00+00:00",
+        "youtube": "2026-12-11T00:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: Beer In Backswing. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/MM_B4_12_Beer_In_Backswing.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "sha256": "2b3030bc8efb2888e79e7ebccb58499c6a6bf36c29f441737f77a51e13ce6a43",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-10"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

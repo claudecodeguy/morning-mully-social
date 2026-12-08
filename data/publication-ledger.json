@@ -3665,7 +3665,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b1795b1ee2d0d488212bba4",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: Beer In Backswing. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3686,7 +3687,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00"
         }
       },
       "sha256": "2b3030bc8efb2888e79e7ebccb58499c6a6bf36c29f441737f77a51e13ce6a43",

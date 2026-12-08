@@ -3594,7 +3594,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b1795a694f7f1d40f716c36",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 08A Breaking 90 Pressure. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3615,7 +3616,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00"
         }
       },
       "sha256": "d2f99528347940750a886b1931f347a9d75b8e1f4297cbe1eed731e599a022fa",

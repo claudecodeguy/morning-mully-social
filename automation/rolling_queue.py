@@ -34,53 +34,8 @@ def newsletter_deadline(service, now):
 
 
 def capacity_limit(service, kind, due, posts, now):
-    import publish
-    if service == 'youtube':
-        return 10
-    if kind != 'video':
-        return 9
-    deadline = newsletter_deadline(service, now)
-    cid = publish.ALL_CHANNELS[service]
-    # The tenth slot is safe if a scheduled post releases it BEFORE the newsletter.
-    releases = [publish.instant(p['dueAt']) for p in posts if p['channelId'] == cid
-                and p['status'] == 'scheduled' and p.get('dueAt')]
-    return 10 if due < deadline or any(now < t < deadline for t in releases) else 9
-
-
-def video_services(day, slot):
-    """Choose channel targets while retaining the pre-rollout one-Short history."""
-    import publish
-    targets = plan.CONFIG.get('video_posts_per_day', {})
-    short_rollout = plan.CONFIG.get('youtube_second_short_from', '9999-12-31')
-    return {service: cid for service, cid in publish.ALL_CHANNELS.items()
-            if slot <= int(targets.get(service, 1)) and not (
-                service == 'youtube' and slot > 1 and day.isoformat() < short_rollout)}
-
-
-def safe_time(service, due, posts, now, exclude_id=None):
-    """Reserve against every live post, including external Tiger posts and actual sends."""
-    import publish
-    if due <= now + timedelta(minutes=15):
-        return False
-    if any(p['channelId'] == publish.ALL_CHANNELS[service] and p['status'] == 'sending'
-           and not (p.get('sentAt') or p.get('dueAt')) for p in posts):
-        return False  # An in-flight post with no timestamp cannot be safely placed.
-    busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
-            if p['channelId'] == publish.ALL_CHANNELS[service] and p.get('id') != exclude_id
-            and p['status'] in ('scheduled', 'sending', 'sent')
-            and (p.get('sentAt') or p.get('dueAt'))]
-    if any(abs(due-t) < timedelta(hours=2) for t in busy):
-        return False
-    if service == 'youtube':
-        # Free plan: two Shorts per rolling 24h. Add a grace margin for late sends.
-        limit = min(2, max(1, int(plan.CONFIG.get('youtube_rolling_24h_limit', 2))))
-        window = timedelta(hours=24, minutes=5)
-        times = sorted([t for t in busy if abs(due-t) <= window] + [due])
-        for start in times:
-            if start <= due <= start + window and sum(start <= t <= start + window for t in times) > limit:
-                return False
-    return True
-
+    # Buffer Essentials removed the Free-plan post cap. Keep a generous operational ceiling.
+    return 100
 
 def video_slots(day, now, posts, services, slot=1):
     """Use per-platform local times from the effective date, with safe same-day fallbacks."""

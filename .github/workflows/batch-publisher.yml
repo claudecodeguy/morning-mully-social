@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'content/batches/**'
+      - 'automation/**'
+      - '.github/workflows/batch-publisher.yml'
   pull_request:
     types: [opened, synchronize, reopened]
     paths:

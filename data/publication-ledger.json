@@ -3956,7 +3956,8 @@
           "manual_reordered_at": "2026-12-09T17:47:00+00:00"
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b19c1010bc8ffd6c69562b7",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Some golfers need a swing coach. Some need a reality check. Most of us need both.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3977,7 +3978,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-09T20:58:32.425379+00:00"
         }
       },
       "sha256": "d18e52c8c9447e834031cf0c8e3d5684ef80ae4bebd8a266284f4595f2b47480",

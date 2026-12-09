@@ -2566,7 +2566,7 @@
       "channels": {
         "youtube": {
           "id": "6b11b0ec410771d67efa720a",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A golf rules question about Trouble. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
@@ -2592,7 +2592,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-03T18:11:16.686522+00:00"
+          "scheduled_at": "2026-12-03T18:11:16.686522+00:00",
+          "published_at": "2026-12-09T00:04:06.051Z",
+          "published_confirmed_at": "2026-12-09T02:57:57.605025+00:00"
         },
         "facebook": {
           "id": "6b12fad89220c29b36e46314",
@@ -3266,7 +3268,7 @@
       "channels": {
         "facebook": {
           "id": "6b156aff6f7991d6c551cd1f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Six breakfast balls and a 79. That is a very generous breakfast. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -3287,11 +3289,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T14:01:29.308394+00:00"
+          "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
+          "published_at": "2026-12-09T00:02:41.454Z",
+          "published_confirmed_at": "2026-12-09T02:57:57.605058+00:00"
         },
         "instagram": {
           "id": "6b1596b7d2f760b733884e0c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Six breakfast balls and a 79. That is a very generous breakfast.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -3313,7 +3317,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-06T17:09:01.911951+00:00"
+          "scheduled_at": "2026-12-06T17:09:01.911951+00:00",
+          "published_at": "2026-12-09T00:07:09.220Z",
+          "published_confirmed_at": "2026-12-09T02:57:57.605061+00:00"
         },
         "youtube": {
           "id": "6b162d1133eb5c4cdc6d0af6",

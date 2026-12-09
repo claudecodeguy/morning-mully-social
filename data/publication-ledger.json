@@ -3878,7 +3878,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b18ead16c8b830c7502669c",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 05B Accidental Broken Driver. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3899,7 +3900,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-09T05:44:34.419993+00:00"
         }
       },
       "sha256": "1e7fceda1e759ca937ca01dbada1432e53a56ecb566333cf56694e9207a0ae8d",

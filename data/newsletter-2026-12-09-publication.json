@@ -52,7 +52,7 @@
       "sent_at": "2026-12-09T17:27:15.982587+00:00"
     },
     "facebook": {
-      "status": "scheduled",
+      "status": "sent",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -97,7 +97,8 @@
           }
         }
       },
-      "buffer_id": "6b197f63d3bc4fc2a602dce8"
+      "buffer_id": "6b197f63d3bc4fc2a602dce8",
+      "sent_at": "2026-12-09T17:27:17.469081+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/rahm-and-bryson-want-back-in-make-them-pay-first",

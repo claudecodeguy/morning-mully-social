@@ -4280,7 +4280,36 @@
         "instagram": "2026-12-14T17:00:00+00:00",
         "youtube": "2026-12-15T00:10:00+00:00"
       },
-      "channels": {},
+      "channels": {
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Every round starts with optimism and ends with a lengthy list of excuses.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-15T00:10:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_2A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The weekend golfer experience #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
+        }
+      },
       "sha256": "e3b8fd9c510f7ddcd8064e9a5d99548c484fae76a2b299d1ad05a58b322dcb13",
       "content_test": false,
       "target_services": [

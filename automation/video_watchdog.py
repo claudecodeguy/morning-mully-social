@@ -29,8 +29,8 @@ def inspect(posts, channels, ledger, videos, now):
                 for k in ('isDisconnected', 'isLocked', 'isQueuePaused'))):
             issues.append(f'CHANNEL: {service} is missing, disconnected, locked or paused; check Buffer.')
         count = sum(p['channelId'] == cid and p['status'] in ('scheduled', 'sending') for p in posts)
-        if count > 10:
-            issues.append(f'CAPACITY: {service} has {count} scheduled/sending posts (Free-plan limit 10).')
+        if count > 100:
+            issues.append(f'CAPACITY: {service} has {count} scheduled/sending posts (operational queue ceiling 100).')
     youtube_events = sorted((publish.instant(p.get('sentAt') or p['dueAt']),p['status']) for p in posts
         if p['channelId'] == publish.ALL_CHANNELS['youtube']
         and p['status'] in ('scheduled','sending','sent') and (p.get('sentAt') or p.get('dueAt'))

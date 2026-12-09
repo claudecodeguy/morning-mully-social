@@ -261,7 +261,7 @@ def deliver(api, history, data, urls, now, draft=False):
                 "metadata": {service: {"type": "post", **({"shouldShareToFeed": True} if service == "instagram" else {})}}}
         if any(publish.matching(p, body) for p in posts):
             raise RuntimeError("Unrecorded matching carousel found in Buffer; reconcile before creating")
-        if publish.occupied(posts, cid) >= 10:
+        if publish.occupied(posts, cid) >= 100:
             raise RuntimeError("Buffer queue is full for " + service)
         history.data["channels"][service] = {"status": "pending", "payload": body}
         history.save()

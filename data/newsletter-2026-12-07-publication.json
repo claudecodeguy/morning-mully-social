@@ -1,0 +1,183 @@
+{
+  "issue_date": "2026-12-07",
+  "channels": {
+    "instagram": {
+      "status": "scheduled",
+      "payload": {
+        "channelId": "6af61a2f62b70b94b00da2ab",
+        "mode": "customScheduled",
+        "schedulingType": "automatic",
+        "dueAt": "2026-12-07T16:30:00Z",
+        "text": "Scottie Scheffler went through three caddies and still won by two.\n\nHis bogey-free 64, Tiger's 10-mile jog plan and two Golf Galaxy deals.\n\nThis was Monday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nIf you win a match with a fill-in partner, does he get a cut of the winnings?\n\n#golf #scottiescheffler #golfdeals #pgatour #golfhumor",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/17c973481c9e248a3d03a95f3d5fa5852bb5cfbd/assets/newsletters/carousel-2026-12-07-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/1c7dea362281e6314eff70dd545b722ff98d8e37/assets/newsletters/carousel-2026-12-07-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/5a8ca0f843cb957c465aa2978faea526a682fc68/assets/newsletters/carousel-2026-12-07-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/223abb2422ebb2175028d2dfee623de6144a7b41/assets/newsletters/carousel-2026-12-07-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/332c7ef3391dfb54785fc6932093b789b880b56e/assets/newsletters/carousel-2026-12-07-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/5ba93435c4e92aefae2c63db18b0e14697d0d128/assets/newsletters/carousel-2026-12-07-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "post",
+            "shouldShareToFeed": true
+          }
+        }
+      },
+      "buffer_id": "6b16ddcfd2b93f464ce66e49"
+    },
+    "facebook": {
+      "status": "scheduled",
+      "payload": {
+        "channelId": "6af7463d62b70b94b01dd7b0",
+        "mode": "customScheduled",
+        "schedulingType": "automatic",
+        "dueAt": "2026-12-07T16:30:00Z",
+        "text": "Scottie Scheffler went through three caddies and still won by two.\n\nHis bogey-free 64, Tiger's 10-mile jog plan and two Golf Galaxy deals.\n\nThis was Monday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Read the full issue and subscribe:\n\nIf you win a match with a fill-in partner, does he get a cut of the winnings?\n\nhttps://morningmully.beehiiv.com/p/three-caddies-one-trophy-and-my-215-cashed\n\n#golf #scottiescheffler",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/17c973481c9e248a3d03a95f3d5fa5852bb5cfbd/assets/newsletters/carousel-2026-12-07-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/1c7dea362281e6314eff70dd545b722ff98d8e37/assets/newsletters/carousel-2026-12-07-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/5a8ca0f843cb957c465aa2978faea526a682fc68/assets/newsletters/carousel-2026-12-07-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/223abb2422ebb2175028d2dfee623de6144a7b41/assets/newsletters/carousel-2026-12-07-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/332c7ef3391dfb54785fc6932093b789b880b56e/assets/newsletters/carousel-2026-12-07-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/5ba93435c4e92aefae2c63db18b0e14697d0d128/assets/newsletters/carousel-2026-12-07-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "facebook": {
+            "type": "post"
+          }
+        }
+      },
+      "buffer_id": "6b16ddd4d2b93f464ce6706e"
+    }
+  },
+  "issue_url": "https://morningmully.beehiiv.com/p/three-caddies-one-trophy-and-my-215-cashed",
+  "issue_title": "Three caddies, one trophy, and my +215 cashed",
+  "carousel": {
+    "slides": {
+      "issue_url": "https://morningmully.beehiiv.com/p/three-caddies-one-trophy-and-my-215-cashed",
+      "issue_date": "Dec. 7",
+      "issue_day": "Monday",
+      "hook": {
+        "label": "SCHEFFLER WINS",
+        "setup": "Scottie Scheffler won the Hero after going through",
+        "big": "3",
+        "big_suffix": "caddies",
+        "mike_line": "The 3 wood is the club I'd throw in a lake.",
+        "teaser": "Scheffler's win, Tiger's jog and two Golf Galaxy deals"
+      },
+      "story": {
+        "label": "HERO WORLD CHALLENGE",
+        "headline": "Scheffler wins the Hero, again",
+        "bullets": [
+          "**Scottie Scheffler** finished at 22 under, two shots clear of Cameron Young.",
+          "**Scheffler** closed with a bogey-free 64 and took home $1,000,000.",
+          "**Ted Scott** got sick; Sam Schornack and Michael Cromie filled in."
+        ],
+        "mike_label": "MIKE",
+        "mike_line": null
+      },
+      "quote": {
+        "label": "TIGER ON MONDAY",
+        "headline": "Tiger's recovery plan",
+        "quote": "I'll probably go for maybe like a 10-mile jog.",
+        "context": "Asked how he'd feel Monday morning, Tiger said this after closing with a 75.",
+        "mike_line": null
+      },
+      "deals": {
+        "headline": "Holiday deals at Golf Galaxy",
+        "items": [
+          {
+            "badge": "$170 OFF",
+            "name": "PING G440 MAX driver",
+            "detail": "Golf Galaxy, with a Best Price Guarantee.",
+            "price": "$449",
+            "was_price": "$619"
+          },
+          {
+            "badge": "$50 OFF",
+            "name": "FootJoy HyperFlex shoes",
+            "detail": "Previous season model at Golf Galaxy.",
+            "price": "$139.99",
+            "was_price": "$189.99"
+          }
+        ],
+        "mike_line": null
+      },
+      "number": {
+        "big": "187",
+        "line": "straight weeks at world No. 1",
+        "context": "Scheffler's streak after winning the Hero.",
+        "source": "Morning Mully"
+      },
+      "caption": "Scottie Scheffler went through three caddies and still won by two.\n\nHis bogey-free 64, Tiger's 10-mile jog plan and two Golf Galaxy deals.\n\nThis was Monday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nIf you win a match with a fill-in partner, does he get a cut of the winnings?",
+      "hashtags_instagram": [
+        "#golf",
+        "#scottiescheffler",
+        "#golfdeals",
+        "#pgatour",
+        "#golfhumor"
+      ],
+      "hashtags_facebook": [
+        "#golf",
+        "#scottiescheffler"
+      ]
+    },
+    "image_urls": [
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/17c973481c9e248a3d03a95f3d5fa5852bb5cfbd/assets/newsletters/carousel-2026-12-07-slide1.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/1c7dea362281e6314eff70dd545b722ff98d8e37/assets/newsletters/carousel-2026-12-07-slide2.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/5a8ca0f843cb957c465aa2978faea526a682fc68/assets/newsletters/carousel-2026-12-07-slide3.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/223abb2422ebb2175028d2dfee623de6144a7b41/assets/newsletters/carousel-2026-12-07-slide4.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/332c7ef3391dfb54785fc6932093b789b880b56e/assets/newsletters/carousel-2026-12-07-slide5.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/5ba93435c4e92aefae2c63db18b0e14697d0d128/assets/newsletters/carousel-2026-12-07-slide6.png"
+    ]
+  }
+}

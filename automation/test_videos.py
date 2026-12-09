@@ -45,7 +45,9 @@ class VideoTests(unittest.TestCase):
 
     def test_reels_shorts_and_weekly_dates(self):
         # Exercise mixed image scheduling; separate fact-gate tests ensure legacy stats stay held.
-        with patch.object(plan, 'eligible', return_value=True):
+        # Keep this scheduling fixture independent of editorial priority changes.
+        with patch.dict(plan.CONFIG, {'video_priority': ['V041']}), \
+                patch.object(plan, 'eligible', return_value=True):
             self.run_queue()
         first=next(e for e in self.ledger.data['entries'] if e['kind']=='video')
         self.assertEqual(first['post_id'],'V041')

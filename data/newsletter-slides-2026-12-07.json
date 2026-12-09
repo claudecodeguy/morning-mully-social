@@ -1,0 +1,69 @@
+{
+  "issue_url": "https://morningmully.beehiiv.com/",
+  "issue_date": "Dec. 7",
+  "issue_day": "Monday",
+  "hook": {
+    "label": "SCHEFFLER WINS",
+    "setup": "Scottie Scheffler won the Hero after going through",
+    "big": "3",
+    "big_suffix": "caddies",
+    "mike_line": "The 3 wood is the club I'd throw in a lake.",
+    "teaser": "Scheffler's win, Tiger's jog and two Golf Galaxy deals"
+  },
+  "story": {
+    "label": "HERO WORLD CHALLENGE",
+    "headline": "Scheffler wins the Hero, again",
+    "bullets": [
+      "**Scottie Scheffler** finished at 22 under, two shots clear of Cameron Young.",
+      "**Scheffler** closed with a bogey-free 64 and took home $1,000,000.",
+      "**Ted Scott** got sick; Sam Schornack and Michael Cromie filled in."
+    ],
+    "mike_label": "MIKE",
+    "mike_line": null
+  },
+  "quote": {
+    "label": "TIGER ON MONDAY",
+    "headline": "Tiger's recovery plan",
+    "quote": "I'll probably go for maybe like a 10-mile jog.",
+    "context": "Asked how he'd feel Monday morning, Tiger said this after closing with a 75.",
+    "mike_line": null
+  },
+  "deals": {
+    "headline": "Holiday deals at Golf Galaxy",
+    "items": [
+      {
+        "badge": "$170 OFF",
+        "name": "PING G440 MAX driver",
+        "detail": "Golf Galaxy, with a Best Price Guarantee.",
+        "price": "$449",
+        "was_price": "$619"
+      },
+      {
+        "badge": "$50 OFF",
+        "name": "FootJoy HyperFlex shoes",
+        "detail": "Previous season model at Golf Galaxy.",
+        "price": "$139.99",
+        "was_price": "$189.99"
+      }
+    ],
+    "mike_line": null
+  },
+  "number": {
+    "big": "187",
+    "line": "straight weeks at world No. 1",
+    "context": "Scheffler's streak after winning the Hero.",
+    "source": "Morning Mully"
+  },
+  "caption": "Scottie Scheffler went through three caddies and still won by two.\n\nHis bogey-free 64, Tiger's 10-mile jog plan and two Golf Galaxy deals.\n\nThis was Monday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nIf you win a match with a fill-in partner, does he get a cut of the winnings?",
+  "hashtags_instagram": [
+    "#golf",
+    "#scottiescheffler",
+    "#golfdeals",
+    "#pgatour",
+    "#golfhumor"
+  ],
+  "hashtags_facebook": [
+    "#golf",
+    "#scottiescheffler"
+  ]
+}

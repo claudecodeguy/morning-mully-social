@@ -1,0 +1,69 @@
+{
+  "issue_url": "https://morningmully.beehiiv.com/",
+  "issue_date": "Dec. 9",
+  "issue_day": "Wednesday",
+  "hook": {
+    "label": "PGA TOUR RETURN",
+    "setup": "Brooks's return deal included a charity payment of",
+    "big": "$5",
+    "big_suffix": "million",
+    "mike_line": null,
+    "teaser": "Rahm, Bryson, Tiger and golf balls on sale"
+  },
+  "story": {
+    "label": "RAHM AND BRYSON",
+    "headline": "Let them back in, but make them pay",
+    "bullets": [
+      "**Bob Harig** puts the chance both return in 2027 at 40%.",
+      "**Brooks's deal** was $5 million to charity plus forfeited bonus money.",
+      "**Brian Rolapp** hasn't confirmed a return program yet."
+    ],
+    "mike_label": "MIKE'S TAKE",
+    "mike_line": "So let them in, but give them a good slap beforehand."
+  },
+  "quote": {
+    "label": "TIGER ON EQUIPMENT",
+    "headline": "Tiger wants more than a ball rollback",
+    "quote": "I think it's everything.",
+    "context": "Tiger wants equipment changes beyond the ball and doubts the new ball standard will arrive in 2030.",
+    "mike_line": null
+  },
+  "deals": {
+    "headline": "Golf balls on sale",
+    "items": [
+      {
+        "badge": "50% OFF",
+        "name": "Top Flite XL Distance",
+        "detail": "15 pack at Golf Galaxy. Under 67 cents a ball.",
+        "price": "$9.98",
+        "was_price": "$19.99"
+      },
+      {
+        "badge": "ON SALE",
+        "name": "TaylorMade TP5x",
+        "detail": "Dozen at Worldwide Golf Shops.",
+        "price": "$44.99",
+        "was_price": "$54.99"
+      }
+    ],
+    "mike_line": null
+  },
+  "number": {
+    "big": "9",
+    "line": "putts Tiger missed from 5 feet or closer at the Hero",
+    "context": "Most in the field. He also ranked last in greens in regulation.",
+    "source": "Morning Mully"
+  },
+  "caption": "Brooks's return deal included $5 million to charity.\n\nBob Harig's 40% return prediction, Tiger on equipment and Top Flites for $9.98.\n\nThis was Wednesday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nShould Rahm and Bryson face the same penalty as Brooks?",
+  "hashtags_instagram": [
+    "#golf",
+    "#brysondechambeau",
+    "#golfdeals",
+    "#pgatour",
+    "#golfhumor"
+  ],
+  "hashtags_facebook": [
+    "#golf",
+    "#brysondechambeau"
+  ]
+}

@@ -3866,6 +3866,50 @@
         }
       },
       "content_test": true
+    },
+    {
+      "post_id": "V120",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "instagram": "2026-12-11T17:00:00+00:00",
+        "facebook": "2026-12-11T15:00:00+00:00",
+        "youtube": "2026-12-11T17:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: 05B Accidental Broken Driver. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T17:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/05B_Accidental_Broken_Driver.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "sha256": "1e7fceda1e759ca937ca01dbada1432e53a56ecb566333cf56694e9207a0ae8d",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-11"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -3937,6 +3937,50 @@
         "youtube"
       ],
       "schedule_day": "2026-12-11"
+    },
+    {
+      "post_id": "V111",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-12T00:00:00+00:00",
+        "facebook": "2026-12-12T00:00:00+00:00",
+        "youtube": "2026-12-12T00:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: 01A Couples Golf Trip. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/01A_Couples_Golf_Trip.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "sha256": "75ae0a018c9ef856ef6514ff48e6933cbbe466f40f360a4bade5f3ff32a91e82",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-11"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

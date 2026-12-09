@@ -3980,6 +3980,29 @@
             }
           },
           "scheduled_at": "2026-12-09T20:58:32.425379+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Some golfers need a swing coach. Some need a reality check. Most of us need both.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T15:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_5C.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
         }
       },
       "sha256": "d18e52c8c9447e834031cf0c8e3d5684ef80ae4bebd8a266284f4595f2b47480",

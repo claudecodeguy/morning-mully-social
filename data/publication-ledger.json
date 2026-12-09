@@ -4184,6 +4184,29 @@
             }
           },
           "scheduled_at": "2026-12-09T20:58:32.425379+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Nobody roasts you quite like the friends who voluntarily spend four hours with you every Saturday.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-13T15:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_6C.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
         }
       },
       "sha256": "88437f8e52495acdd05ec7676bb7f1c297a2610c2e3971ab9079a4c388b62b78",

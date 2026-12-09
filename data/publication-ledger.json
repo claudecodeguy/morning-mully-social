@@ -3838,7 +3838,8 @@
           "scheduled_at": "2026-12-09T05:44:34.419993+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b18eacb94ff62185645d411",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Four grown men happily paying $500 to get humbled together. We'll be back next year.\n\nTag the guy who starts planning the next trip on the drive home.\n\n#GolfTrip #GolfBuddies #GolfMemes #WeekendGolfer #GolfHumor",
@@ -3860,7 +3861,8 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-09T05:44:34.419993+00:00"
         }
       },
       "content_test": true

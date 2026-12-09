@@ -3800,6 +3800,43 @@
         "youtube"
       ],
       "schedule_day": "2026-12-10"
+    },
+    {
+      "post_id": "M011",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-11T14:00:00+00:00",
+        "facebook": "2026-12-11T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Four grown men happily paying $500 to get humbled together. We'll be back next year.\n\nTag the guy who starts planning the next trip on the drive home.\n\n#GolfTrip #GolfBuddies #GolfMemes #WeekendGolfer #GolfHumor",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M011.jpg",
+                  "metadata": {
+                    "altText": "Four laughing golf buddies wearing caps pose together under a joke about paying to shoot 95."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": true
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",
@@ -3816,6 +3853,7 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
   ]
 }

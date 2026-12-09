@@ -3371,7 +3371,7 @@
       "channels": {
         "instagram": {
           "id": "6b1669f6a5bed0ae3e508583",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A 12 handicap is just a 4 handicap interrupted by a series of completely avoidable disasters.\n\nWhat's your signature blow-up shot?\n\n#GolfHandicap #GolfMemes #BunkerShot #GolfHumor #AmateurGolf",
@@ -3395,7 +3395,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-07T08:10:25.097746+00:00"
+          "scheduled_at": "2026-12-07T08:10:25.097746+00:00",
+          "published_at": "2026-12-09T14:07:09.981Z",
+          "published_confirmed_at": "2026-12-09T17:25:47.139887+00:00"
         },
         "facebook": {
           "id": "6b1669fc66486dea50b5a2c2",
@@ -3439,7 +3441,7 @@
       "channels": {
         "instagram": {
           "id": "6b166a03d51de05ba6681f78",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 08B Stolen Pro V1. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3461,11 +3463,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-07T08:10:25.097746+00:00"
+          "scheduled_at": "2026-12-07T08:10:25.097746+00:00",
+          "published_at": "2026-12-09T17:11:43.662Z",
+          "published_confirmed_at": "2026-12-09T17:25:47.139910+00:00"
         },
         "facebook": {
           "id": "6b166a0966486dea50b5a9ad",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: 08B Stolen Pro V1. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3486,7 +3490,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-07T08:10:25.097746+00:00"
+          "scheduled_at": "2026-12-07T08:10:25.097746+00:00",
+          "published_at": "2026-12-09T15:05:18.286Z",
+          "published_confirmed_at": "2026-12-09T17:25:47.139913+00:00"
         },
         "youtube": {
           "id": "6b17959ae9a01f6c1ca0bc37",

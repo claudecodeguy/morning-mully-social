@@ -248,7 +248,7 @@ def deliver(api, history, issue):
             'metadata': {service: {'type': 'post', **({'shouldShareToFeed': True} if service == 'instagram' else {})}}}
         if any(publish.matching(p, body) for p in posts):
             raise RuntimeError('Unrecorded matching post detected; reconcile before creation')
-        if publish.occupied(posts, cid) >= 10:
+        if publish.occupied(posts, cid) >= 100:
             raise RuntimeError('Queue is full: ' + service + '; wait for later retry, never remove queued content')
         history.data['channels'][service] = {'status': 'pending', 'payload': body}
         history.save()  # Durable checkpoint before the irreversible mutation.

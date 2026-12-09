@@ -2738,7 +2738,7 @@
       "due": {
         "instagram": "2026-12-06T18:00:00+00:00",
         "facebook": "2026-12-06T14:00:00+00:00",
-        "youtube": "2026-12-09T18:00:00+00:00"
+        "youtube": "2026-12-16T17:00:00+00:00"
       },
       "channels": {
         "facebook": {
@@ -2767,38 +2767,6 @@
           "scheduled_at": "2026-12-04T17:42:18.020498+00:00",
           "published_at": "2026-12-06T14:02:18.411Z",
           "published_confirmed_at": "2026-12-06T14:22:24.331557+00:00"
-        },
-        "youtube": {
-          "id": "6b12fb87806128bcd4427be0",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "A golf rules question about Cost Strokes. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-09T18:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_05_cost_strokes.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "Golf Rules: Cost Strokes #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-04T17:42:18.020498+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V131"
         },
         "instagram": {
           "id": "6b156ac41c202fc1dc92aa50",
@@ -2832,8 +2800,8 @@
       "sha256": "4faec97ec3ab40aeddffee6dcbbaba02ed7dffeb0fc28f7cb1dc8c6a9ec75332",
       "content_test": true,
       "target_services": [
-        "instagram",
         "facebook",
+        "instagram",
         "youtube"
       ],
       "schedule_day": "2026-12-06"
@@ -2845,41 +2813,9 @@
       "due": {
         "instagram": "2026-12-07T00:00:00+00:00",
         "facebook": "2026-12-07T00:00:00+00:00",
-        "youtube": "2026-12-10T01:00:00+00:00"
+        "youtube": "2026-12-17T00:00:00+00:00"
       },
       "channels": {
-        "youtube": {
-          "id": "6b12fb8c31ea7d1e8fc79ba7",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Golf myth check: Golf. What is your take?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-10T01:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/myth/myth_01.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "Golf Myth: Golf #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-04T17:42:18.020498+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V135"
-        },
         "instagram": {
           "id": "6b156aca1835e1e9e956bdfa",
           "status": "sent",
@@ -2939,8 +2875,8 @@
       "sha256": "8f05d18586f24efcc2e172ad56473109dc4779cf5b4b5e7e657a6548b09f3b8f",
       "content_test": true,
       "target_services": [
-        "instagram",
         "facebook",
+        "instagram",
         "youtube"
       ],
       "schedule_day": "2026-12-06"
@@ -2952,7 +2888,7 @@
       "due": {
         "instagram": "2026-12-07T17:00:00+00:00",
         "facebook": "2026-12-07T15:00:00+00:00",
-        "youtube": "2026-12-10T19:00:00+00:00"
+        "youtube": "2026-12-17T17:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -3009,45 +2945,13 @@
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
           "published_at": "2026-12-07T15:04:25.785Z",
           "published_confirmed_at": "2026-12-07T16:28:13.005898+00:00"
-        },
-        "youtube": {
-          "id": "6b156fa48f3fff7d72fee898",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Golf humour: 04A Missing Ball Double Standard. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-10T19:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/04A_Missing_Ball_Double_Standard.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "04A Missing Ball Double Standard | Golf Humour #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-06T14:22:23.826248+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V133"
         }
       },
       "sha256": "8c15180f50943bbb0c1caf53a224c14422a786a9f2d99524f9868ec861843ccb",
       "content_test": true,
       "target_services": [
-        "instagram",
         "facebook",
+        "instagram",
         "youtube"
       ],
       "schedule_day": "2026-12-07"
@@ -3059,7 +2963,7 @@
       "due": {
         "instagram": "2026-12-08T17:00:00+00:00",
         "facebook": "2026-12-08T15:00:00+00:00",
-        "youtube": "2026-12-11T20:00:00+00:00"
+        "youtube": "2026-12-18T00:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -3116,45 +3020,13 @@
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
           "published_at": "2026-12-08T15:05:18.832Z",
           "published_confirmed_at": "2026-12-08T17:14:25.095230+00:00"
-        },
-        "youtube": {
-          "id": "6b1596b21c3199c0f2b3be85",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Golf humour: 03A Four Putt Confession. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-11T20:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/03A_Four_Putt_Confession.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "03A Four Putt Confession | Golf Humour #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-06T17:09:01.911951+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V132"
         }
       },
       "sha256": "2ac47299cde1af0ff6a253a76e4a2d3008c3bae34f368f5f944e0cd96136f9a3",
       "content_test": true,
       "target_services": [
-        "instagram",
         "facebook",
+        "instagram",
         "youtube"
       ],
       "schedule_day": "2026-12-08"
@@ -3166,7 +3038,7 @@
       "due": {
         "instagram": "2026-12-08T00:00:00+00:00",
         "facebook": "2026-12-08T00:00:00+00:00",
-        "youtube": "2026-12-11T02:00:00+00:00"
+        "youtube": "2026-12-18T17:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -3223,45 +3095,13 @@
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
           "published_at": "2026-12-08T00:02:25.894Z",
           "published_confirmed_at": "2026-12-08T05:28:54.657649+00:00"
-        },
-        "youtube": {
-          "id": "6b156fa9b4760ec00e893520",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Golf humour: 04B Imaginary Driving Distance. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-11T02:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/04B_Imaginary_Driving_Distance.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "04B Imaginary Driving Distance | Golf Humour #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-06T14:22:23.826248+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V137"
         }
       },
       "sha256": "7c5e36d136688cee34b7ed1b2529a4c4284794fb01a87811873200ee0f862639",
       "content_test": true,
       "target_services": [
-        "instagram",
         "facebook",
+        "instagram",
         "youtube"
       ],
       "schedule_day": "2026-12-07"
@@ -3273,7 +3113,7 @@
       "due": {
         "instagram": "2026-12-09T00:00:00+00:00",
         "facebook": "2026-12-09T00:00:00+00:00",
-        "youtube": "2026-12-13T00:00:00+00:00"
+        "youtube": "2026-12-19T00:00:00+00:00"
       },
       "channels": {
         "facebook": {
@@ -3330,45 +3170,13 @@
           "scheduled_at": "2026-12-06T17:09:01.911951+00:00",
           "published_at": "2026-12-09T00:07:09.220Z",
           "published_confirmed_at": "2026-12-09T02:57:57.605061+00:00"
-        },
-        "youtube": {
-          "id": "6b162d1133eb5c4cdc6d0af6",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Six breakfast balls and a 79. That is a very generous breakfast.\n\nMore golf humour from Morning Mully. #Shorts\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-13T00:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/MM_B2_07_Six_Breakfast_Balls.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "Six breakfast balls. Somehow a 79. #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-07T03:50:37.009430+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V134"
         }
       },
       "sha256": "d8027f356d3fe455822c7cff306539af015aa2bcce7f048563ccdec0078be672",
       "content_test": true,
       "target_services": [
-        "instagram",
         "facebook",
+        "instagram",
         "youtube"
       ],
       "schedule_day": "2026-12-08"
@@ -3448,7 +3256,7 @@
       "due": {
         "instagram": "2026-12-09T17:00:00+00:00",
         "facebook": "2026-12-09T15:00:00+00:00",
-        "youtube": "2026-12-12T17:00:00+00:00"
+        "youtube": "2026-12-19T17:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -3505,337 +3313,16 @@
           "scheduled_at": "2026-12-07T08:10:25.097746+00:00",
           "published_at": "2026-12-09T15:05:18.286Z",
           "published_confirmed_at": "2026-12-09T17:25:47.139913+00:00"
-        },
-        "youtube": {
-          "id": "6b17959ae9a01f6c1ca0bc37",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Golf humour: 08B Stolen Pro V1. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-12T17:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/08B_Stolen_Pro_V1.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "08B Stolen Pro V1 | Golf Humour #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V136"
         }
       },
       "sha256": "2b0c191940d0c71317e556408a71d4efb7e646f16a89471b4445943eb247921a",
       "content_test": true,
       "target_services": [
-        "instagram",
         "facebook",
+        "instagram",
         "youtube"
       ],
       "schedule_day": "2026-12-09"
-    },
-    {
-      "post_id": "V123",
-      "kind": "video",
-      "slot": 2,
-      "due": {
-        "instagram": "2026-12-10T00:00:00+00:00",
-        "facebook": "2026-12-10T00:00:00+00:00",
-        "youtube": "2026-12-14T00:00:00+00:00"
-      },
-      "channels": {
-        "facebook": {
-          "id": "6b166a1034ef1bbed711690e",
-          "status": "pending",
-          "payload": {
-            "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Golf humour: 07A Still Away Heckler. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-10T00:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/07A_Still_Away_Heckler.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "facebook": {
-                "type": "reel"
-              }
-            }
-          },
-          "scheduled_at": "2026-12-07T08:10:25.097746+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V131"
-        },
-        "instagram": {
-          "id": "6b1795a1e9a01f6c1ca0bdfe",
-          "status": "pending",
-          "payload": {
-            "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "Golf humour: 07A Still Away Heckler. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-10T00:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/07A_Still_Away_Heckler.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "instagram": {
-                "type": "reel",
-                "shouldShareToFeed": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V131"
-        },
-        "youtube": {
-          "id": "6b183af56ed1baa70c6b0427",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Golf humour: 07A Still Away Heckler. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-14T00:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/07A_Still_Away_Heckler.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "07A Still Away Heckler | Golf Humour #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-08T17:14:24.119891+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V138"
-        }
-      },
-      "sha256": "9db9ea28ccd0423404ae39475ca7a088e5dc766b9791f56135437bad5083313d",
-      "content_test": true,
-      "target_services": [
-        "instagram",
-        "facebook",
-        "youtube"
-      ],
-      "schedule_day": "2026-12-09"
-    },
-    {
-      "post_id": "V125",
-      "kind": "video",
-      "slot": 1,
-      "due": {
-        "instagram": "2026-12-10T17:00:00+00:00",
-        "facebook": "2026-12-10T15:00:00+00:00",
-        "youtube": "2026-12-14T17:00:00+00:00"
-      },
-      "channels": {
-        "instagram": {
-          "id": "6b1795a694f7f1d40f716c36",
-          "status": "pending",
-          "payload": {
-            "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "Golf humour: 08A Breaking 90 Pressure. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-10T17:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/08A_Breaking_90_Pressure.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "instagram": {
-                "type": "reel",
-                "shouldShareToFeed": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V135"
-        },
-        "facebook": {
-          "id": "6b1795abe9a01f6c1ca0c161",
-          "status": "pending",
-          "payload": {
-            "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Golf humour: 08A Breaking 90 Pressure. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-10T15:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/08A_Breaking_90_Pressure.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "facebook": {
-                "type": "reel"
-              }
-            }
-          },
-          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V135"
-        },
-        "youtube": {
-          "id": "6b18c3ba9deff8d778dd8705",
-          "status": "pending",
-          "payload": {
-            "channelId": "6b0612b68541f09ecb922b66",
-            "text": "Golf humour: 08A Breaking 90 Pressure. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-14T17:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/08A_Breaking_90_Pressure.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "youtube": {
-                "type": "short",
-                "title": "08A Breaking 90 Pressure | Golf Humour #Shorts",
-                "categoryId": "17",
-                "privacy": "public",
-                "madeForKids": false,
-                "notifySubscribers": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-09T02:57:56.930272+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V127"
-        }
-      },
-      "sha256": "d2f99528347940750a886b1931f347a9d75b8e1f4297cbe1eed731e599a022fa",
-      "content_test": true,
-      "target_services": [
-        "instagram",
-        "facebook",
-        "youtube"
-      ],
-      "schedule_day": "2026-12-10"
-    },
-    {
-      "post_id": "V092",
-      "kind": "video",
-      "slot": 2,
-      "due": {
-        "instagram": "2026-12-11T00:00:00+00:00",
-        "facebook": "2026-12-11T00:00:00+00:00",
-        "youtube": "2026-12-11T00:00:00+00:00"
-      },
-      "channels": {
-        "instagram": {
-          "id": "6b1795b1ee2d0d488212bba4",
-          "status": "pending",
-          "payload": {
-            "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "Golf humour: Beer In Backswing. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-11T00:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/MM_B4_12_Beer_In_Backswing.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "instagram": {
-                "type": "reel",
-                "shouldShareToFeed": true
-              }
-            }
-          },
-          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V133"
-        },
-        "facebook": {
-          "id": "6b1795b694f7f1d40f717096",
-          "status": "pending",
-          "payload": {
-            "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Golf humour: Beer In Backswing. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
-            "needsApproval": false,
-            "schedulingType": "automatic",
-            "mode": "customScheduled",
-            "dueAt": "2026-12-11T00:00:00+00:00",
-            "assets": [
-              {
-                "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/MM_B4_12_Beer_In_Backswing.mp4"
-                }
-              }
-            ],
-            "metadata": {
-              "facebook": {
-                "type": "reel"
-              }
-            }
-          },
-          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V133"
-        }
-      },
-      "sha256": "2b3030bc8efb2888e79e7ebccb58499c6a6bf36c29f441737f77a51e13ce6a43",
-      "content_test": true,
-      "target_services": [
-        "instagram",
-        "facebook",
-        "youtube"
-      ],
-      "schedule_day": "2026-12-10"
     },
     {
       "post_id": "M011",
@@ -3904,21 +3391,359 @@
       "content_test": true
     },
     {
-      "post_id": "V120",
+      "post_id": "V131",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "facebook": "2026-12-10T00:00:00+00:00",
+        "instagram": "2026-12-10T00:00:00+00:00",
+        "youtube": "2026-12-09T18:00:00+00:00"
+      },
+      "channels": {
+        "facebook": {
+          "id": "6b166a1034ef1bbed711690e",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Golf humour: Morning Mully 3A. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_3A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          },
+          "scheduled_at": "2026-12-07T08:10:25.097746+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "instagram": {
+          "id": "6b1795a1e9a01f6c1ca0bdfe",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: Morning Mully 3A. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_3A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "youtube": {
+          "id": "6b12fb87806128bcd4427be0",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 3A. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-09T18:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_3A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 3A | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-04T17:42:18.020498+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        }
+      },
+      "sha256": "21ba8233e43489d93612ecfab0946f24b7ae30cbbb177611903f13c653babd36",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-09"
+    },
+    {
+      "post_id": "V135",
       "kind": "video",
       "slot": 1,
       "due": {
-        "instagram": "2026-12-11T17:00:00+00:00",
-        "facebook": "2026-12-11T15:00:00+00:00",
-        "youtube": "2026-12-11T17:00:00+00:00"
+        "facebook": "2026-12-10T15:00:00+00:00",
+        "instagram": "2026-12-10T17:00:00+00:00",
+        "youtube": "2026-12-10T01:00:00+00:00"
       },
       "channels": {
+        "facebook": {
+          "id": "6b1795abe9a01f6c1ca0c161",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Golf humour: Morning Mully 5A. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T15:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_5A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
         "instagram": {
-          "id": "6b18ead16c8b830c7502669c",
-          "status": "pending",
+          "id": "6b1795a694f7f1d40f716c36",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "Golf humour: 05B Accidental Broken Driver. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "text": "Golf humour: Morning Mully 5A. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T17:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_5A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "youtube": {
+          "id": "6b12fb8c31ea7d1e8fc79ba7",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 5A. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T01:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_5A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 5A | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-04T17:42:18.020498+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        }
+      },
+      "sha256": "6f9623167088c055eaed2e76ef9e9cb32901f55cb8ca2a9252e5beb55cd93bb6",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-10"
+    },
+    {
+      "post_id": "V133",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "facebook": "2026-12-11T00:00:00+00:00",
+        "instagram": "2026-12-11T00:00:00+00:00",
+        "youtube": "2026-12-10T19:00:00+00:00"
+      },
+      "channels": {
+        "facebook": {
+          "id": "6b1795b694f7f1d40f717096",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Golf humour: Morning Mully 4A. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_4A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "instagram": {
+          "id": "6b1795b1ee2d0d488212bba4",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: Morning Mully 4A. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_4A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "youtube": {
+          "id": "6b156fa48f3fff7d72fee898",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 4A. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T19:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_4A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 4A | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-06T14:22:23.826248+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        }
+      },
+      "sha256": "3dfc1a9f653db7d18476eb2600f1f1102c776dca1013b89c05bb8f8a150a1d54",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-10"
+    },
+    {
+      "post_id": "V137",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "facebook": "2026-12-11T15:00:00+00:00",
+        "instagram": "2026-12-11T17:00:00+00:00",
+        "youtube": "2026-12-11T02:00:00+00:00"
+      },
+      "channels": {
+        "facebook": {
+          "id": "6b18ead694ff62185645d69f",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Golf humour: Morning Mully 6B. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T15:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_6B.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          },
+          "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "instagram": {
+          "id": "6b18ead16c8b830c7502669c",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: Morning Mully 6B. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -3926,7 +3751,7 @@
             "assets": [
               {
                 "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/05B_Accidental_Broken_Driver.mp4"
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_6B.mp4"
                 }
               }
             ],
@@ -3938,39 +3763,42 @@
             }
           },
           "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V137"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
         },
-        "facebook": {
-          "id": "6b18ead694ff62185645d69f",
-          "status": "pending",
+        "youtube": {
+          "id": "6b156fa9b4760ec00e893520",
+          "status": "scheduled",
           "payload": {
-            "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Golf humour: 05B Accidental Broken Driver. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 6B. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-11T15:00:00+00:00",
+            "dueAt": "2026-12-11T02:00:00+00:00",
             "assets": [
               {
                 "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/05B_Accidental_Broken_Driver.mp4"
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_6B.mp4"
                 }
               }
             ],
             "metadata": {
-              "facebook": {
-                "type": "reel"
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 6B | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           },
-          "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V137"
+          "scheduled_at": "2026-12-06T14:22:23.826248+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
         }
       },
-      "sha256": "1e7fceda1e759ca937ca01dbada1432e53a56ecb566333cf56694e9207a0ae8d",
-      "content_test": true,
+      "sha256": "e9fcce7b639ead0a170b02609e23affb73c87c4d07c739ca4bc7699f0d88da67",
+      "content_test": false,
       "target_services": [
         "instagram",
         "facebook",
@@ -3979,21 +3807,21 @@
       "schedule_day": "2026-12-11"
     },
     {
-      "post_id": "V111",
+      "post_id": "V132",
       "kind": "video",
       "slot": 2,
       "due": {
-        "instagram": "2026-12-12T00:00:00+00:00",
         "facebook": "2026-12-12T00:00:00+00:00",
-        "youtube": "2026-12-12T00:00:00+00:00"
+        "instagram": "2026-12-12T00:00:00+00:00",
+        "youtube": "2026-12-11T20:00:00+00:00"
       },
       "channels": {
-        "instagram": {
-          "id": "6b18eadc6c8b830c7502686b",
-          "status": "pending",
+        "facebook": {
+          "id": "6b18eae3e1411cd0877ec6c6",
+          "status": "scheduled",
           "payload": {
-            "channelId": "6af61a2f62b70b94b00da2ab",
-            "text": "Golf humour: 01A Couples Golf Trip. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Golf humour: Morning Mully 3C. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
@@ -4001,7 +3829,33 @@
             "assets": [
               {
                 "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/01A_Couples_Golf_Trip.mp4"
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_3C.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          },
+          "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "instagram": {
+          "id": "6b18eadc6c8b830c7502686b",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf humour: Morning Mully 3C. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_3C.mp4"
                 }
               }
             ],
@@ -4013,45 +3867,309 @@
             }
           },
           "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V132"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
         },
-        "facebook": {
-          "id": "6b18eae3e1411cd0877ec6c6",
-          "status": "pending",
+        "youtube": {
+          "id": "6b1596b21c3199c0f2b3be85",
+          "status": "scheduled",
           "payload": {
-            "channelId": "6af7463d62b70b94b01dd7b0",
-            "text": "Golf humour: 01A Couples Golf Trip. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 3C. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
             "needsApproval": false,
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-12T00:00:00+00:00",
+            "dueAt": "2026-12-11T20:00:00+00:00",
             "assets": [
               {
                 "video": {
-                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/01A_Couples_Golf_Trip.mp4"
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_3C.mp4"
                 }
               }
             ],
             "metadata": {
-              "facebook": {
-                "type": "reel"
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 3C | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           },
-          "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
-          "operation": "manual_batch6_reorder",
-          "replacement_post_id": "V132"
+          "scheduled_at": "2026-12-06T17:09:01.911951+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
         }
       },
-      "sha256": "75ae0a018c9ef856ef6514ff48e6933cbbe466f40f360a4bade5f3ff32a91e82",
-      "content_test": true,
+      "sha256": "44c9cdf5d54d7be4543b0bbbfb20fd14c00abd65f81c00385d59f290da3bb829",
+      "content_test": false,
       "target_services": [
         "instagram",
         "facebook",
         "youtube"
       ],
       "schedule_day": "2026-12-11"
+    },
+    {
+      "post_id": "V136",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "facebook": "2026-12-12T15:00:00+00:00",
+        "instagram": "2026-12-12T17:00:00+00:00",
+        "youtube": "2026-12-12T17:00:00+00:00"
+      },
+      "channels": {
+        "youtube": {
+          "id": "6b17959ae9a01f6c1ca0bc37",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 5C. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T17:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_5C.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 5C | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        }
+      },
+      "sha256": "d18e52c8c9447e834031cf0c8e3d5684ef80ae4bebd8a266284f4595f2b47480",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-12"
+    },
+    {
+      "post_id": "V134",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "facebook": "2026-12-13T00:00:00+00:00",
+        "instagram": "2026-12-13T00:00:00+00:00",
+        "youtube": "2026-12-13T00:00:00+00:00"
+      },
+      "channels": {
+        "youtube": {
+          "id": "6b162d1133eb5c4cdc6d0af6",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 4B. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-13T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_4B.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 4B | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-07T03:50:37.009430+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        }
+      },
+      "sha256": "2d7ac69029b02851381d9f1ccdbecbff50ebebe16469141b9598b09609701708",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-12"
+    },
+    {
+      "post_id": "V138",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "facebook": "2026-12-13T15:00:00+00:00",
+        "instagram": "2026-12-13T17:00:00+00:00",
+        "youtube": "2026-12-14T00:00:00+00:00"
+      },
+      "channels": {
+        "youtube": {
+          "id": "6b183af56ed1baa70c6b0427",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 6C. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_6C.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 6C | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-08T17:14:24.119891+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        }
+      },
+      "sha256": "88437f8e52495acdd05ec7676bb7f1c297a2610c2e3971ab9079a4c388b62b78",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-13"
+    },
+    {
+      "post_id": "V127",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "facebook": "2026-12-14T00:00:00+00:00",
+        "instagram": "2026-12-14T00:00:00+00:00",
+        "youtube": "2026-12-14T17:00:00+00:00"
+      },
+      "channels": {
+        "youtube": {
+          "id": "6b18c3ba9deff8d778dd8705",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Golf humour: Morning Mully 1A. Tag the golfer this reminds you of.\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T17:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_1A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Morning Mully 1A | Golf Humour #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          },
+          "scheduled_at": "2026-12-09T02:57:56.930272+00:00",
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        }
+      },
+      "sha256": "a6b7c26f3bb3b12b3ce2f0fd9c2f270176cced251f0073972cf79c8b1198177d",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-13"
+    },
+    {
+      "post_id": "V129",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "facebook": "2026-12-14T15:00:00+00:00",
+        "instagram": "2026-12-14T17:00:00+00:00",
+        "youtube": "2026-12-15T00:10:00+00:00"
+      },
+      "channels": {},
+      "sha256": "e3b8fd9c510f7ddcd8064e9a5d99548c484fae76a2b299d1ad05a58b322dcb13",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-14"
+    },
+    {
+      "post_id": "V128",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "facebook": "2026-12-15T00:00:00+00:00",
+        "instagram": "2026-12-15T00:00:00+00:00",
+        "youtube": "2026-12-15T17:10:00+00:00"
+      },
+      "channels": {},
+      "sha256": "1f932aef6f1c7fee902d0aa5a39a53c8a24103fdf57e0976ecf648d738b2307b",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-14"
+    },
+    {
+      "post_id": "V130",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "facebook": "2026-12-15T15:00:00+00:00",
+        "instagram": "2026-12-15T17:00:00+00:00",
+        "youtube": "2026-12-16T00:20:00+00:00"
+      },
+      "channels": {},
+      "sha256": "d5862f14500b8a95bd57314a086e635b422cce55fd1de7bb199dae0cae4c8801",
+      "content_test": false,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-15"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",
@@ -4071,7 +4189,7 @@
     "2026-12-13",
     "2026-12-14"
   ],
-  "manual_batch6_reorder": {
+  "batch6_reorder_history": {
     "sequence": [
       "V131",
       "V135",
@@ -4086,139 +4204,157 @@
       "V128",
       "V130"
     ],
-    "plan": [
+    "displaced_unused": [
+      "V123",
+      "V125",
+      "V092",
+      "V120",
+      "V111"
+    ],
+    "deferred_partial": [
+      {
+        "id": "V071",
+        "due": "2026-12-16T17:00:00+00:00"
+      },
+      {
+        "id": "V052",
+        "due": "2026-12-17T00:00:00+00:00"
+      },
+      {
+        "id": "V117",
+        "due": "2026-12-17T17:00:00+00:00"
+      },
+      {
+        "id": "V115",
+        "due": "2026-12-18T00:00:00+00:00"
+      },
+      {
+        "id": "V118",
+        "due": "2026-12-18T17:00:00+00:00"
+      },
+      {
+        "id": "V031",
+        "due": "2026-12-19T00:00:00+00:00"
+      },
+      {
+        "id": "V126",
+        "due": "2026-12-19T17:00:00+00:00"
+      }
+    ],
+    "verified_replacements": [
       {
         "service": "facebook",
         "old": "V123",
-        "next": "V131",
-        "id": "6b166a1034ef1bbed711690e",
-        "due": "2026-12-10T00:00:00+00:00"
+        "replacement": "V131",
+        "buffer_id": "6b166a1034ef1bbed711690e"
       },
       {
         "service": "facebook",
         "old": "V125",
-        "next": "V135",
-        "id": "6b1795abe9a01f6c1ca0c161",
-        "due": "2026-12-10T15:00:00+00:00"
+        "replacement": "V135",
+        "buffer_id": "6b1795abe9a01f6c1ca0c161"
       },
       {
         "service": "facebook",
         "old": "V092",
-        "next": "V133",
-        "id": "6b1795b694f7f1d40f717096",
-        "due": "2026-12-11T00:00:00+00:00"
+        "replacement": "V133",
+        "buffer_id": "6b1795b694f7f1d40f717096"
       },
       {
         "service": "facebook",
         "old": "V120",
-        "next": "V137",
-        "id": "6b18ead694ff62185645d69f",
-        "due": "2026-12-11T15:00:00+00:00"
+        "replacement": "V137",
+        "buffer_id": "6b18ead694ff62185645d69f"
       },
       {
         "service": "facebook",
         "old": "V111",
-        "next": "V132",
-        "id": "6b18eae3e1411cd0877ec6c6",
-        "due": "2026-12-12T00:00:00+00:00"
+        "replacement": "V132",
+        "buffer_id": "6b18eae3e1411cd0877ec6c6"
       },
       {
         "service": "instagram",
         "old": "V123",
-        "next": "V131",
-        "id": "6b1795a1e9a01f6c1ca0bdfe",
-        "due": "2026-12-10T00:00:00+00:00"
+        "replacement": "V131",
+        "buffer_id": "6b1795a1e9a01f6c1ca0bdfe"
       },
       {
         "service": "instagram",
         "old": "V125",
-        "next": "V135",
-        "id": "6b1795a694f7f1d40f716c36",
-        "due": "2026-12-10T17:00:00+00:00"
+        "replacement": "V135",
+        "buffer_id": "6b1795a694f7f1d40f716c36"
       },
       {
         "service": "instagram",
         "old": "V092",
-        "next": "V133",
-        "id": "6b1795b1ee2d0d488212bba4",
-        "due": "2026-12-11T00:00:00+00:00"
+        "replacement": "V133",
+        "buffer_id": "6b1795b1ee2d0d488212bba4"
       },
       {
         "service": "instagram",
         "old": "V120",
-        "next": "V137",
-        "id": "6b18ead16c8b830c7502669c",
-        "due": "2026-12-11T17:00:00+00:00"
+        "replacement": "V137",
+        "buffer_id": "6b18ead16c8b830c7502669c"
       },
       {
         "service": "instagram",
         "old": "V111",
-        "next": "V132",
-        "id": "6b18eadc6c8b830c7502686b",
-        "due": "2026-12-12T00:00:00+00:00"
+        "replacement": "V132",
+        "buffer_id": "6b18eadc6c8b830c7502686b"
       },
       {
         "service": "youtube",
         "old": "V071",
-        "next": "V131",
-        "id": "6b12fb87806128bcd4427be0",
-        "due": "2026-12-09T18:00:00+00:00"
+        "replacement": "V131",
+        "buffer_id": "6b12fb87806128bcd4427be0"
       },
       {
         "service": "youtube",
         "old": "V052",
-        "next": "V135",
-        "id": "6b12fb8c31ea7d1e8fc79ba7",
-        "due": "2026-12-10T01:00:00+00:00"
+        "replacement": "V135",
+        "buffer_id": "6b12fb8c31ea7d1e8fc79ba7"
       },
       {
         "service": "youtube",
         "old": "V117",
-        "next": "V133",
-        "id": "6b156fa48f3fff7d72fee898",
-        "due": "2026-12-10T19:00:00+00:00"
+        "replacement": "V133",
+        "buffer_id": "6b156fa48f3fff7d72fee898"
       },
       {
         "service": "youtube",
         "old": "V118",
-        "next": "V137",
-        "id": "6b156fa9b4760ec00e893520",
-        "due": "2026-12-11T02:00:00+00:00"
+        "replacement": "V137",
+        "buffer_id": "6b156fa9b4760ec00e893520"
       },
       {
         "service": "youtube",
         "old": "V115",
-        "next": "V132",
-        "id": "6b1596b21c3199c0f2b3be85",
-        "due": "2026-12-11T20:00:00+00:00"
+        "replacement": "V132",
+        "buffer_id": "6b1596b21c3199c0f2b3be85"
       },
       {
         "service": "youtube",
         "old": "V126",
-        "next": "V136",
-        "id": "6b17959ae9a01f6c1ca0bc37",
-        "due": "2026-12-12T17:00:00+00:00"
+        "replacement": "V136",
+        "buffer_id": "6b17959ae9a01f6c1ca0bc37"
       },
       {
         "service": "youtube",
         "old": "V031",
-        "next": "V134",
-        "id": "6b162d1133eb5c4cdc6d0af6",
-        "due": "2026-12-13T00:00:00+00:00"
+        "replacement": "V134",
+        "buffer_id": "6b162d1133eb5c4cdc6d0af6"
       },
       {
         "service": "youtube",
         "old": "V123",
-        "next": "V138",
-        "id": "6b183af56ed1baa70c6b0427",
-        "due": "2026-12-14T00:00:00+00:00"
+        "replacement": "V138",
+        "buffer_id": "6b183af56ed1baa70c6b0427"
       },
       {
         "service": "youtube",
         "old": "V125",
-        "next": "V127",
-        "id": "6b18c3ba9deff8d778dd8705",
-        "due": "2026-12-14T17:00:00+00:00"
+        "replacement": "V127",
+        "buffer_id": "6b18c3ba9deff8d778dd8705"
       }
     ]
   }

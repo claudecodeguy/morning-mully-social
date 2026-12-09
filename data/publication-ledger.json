@@ -4056,6 +4056,30 @@
           },
           "scheduled_at": "2026-12-07T03:50:37.009430+00:00",
           "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "The gap between the golfer we think we are and the golfer we actually are is a full-time comedy show.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-13T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_4B.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
         }
       },
       "sha256": "2d7ac69029b02851381d9f1ccdbecbff50ebebe16469141b9598b09609701708",

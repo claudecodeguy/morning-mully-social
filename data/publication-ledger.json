@@ -3949,7 +3949,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b18eadc6c8b830c7502686b",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 01A Couples Golf Trip. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -3970,7 +3971,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-09T05:44:34.419993+00:00"
         }
       },
       "sha256": "75ae0a018c9ef856ef6514ff48e6933cbbe466f40f360a4bade5f3ff32a91e82",

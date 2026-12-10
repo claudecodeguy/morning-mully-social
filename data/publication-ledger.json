@@ -4607,7 +4607,8 @@
           }
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b19f41198a36609c6ceeed0",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? 3 golf rulings that start fights. Keep score and drop your number in the comments.",

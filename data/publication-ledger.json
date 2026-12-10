@@ -4430,7 +4430,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b19f3f0e63d8e6a1bcf902c",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who has perfected this.",

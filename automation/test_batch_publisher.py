@@ -47,7 +47,7 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(planned[0]["first_comment"], "Read Morning Mully: https://example.com")
         self.assertEqual(planned[0]["payload"]["metadata"]["facebook"]["firstComment"], planned[0]["first_comment"])
         self.assertEqual(planned[1]["payload"]["metadata"]["instagram"]["firstComment"], planned[1]["first_comment"])
-        self.assertEqual(planned[0]["payload"]["dueAt"], "2026-12-10T07:00:00-05:00")
+        self.assertEqual(planned[0]["payload"]["dueAt"], f"{self.day.isoformat()}T07:00:00-05:00")
         reels = planned[2:]
         self.assertEqual([x["channel"] for x in reels], ["Facebook", "Instagram", "YouTube"])
         self.assertEqual(reels[0]["payload"]["metadata"]["facebook"]["type"], "reel")

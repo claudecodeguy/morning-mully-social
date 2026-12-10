@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from datetime import date
@@ -39,6 +40,24 @@ class BatchPublisherTests(unittest.TestCase):
             writer.writeheader()
             writer.writerows(rows)
 
+    def write_ledger_for(self, planned):
+        entries = {}
+        for index, item in enumerate(planned, start=1):
+            entry = entries.setdefault(item["batch_id"], {
+                "post_id": item["batch_id"], "kind": "batch",
+                "batch_date": item["batch_date"], "batch_row": item["batch_row"],
+                "batch_file": item["file"], "due": {}, "channels": {},
+            })
+            service = item["channel"].lower()
+            entry["due"][service] = item["payload"]["dueAt"]
+            entry["channels"][service] = {
+                "id": f"buffer-{index}", "status": "scheduled", "payload": item["payload"],
+            }
+        ledger_path = self.root / "data" / "publication-ledger.json"
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        ledger_path.write_text(json.dumps({"version": 1, "entries": list(entries.values())}),
+                               encoding="utf-8")
+
     def test_preview_maps_posts_and_preserves_caption_first_comment_and_et_time(self):
         planned, skipped = batch.preview(self.day, self.batch_dir)
         self.assertEqual(len(planned), 5)
@@ -57,6 +76,22 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(len(skipped), 2)
         self.assertIn("missing file", skipped[0])
         self.assertIn("ADDED placeholder", skipped[1])
+
+    def test_replay_and_single_row_edit_do_not_plan_duplicate_posts(self):
+        original, _ = batch.preview(self.day, self.batch_dir)
+        self.write_ledger_for(original)
+
+        replay, _ = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(replay, [])
+
+        with (self.batch_dir / "schedule.csv").open(encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        rows[0]["caption"] = "Corrected copy for the same scheduled row."
+        self.write_rows(rows)
+
+        changed, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(changed, [])
+        self.assertEqual(sum("already recorded" in item for item in skipped), 5)
 
     def test_duplicate_channel_in_row_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "same channel more than once"):

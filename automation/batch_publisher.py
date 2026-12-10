@@ -24,7 +24,8 @@ CHANNELS = {
     "YouTube Short": ("youtube", publish.ALL_CHANNELS["youtube"]),
 }
 DISPLAY_NAMES = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube"}
-FIELDS = {"time_et", "platforms", "file", "caption", "first_comment"}
+REQUIRED_FIELDS = {"time_et", "platforms", "file", "caption", "first_comment"}
+OPTIONAL_FIELDS = {"youtube_title"}
 
 
 def parse_platforms(value):
@@ -49,11 +50,11 @@ def batch_rows(batch_dir, batch_date):
     rows, skipped = [], []
     with schedule.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if not reader.fieldnames or not FIELDS.issubset(set(reader.fieldnames)):
-            raise ValueError("schedule.csv must include: " + ", ".join(sorted(FIELDS)))
+        if not reader.fieldnames or not REQUIRED_FIELDS.issubset(set(reader.fieldnames)):
+            raise ValueError("schedule.csv must include: " + ", ".join(sorted(REQUIRED_FIELDS)))
         for line, raw in enumerate(reader, start=2):
-            row = {key: (raw.get(key) or "") for key in FIELDS}
-            for key in ("time_et", "platforms", "file"):
+            row = {key: (raw.get(key) or "") for key in REQUIRED_FIELDS | OPTIONAL_FIELDS}
+            for key in ("time_et", "platforms", "file", "youtube_title"):
                 row[key] = row[key].strip()
             if row["caption"].lstrip().startswith("ADDED"):
                 skipped.append(f"row {line}: caption is still an ADDED placeholder")
@@ -98,7 +99,7 @@ def payload(row, service, channel_id):
     asset = {"video": {"url": asset_url(row)}} if is_video else {"image": {"url": asset_url(row)}}
     platform = {"facebook": "Facebook" if service == "facebook" else "", "instagram": "Instagram"}.get(service)
     if service == "youtube":
-        metadata = {"youtube": {"type": "short", "title": row["caption"], "categoryId": "17",
+        metadata = {"youtube": {"type": "short", "title": row.get("youtube_title") or row["caption"], "categoryId": "17",
                                 "privacy": "public", "madeForKids": False, "notifySubscribers": True}}
         if row["first_comment"]:
             raise ValueError("Buffer first comments are supported for Facebook and Instagram, not YouTube Shorts")
@@ -134,7 +135,7 @@ def preview(batch_date, batch_dir):
             body = payload(row, service, channel_id)
             planned.append({"time_et": row["due_at"].strftime("%Y-%m-%d %H:%M"), "channel": DISPLAY_NAMES[service],
                             "caption": row["caption"], "first_comment": row["first_comment"],
-                            "file": row["file"], "payload": body, "batch_id": row["batch_id"]})
+                            "youtube_title": row.get("youtube_title") or row["caption"], "file": row["file"], "payload": body, "batch_id": row["batch_id"]})
     return planned, skipped
 
 
@@ -198,7 +199,10 @@ def main():
     batch_dir = plan.ROOT / "content" / "batches" / batch_date.isoformat()
     planned, skipped = preview(batch_date, batch_dir)
     for item in planned:
-        print(json.dumps({key: item[key] for key in ("time_et", "channel", "caption", "first_comment", "file")}, ensure_ascii=False))
+        display = {key: item[key] for key in ("time_et", "channel", "caption", "first_comment", "file")}
+        if item["channel"] == "YouTube":
+            display["youtube_title"] = item["youtube_title"]
+        print(json.dumps(display, ensure_ascii=False))
     for message in skipped:
         print("SKIPPED " + message)
     if args.live:

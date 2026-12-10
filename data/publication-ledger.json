@@ -4370,7 +4370,7 @@
       "channels": {
         "facebook": {
           "id": "6b19f3e5d456f1c6e62f7aa9",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Chipping is one of the two things I'm still figuring out after 20 years. The other is my driver. Save this for your next round.",

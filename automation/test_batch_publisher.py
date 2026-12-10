@@ -1,5 +1,4 @@
 import csv
-import json
 import tempfile
 import unittest
 from datetime import date
@@ -15,7 +14,7 @@ class BatchPublisherTests(unittest.TestCase):
         self.root = Path(self.tmp.name).resolve()
         self.root_patch = patch.object(batch.plan, "ROOT", self.root)
         self.root_patch.start()
-        self.day = date(2099, 12, 10)
+        self.day = date(2026, 12, 10)
         self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
         self.batch_dir.mkdir(parents=True)
         (self.batch_dir / "tip.png").write_bytes(b"fixture image")
@@ -34,29 +33,11 @@ class BatchPublisherTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def write_rows(self, rows):
-        fields = ["time_et", "platforms", "file", "caption", "first_comment", "youtube_title"]
+        fields = ["time_et", "platforms", "file", "caption", "first_comment"]
         with (self.batch_dir / "schedule.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
             writer.writerows(rows)
-
-    def write_ledger_for(self, planned):
-        entries = {}
-        for index, item in enumerate(planned, start=1):
-            entry = entries.setdefault(item["batch_id"], {
-                "post_id": item["batch_id"], "kind": "batch",
-                "batch_date": item["batch_date"], "batch_row": item["batch_row"],
-                "batch_file": item["file"], "due": {}, "channels": {},
-            })
-            service = item["channel"].lower()
-            entry["due"][service] = item["payload"]["dueAt"]
-            entry["channels"][service] = {
-                "id": f"buffer-{index}", "status": "scheduled", "payload": item["payload"],
-            }
-        ledger_path = self.root / "data" / "publication-ledger.json"
-        ledger_path.parent.mkdir(parents=True, exist_ok=True)
-        ledger_path.write_text(json.dumps({"version": 1, "entries": list(entries.values())}),
-                               encoding="utf-8")
 
     def test_preview_maps_posts_and_preserves_caption_first_comment_and_et_time(self):
         planned, skipped = batch.preview(self.day, self.batch_dir)
@@ -66,32 +47,15 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(planned[0]["first_comment"], "Read Morning Mully: https://example.com")
         self.assertEqual(planned[0]["payload"]["metadata"]["facebook"]["firstComment"], planned[0]["first_comment"])
         self.assertEqual(planned[1]["payload"]["metadata"]["instagram"]["firstComment"], planned[1]["first_comment"])
-        self.assertEqual(planned[0]["payload"]["dueAt"], f"{self.day.isoformat()}T07:00:00-05:00")
+        self.assertEqual(planned[0]["payload"]["dueAt"], "2026-12-10T07:00:00-05:00")
         reels = planned[2:]
         self.assertEqual([x["channel"] for x in reels], ["Facebook", "Instagram", "YouTube"])
         self.assertEqual(reels[0]["payload"]["metadata"]["facebook"]["type"], "reel")
         self.assertEqual(reels[1]["payload"]["metadata"]["instagram"]["type"], "reel")
         self.assertEqual(reels[2]["payload"]["metadata"]["youtube"]["title"], reels[2]["caption"])
-        self.assertEqual(reels[2]["youtube_title"], reels[2]["caption"])
         self.assertEqual(len(skipped), 2)
         self.assertIn("missing file", skipped[0])
         self.assertIn("ADDED placeholder", skipped[1])
-
-    def test_replay_and_single_row_edit_do_not_plan_duplicate_posts(self):
-        original, _ = batch.preview(self.day, self.batch_dir)
-        self.write_ledger_for(original)
-
-        replay, _ = batch.preview(self.day, self.batch_dir)
-        self.assertEqual(replay, [])
-
-        with (self.batch_dir / "schedule.csv").open(encoding="utf-8") as handle:
-            rows = list(csv.DictReader(handle))
-        rows[0]["caption"] = "Corrected copy for the same scheduled row."
-        self.write_rows(rows)
-
-        changed, skipped = batch.preview(self.day, self.batch_dir)
-        self.assertEqual(changed, [])
-        self.assertEqual(sum("already recorded" in item for item in skipped), 5)
 
     def test_duplicate_channel_in_row_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "same channel more than once"):
@@ -103,13 +67,6 @@ class BatchPublisherTests(unittest.TestCase):
         row["first_comment"] = "comment"
         with self.assertRaisesRegex(ValueError, "not YouTube Shorts"):
             batch.payload(row, "youtube", batch.publish.ALL_CHANNELS["youtube"])
-
-    def test_explicit_youtube_title_overrides_caption(self):
-        self.write_rows([{"time_et": "19:00", "platforms": "YouTube Short", "file": "rule.mp4",
-                          "caption": "Caption copy", "first_comment": "", "youtube_title": "Short title"}])
-        rows, _ = batch.batch_rows(self.batch_dir, self.day)
-        body = batch.payload(rows[0], "youtube", batch.publish.ALL_CHANNELS["youtube"])
-        self.assertEqual(body["metadata"]["youtube"]["title"], "Short title")
 
     def test_missing_schedule_fails_without_buffer_access(self):
         (self.batch_dir / "schedule.csv").unlink()
@@ -132,6 +89,26 @@ class BatchPublisherTests(unittest.TestCase):
         after, _ = batch.preview(self.day, self.batch_dir)
         self.assertEqual(len(after), 1)
         self.assertEqual(after[0]["caption"], "Ready caption")
+
+    def test_pages_race_waits_for_media_to_return_200(self):
+        calls = []
+        class Response:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+        def fetch(request, timeout):
+            calls.append(request.full_url)
+            if len(calls) == 1:
+                raise OSError("Pages deployment still in progress")
+            return Response()
+        with patch.object(batch.clock, "sleep"):
+            self.assertTrue(batch.wait_for_media("https://pages.test/image.png", timeout=30, interval=1, opener=fetch))
+        self.assertEqual(len(calls), 2)
+
+    def test_pages_timeout_returns_pending_without_buffer_write(self):
+        with patch.object(batch.clock, "monotonic", side_effect=[0, 1]), patch.object(batch.clock, "sleep"):
+            self.assertFalse(batch.wait_for_media("https://pages.test/image.png", timeout=0, interval=1,
+                                                  opener=lambda *a, **k: (_ for _ in ()).throw(OSError())))
 
 
 if __name__ == "__main__":

@@ -4523,7 +4523,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b19f40198a36609c6ceeb57",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I mostly play new balls, but it depends how many I lost that day. At $1.28 a ball, losing a few hurts a little less. Prices checked Dec 9.",

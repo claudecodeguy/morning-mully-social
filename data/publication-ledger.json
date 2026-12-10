@@ -4464,7 +4464,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b19f3f6d456f1c6e62f7cb0",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "In my book, gimme range is 3 to 4 feet. Past that, you're putting it. Where's your line?",

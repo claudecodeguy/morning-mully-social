@@ -4555,7 +4555,8 @@
       "batch_file": "1900_rule_or_myth_reel.mp4",
       "due": {
         "facebook": "2026-12-10T19:00:00-05:00",
-        "instagram": "2026-12-10T19:00:00-05:00"
+        "instagram": "2026-12-10T19:00:00-05:00",
+        "youtube": "2026-12-10T19:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -4601,6 +4602,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Rule or myth? 3 golf rulings that start fights. Keep score and drop your number in the comments.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T19:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-10/1900_rule_or_myth_reel.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Rule or myth? 3 golf rulings that start fights. Keep score and drop your number in the comments.",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

@@ -22,7 +22,7 @@ The first 14 test dates use this cadence:
 
 The initial video order is V041 Mulligan Hypocrite, Too Late Gimme (V107), Putt It Out (V103), rules series V067–V071, then myth, POV, rankings, Tiger and trivia formats. Meme and source-checked statistical images rotate. After the test window, the same rolling schedule continues while valid unused content remains.
 
-Monday/Wednesday/Friday newsletter posts retain their existing workflow. The refill runs hourly and respects the Buffer free-plan cap: no more than nine queued posts on Facebook or Instagram so a newsletter can use the remaining slot, and no more than ten on YouTube. It reads all channel queues, skips assets already present in Buffer, and never moves or deletes existing posts.
+Monday/Wednesday/Friday newsletter posts retain their existing workflow. The refill runs hourly and uses a 100-post operational ceiling on each channel, leaving room for newsletter and daily batch posts. It reads all channel queues, skips assets already present in Buffer, and never moves or deletes existing posts.
 
 ## Activation and history
 

@@ -94,10 +94,10 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(self.api.writes,[])
 
     def test_full_queue_does_not_mutate_or_delete(self):
-        self.api.items=[{'id':str(i),'channelId':publish.CHANNELS['instagram'],'status':'scheduled','text':'manual'} for i in range(10)]
+        self.api.items=[{'id':str(i),'channelId':publish.CHANNELS['instagram'],'status':'scheduled','text':'manual'} for i in range(100)]
         with self.assertRaisesRegex(RuntimeError,'full'): cloud.deliver(self.api,self.history,self.issue)
         self.assertEqual(self.api.writes,[])
-        self.assertEqual(len(self.api.items),10)
+        self.assertEqual(len(self.api.items),100)
 
     def test_first_channel_is_not_reposted_after_second_channel_failure(self):
         original=self.api.create

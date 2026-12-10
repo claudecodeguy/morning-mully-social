@@ -2,6 +2,7 @@
 """Disabled-by-default Buffer refill. No write calls unless --live and activation gate."""
 import argparse
 import base64
+import csv
 import hashlib
 import json
 import os
@@ -182,6 +183,26 @@ def occupied(posts, channel):
     return sum(p['channelId'] == channel and p['status'] not in ('sent', 'draft') for p in posts)
 
 
+def batch_has_image_post(day):
+    """A ready image in a dated batch replaces that day's evergreen image fill."""
+    directory = plan.ROOT / 'content' / 'batches' / day.isoformat()
+    schedule = directory / 'schedule.csv'
+    if not schedule.is_file():
+        return False
+    with schedule.open(encoding='utf-8-sig', newline='') as handle:
+        for row in csv.DictReader(handle):
+            caption = (row.get('caption') or '').lstrip()
+            filename = (row.get('file') or '').strip()
+            path = Path(filename)
+            if (caption.startswith('ADDED') or not filename or path.is_absolute() or '..' in path.parts
+                    or path.suffix.lower() not in {'.png', '.jpg', '.jpeg', '.webp'}):
+                continue
+            media = (directory / path).resolve()
+            if media.is_relative_to(directory.resolve()) and media.is_file():
+                return True
+    return False
+
+
 def asset_urls(post):
     urls = set()
     for asset in post.get('assets', []) or []:
@@ -255,7 +276,7 @@ def refill(api, ledger, records, now, live=False):
     if len(partial) > 1:
         raise RuntimeError('Multiple incomplete pairs require manual review')
     start_day = floor.astimezone(ZoneInfo(plan.CONFIG["timezone"])).date()
-    target = min(10, int(plan.CONFIG.get("evergreen_queue_target", 10)))
+    target = min(100, int(plan.CONFIG.get("evergreen_queue_target", 100)))
     if target < 1:
         raise RuntimeError("Invalid evergreen queue target")
     for n in range(92):
@@ -268,6 +289,9 @@ def refill(api, ledger, records, now, live=False):
                 raise RuntimeError('Partial pair content is now held')
         else:
             day = start_day + timedelta(days=n)
+            if batch_has_image_post(day):
+                log.append(str(day) + ': batch image replaces evergreen image fill')
+                continue
             kind = plan.CONFIG['calendar'][day.strftime('%A')]
             if kind == 'newsletter':
                 log.append(str(day) + ': newsletter handled by the Codex newsletter automation'); continue

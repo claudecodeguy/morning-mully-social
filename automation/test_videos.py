@@ -66,7 +66,7 @@ class VideoTests(unittest.TestCase):
                 self.assertEqual('youtube' in e['due'],day>=date(2026,12,2))
         self.assertEqual(video_dates[:3],['2026-11-30','2026-12-01','2026-12-02'])
         for s,cid in publish.ALL_CHANNELS.items():
-            self.assertLessEqual(publish.occupied(self.api.items,cid),10)
+            self.assertLessEqual(publish.occupied(self.api.items,cid),100)
         image_kinds=[e['kind'] for e in self.ledger.data['entries'] if e['kind']!='video']
         self.assertEqual(image_kinds[:2],['meme','stat'])
 
@@ -139,12 +139,12 @@ class VideoTests(unittest.TestCase):
 
     def test_full_youtube_stops_video_without_touching_posts(self):
         self.api.items=[{'id':str(i),'channelId':publish.ALL_CHANNELS['youtube'],'text':'manual',
-                         'status':'scheduled','dueAt':None} for i in range(10)]
+                         'status':'scheduled','dueAt':None} for i in range(100)]
         self.run_queue()
         self.assertTrue(self.api.writes)
         self.assertTrue(any('video' in p['assets'][0] for p in self.api.writes))
         self.assertTrue(all(p['channelId']!=publish.ALL_CHANNELS['youtube'] for p in self.api.writes))
-        self.assertEqual(publish.occupied(self.api.items,publish.ALL_CHANNELS['youtube']),10)
+        self.assertEqual(publish.occupied(self.api.items,publish.ALL_CHANNELS['youtube']),100)
 
     def test_matching_requires_the_same_media_asset(self):
         row=next(r for r in self.videos if r['post_id']=='V041')
@@ -267,12 +267,12 @@ class VideoTests(unittest.TestCase):
             result=original(body)
             if body['channelId']==publish.CHANNELS['instagram'] and not any(p['id'].startswith('manual-') for p in self.api.items):
                 self.api.items.extend({'id':'manual-'+str(i),'channelId':publish.CHANNELS['facebook'],
-                    'text':'manual','status':'scheduled'} for i in range(10))
+                    'text':'manual','status':'scheduled'} for i in range(100))
             return result
         self.api.create=create
         self.run_queue()
         self.assertTrue(all(p['channelId']!=publish.CHANNELS['facebook'] for p in self.api.writes))
-        self.assertEqual(publish.occupied(self.api.items,publish.CHANNELS['facebook']),10)
+        self.assertEqual(publish.occupied(self.api.items,publish.CHANNELS['facebook']),100)
         entry=next(e for e in self.ledger.data['entries'] if e['kind'] in ('meme','stat'))
         self.assertEqual(set(entry['channels']),{'instagram'})
         self.api.items=[p for p in self.api.items if p['channelId']!=publish.CHANNELS['facebook']]

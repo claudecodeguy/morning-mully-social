@@ -34,18 +34,8 @@ def newsletter_deadline(service, now):
 
 
 def capacity_limit(service, kind, due, posts, now):
-    import publish
-    if service == 'youtube':
-        return 10
-    if kind != 'video':
-        return 9
-    deadline = newsletter_deadline(service, now)
-    cid = publish.ALL_CHANNELS[service]
-    # The tenth slot is safe if a scheduled post releases it BEFORE the newsletter.
-    releases = [publish.instant(p['dueAt']) for p in posts if p['channelId'] == cid
-                and p['status'] == 'scheduled' and p.get('dueAt')]
-    return 10 if due < deadline or any(now < t < deadline for t in releases) else 9
-
+    # Buffer Essentials removed the Free-plan post cap. Keep a generous operational ceiling.
+    return 100
 
 def video_services(day, slot):
     """Choose channel targets while retaining the pre-rollout one-Short history."""

@@ -3404,7 +3404,7 @@
       "channels": {
         "facebook": {
           "id": "6b166a1034ef1bbed711690e",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Nothing turns a golfer into a forensic accountant faster than hearing his buddy say, \"Put me down for a five.\" \n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3426,11 +3426,13 @@
             }
           },
           "scheduled_at": "2026-12-07T08:10:25.097746+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T00:02:11.139Z",
+          "published_confirmed_at": "2026-12-10T07:10:40.511710+00:00"
         },
         "instagram": {
           "id": "6b1795a1e9a01f6c1ca0bdfe",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Nothing turns a golfer into a forensic accountant faster than hearing his buddy say, \"Put me down for a five.\" \n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3453,7 +3455,9 @@
             }
           },
           "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T00:05:54.388Z",
+          "published_confirmed_at": "2026-12-10T07:10:40.511738+00:00"
         },
         "youtube": {
           "id": "6b12fb87806128bcd4427be0",
@@ -3563,7 +3567,7 @@
         },
         "youtube": {
           "id": "6b12fb8c31ea7d1e8fc79ba7",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "If we\u2019re deleting bad holes, I\u2019d like to announce my retirement from amateur golf.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3590,7 +3594,9 @@
             }
           },
           "scheduled_at": "2026-12-04T17:42:18.020498+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T01:03:06.899Z",
+          "published_confirmed_at": "2026-12-10T07:10:40.511744+00:00"
         }
       },
       "sha256": "6f9623167088c055eaed2e76ef9e9cb32901f55cb8ca2a9252e5beb55cd93bb6",

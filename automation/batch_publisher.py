@@ -6,8 +6,9 @@ import hashlib
 import json
 import os
 import sys
+import time as clock
 import urllib.request
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -24,8 +25,7 @@ CHANNELS = {
     "YouTube Short": ("youtube", publish.ALL_CHANNELS["youtube"]),
 }
 DISPLAY_NAMES = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube"}
-REQUIRED_FIELDS = {"time_et", "platforms", "file", "caption", "first_comment"}
-OPTIONAL_FIELDS = {"youtube_title"}
+FIELDS = {"time_et", "platforms", "file", "caption", "first_comment"}
 
 
 def parse_platforms(value):
@@ -50,11 +50,11 @@ def batch_rows(batch_dir, batch_date):
     rows, skipped = [], []
     with schedule.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if not reader.fieldnames or not REQUIRED_FIELDS.issubset(set(reader.fieldnames)):
-            raise ValueError("schedule.csv must include: " + ", ".join(sorted(REQUIRED_FIELDS)))
+        if not reader.fieldnames or not FIELDS.issubset(set(reader.fieldnames)):
+            raise ValueError("schedule.csv must include: " + ", ".join(sorted(FIELDS)))
         for line, raw in enumerate(reader, start=2):
-            row = {key: (raw.get(key) or "") for key in REQUIRED_FIELDS | OPTIONAL_FIELDS}
-            for key in ("time_et", "platforms", "file", "youtube_title"):
+            row = {key: (raw.get(key) or "") for key in FIELDS}
+            for key in ("time_et", "platforms", "file"):
                 row[key] = row[key].strip()
             if row["caption"].lstrip().startswith("ADDED"):
                 skipped.append(f"row {line}: caption is still an ADDED placeholder")
@@ -76,8 +76,7 @@ def batch_rows(batch_dir, batch_date):
                 raise ValueError(f"row {line}: time_et must be HH:MM") from None
             if post_time.second or post_time.microsecond or post_time.tzinfo:
                 raise ValueError(f"row {line}: time_et must be a local HH:MM time")
-            row.update(line=line, row_index=line - 1, media_path=media,
-                       due_at=datetime.combine(batch_date, post_time, TZ),
+            row.update(line=line, media_path=media, due_at=datetime.combine(batch_date, post_time, TZ),
                        services=parse_platforms(row["platforms"]))
             identity = row["media_path"].read_bytes() + b"\0" + row["caption"].encode("utf-8")
             row["batch_id"] = "B" + hashlib.sha256(identity).hexdigest()[:24]
@@ -90,38 +89,20 @@ def asset_url(row):
     return plan.CONFIG["pages_base_url"].rstrip("/") + "/" + quote(relative, safe="/")
 
 
-def batch_channel_entry(entries, batch_date, row, service):
-    """Find an already scheduled batch row across content edits and legacy ledger entries."""
-    date_key = batch_date.isoformat()
-    for entry in entries:
-        if entry.get("kind") != "batch" or entry.get("batch_date") != date_key:
-            continue
-        recorded_row = entry.get("batch_row")
-        if recorded_row is not None:
-            if recorded_row == row["row_index"]:
-                return entry, entry.get("channels", {}).get(service)
-            continue
-
-    due_at = row["due_at"].astimezone(timezone.utc)
-    for entry in entries:
-        if entry.get("kind") != "batch" or entry.get("batch_date") != date_key:
-            continue
-        if entry.get("batch_row") is not None:
-            continue
-        if entry.get("batch_file") == row["file"]:
-            return entry, entry.get("channels", {}).get(service)
-        recorded_times = list(entry.get("due", {}).values())
-        for channel in entry.get("channels", {}).values():
-            payload = channel.get("payload") or {}
-            if payload.get("dueAt"):
-                recorded_times.append(payload["dueAt"])
-        for value in recorded_times:
-            try:
-                if datetime.fromisoformat(value).astimezone(timezone.utc) == due_at:
-                    return entry, entry.get("channels", {}).get(service)
-            except (TypeError, ValueError):
-                continue
-    return None, None
+def wait_for_media(url, timeout=600, interval=15, opener=urllib.request.urlopen):
+    """Wait for GitHub Pages to serve a batch asset before Buffer fetches it."""
+    deadline = clock.monotonic() + timeout
+    while True:
+        try:
+            request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "MorningMullyPublisher/1.0"})
+            with opener(request, timeout=20) as response:
+                if response.status == 200:
+                    return True
+        except Exception:
+            pass
+        if clock.monotonic() >= deadline:
+            return False
+        clock.sleep(min(interval, max(0, deadline - clock.monotonic())))
 
 
 def payload(row, service, channel_id):
@@ -134,7 +115,7 @@ def payload(row, service, channel_id):
     asset = {"video": {"url": asset_url(row)}} if is_video else {"image": {"url": asset_url(row)}}
     platform = {"facebook": "Facebook" if service == "facebook" else "", "instagram": "Instagram"}.get(service)
     if service == "youtube":
-        metadata = {"youtube": {"type": "short", "title": row.get("youtube_title") or row["caption"], "categoryId": "17",
+        metadata = {"youtube": {"type": "short", "title": row["caption"], "categoryId": "17",
                                 "privacy": "public", "madeForKids": False, "notifySubscribers": True}}
         if row["first_comment"]:
             raise ValueError("Buffer first comments are supported for Facebook and Instagram, not YouTube Shorts")
@@ -157,22 +138,19 @@ def preview(batch_date, batch_dir):
     now = datetime.now(TZ)
     ledger_path = plan.ROOT / "data" / "publication-ledger.json"
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else {"entries": []}
-    ledger_entries = ledger.get("entries", [])
+    published = {entry["post_id"]: entry for entry in ledger.get("entries", [])}
     for row in rows:
-        if row["due_at"] <= now:
-            skipped.append(f"row {row['line']}: scheduled time {row['time_et']} ET has passed")
+        if row["due_at"] <= now and now - row["due_at"] >= timedelta(hours=6):
+            skipped.append(f"row {row['line']}: scheduled time {row['time_et']} ET passed more than 6 hours ago")
             continue
         for service, channel_id in row["services"]:
-            previous_entry, previous = batch_channel_entry(ledger_entries, batch_date, row, service)
+            previous = published.get(row["batch_id"], {}).get("channels", {}).get(service)
             if previous and previous.get("id"):
                 skipped.append(f"row {row['line']}: {row['file']} already recorded for {DISPLAY_NAMES[service]}")
                 continue
             body = payload(row, service, channel_id)
-            planned.append({"time_et": row["due_at"].strftime("%Y-%m-%d %H:%M"),
-                            "batch_date": batch_date.isoformat(), "batch_row": row["row_index"],
-                            "channel": DISPLAY_NAMES[service], "caption": row["caption"],
-                            "first_comment": row["first_comment"],
-                            "youtube_title": row.get("youtube_title") or row["caption"],
+            planned.append({"time_et": row["due_at"].strftime("%Y-%m-%d %H:%M"), "channel": DISPLAY_NAMES[service],
+                            "caption": row["caption"], "first_comment": row["first_comment"],
                             "file": row["file"], "payload": body, "batch_id": row["batch_id"]})
     return planned, skipped
 
@@ -187,37 +165,55 @@ def live_publish(planned):
     known = {entry["post_id"]: entry for entry in ledger.data["entries"]}
     log = []
     for item in planned:
+        if item["batch_id"] in known:
+            entry = known[item["batch_id"]]
+        else:
+            entry = {"post_id": item["batch_id"], "kind": "batch", "batch_date": item["time_et"][:10],
+                     "batch_file": item["file"], "due": {}, "channels": {}}
+            ledger.data["entries"].append(entry)
+            known[item["batch_id"]] = entry
         service = item["channel"].lower().replace(" ", "_")
         # Platform labels map directly to the ledger service names.
         service = {"facebook_reel": "facebook", "instagram_reel": "instagram", "youtube_short": "youtube"}.get(service, service)
-        row = {"row_index": item["batch_row"], "file": item["file"],
-               "due_at": datetime.fromisoformat(item["payload"]["dueAt"])}
-        entry = known.get(item["batch_id"])
-        if entry is None:
-            entry, _ = batch_channel_entry(
-                ledger.data["entries"], date.fromisoformat(item["batch_date"]), row, service)
-        if entry is None:
-            entry = {"post_id": item["batch_id"], "kind": "batch", "batch_date": item["batch_date"],
-                     "batch_row": item["batch_row"], "batch_file": item["file"], "due": {}, "channels": {}}
-            ledger.data["entries"].append(entry)
-        known[item["batch_id"]] = entry
         record = entry["channels"].get(service)
         body = item["payload"]
         if record:
-            if record.get("status") == "pending":
-                raise RuntimeError(f"Uncertain Buffer write for {item['batch_id']}/{service}; reconcile manually")
-            if record.get("id"):
-                log.append(f"ALREADY RECORDED {item['batch_id']} {service} {item['time_et']}")
+            if record.get("status") not in {"pending", "rejected"}:
+                if record.get("id"):
+                    log.append(f"ALREADY RECORDED {item['batch_id']} {service} {item['time_et']}")
+                    continue
+                continue
+            # A prior timed-out mutation may have succeeded. Adopt it before retrying.
+            prior = next((post for post in posts if publish.matching(post, record.get("payload", item["payload"]))), None)
+            if prior and prior.get("id") and prior.get("status") in {"scheduled", "sent"}:
+                record.update({"id": prior["id"], "status": prior.get("status", "scheduled")})
+                ledger.save()
+                log.append(f"RECONCILED {item['batch_id']} {service} {prior['id']}")
                 continue
         duplicate = next((post for post in posts if publish.matching(post, body)), None)
         if duplicate:
             raise RuntimeError(f"Matching Buffer post already exists without a ledger record: {item['batch_id']}/{service}")
-        if datetime.fromisoformat(body["dueAt"]) <= datetime.now(TZ):
-            log.append(f"MISSED {item['batch_id']} {service}: scheduled time passed")
-            continue
+        due = datetime.fromisoformat(body["dueAt"])
+        now = datetime.now(TZ)
+        if due <= now:
+            if now - due >= timedelta(hours=6):
+                log.append(f"MISSED {item['batch_id']} {service}: more than 6 hours late")
+                continue
+            due = now.replace(second=0, microsecond=0) + timedelta(minutes=30)
+            occupied = [publish.instant(p["dueAt"]).astimezone(TZ) for p in posts
+                        if p.get("dueAt") and p.get("status") == "scheduled" and p.get("channelId") == body["channelId"]
+                        and "/content/batches/" in " ".join(publish.asset_urls(p))]
+            while any(abs((slot - due).total_seconds()) < 3600 for slot in occupied):
+                due += timedelta(minutes=30)
+            body["dueAt"] = due.isoformat()
+            log.append(f"RESCHEDULED {item['batch_id']} {service} to {body['dueAt']}")
+        media_url = body["assets"][0]["image"]["url"] if "image" in body["assets"][0] else body["assets"][0]["video"]["url"]
         entry["due"][service] = body["dueAt"]
         entry["channels"][service] = {"status": "pending", "payload": body}
         ledger.save()
+        if not wait_for_media(media_url):
+            log.append(f"PENDING {item['batch_id']} {service}: Pages media not ready after 10 minutes; retry next run")
+            continue
         created = api.create(body)
         entry["channels"][service] = {"id": created["id"], "status": "accepted", "payload": body}
         ledger.save()
@@ -241,10 +237,7 @@ def main():
     batch_dir = plan.ROOT / "content" / "batches" / batch_date.isoformat()
     planned, skipped = preview(batch_date, batch_dir)
     for item in planned:
-        display = {key: item[key] for key in ("time_et", "channel", "caption", "first_comment", "file")}
-        if item["channel"] == "YouTube":
-            display["youtube_title"] = item["youtube_title"]
-        print(json.dumps(display, ensure_ascii=False))
+        print(json.dumps({key: item[key] for key in ("time_et", "channel", "caption", "first_comment", "file")}, ensure_ascii=False))
     for message in skipped:
         print("SKIPPED " + message)
     if args.live:

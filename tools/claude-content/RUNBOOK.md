@@ -15,6 +15,7 @@ Two Claude scheduled tasks run this (on Mike's Claude account, using its GitHub 
 | 11:30 | Facebook | 1130_one_liner.png | one_liner |
 | 13:00 | Facebook, Instagram | 1300_settle_this.png | settle_this |
 | 16:00 | Facebook | 1600_golf_deals.png | ball_deals |
+| 20:00 | Facebook, Instagram | 2000_question.png | question_card |
 
 Reels are not part of the daily batch. The existing video schedule posts reels on its own.
 
@@ -31,6 +32,7 @@ Newsletter link as the first comment on 2 of the 5 posts (the tip and the deals)
 - Debate questions must be realistic for golfers (gimme range is 3 to 4 feet, not 8).
 - Tips: simple enough to get in one look, three steps of under 12 words each, from a reputable instruction source (PGA of America, Golf Digest, GOLF.com, a PGA pro's article). Mike found a formula-heavy tip too complicated.
 - Deals: national offers any U.S. golfer can use (balls, gear, tee-time sites), with per-ball or per-item math and the end date, checked on the retailer's or brand's page that day. Rotate brands and categories. If there's no new verified deal, re-check the current ones and only repeat after 7 days.
+- Question card (20:00): one short question every golfer has an opinion on, the kind that pulls lots of comments (Fore the Laughs' "Who's the best non-Tiger golfer of all time?" drew 80 comments). Pick a bright, colourful background; the template blurs and darkens it. No caption needed beyond a short line or none at all.
 - One-liners: universal golfer setup and punchline, not a claim about Mike. Model: Fore the Laughs' relatable joke posts.
 - News card: a golf story published that morning or the evening before, with real numbers and detail (Mike likes detail). Headline in caps, 3 to 4 sentence body, source and date on the card. Mike's take in the caption only from `VOICE.md`.
 

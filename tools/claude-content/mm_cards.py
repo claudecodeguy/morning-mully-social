@@ -312,3 +312,22 @@ def one_liner(key, bg, text, cy=0.45):
 def ball_deals(key, rows, note, bg='ai4_t_tee.jpg', title='BALL DEALS', sub='GOLF DEALS THIS WEEK'):
     """rows: [(product, deal, per_unit, detail)], max 3. per_unit is e.g. '$1.28' (shown with 'a ball')."""
     deals2(key, title, sub, rows, note, bg, None)
+
+
+def question_card(key, bg, question, cy=0.5, kicker='ANSWER IN THE COMMENTS'):
+    """Big comment-bait question over a blurred, darkened golf photo (Fore the Laughs' black text post, with a better background)."""
+    base = photo(bg, None, cy).filter(ImageFilter.GaussianBlur(14))
+    img = shade(base, top=60, bottom=60, mid=120)
+    # smooth radial vignette
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
+    a = (np.clip(r, 0, 1.4) / 1.4) ** 2 * 200
+    lay = np.zeros((H, W, 4), np.uint8); lay[..., 3] = a.astype(np.uint8)
+    img = Image.alpha_composite(img.convert('RGBA'), Image.fromarray(lay, 'RGBA')).convert('RGB')
+    d = ImageDraw.Draw(img)
+    f, lines, lh = fit(d, question, 'black', W - 180, 620, 112, spacing=1.12)
+    top = (H - len(lines) * lh) / 2 - 30
+    draw_lines(d, lines, f, lh, 90, top, WHITE, align='center', width=W - 180)
+    kf = font('black', 30)
+    pill(d, W / 2, top + len(lines) * lh + 90, kicker, kf, GOLD, DGREEN, padx=28, h=62)
+    save(img, key)

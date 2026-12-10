@@ -345,6 +345,12 @@ def refill(api, ledger, images, videos, now, live=False):
     for entry in sorted(ledger.data['entries'], key=refill_priority):
         if set(entry['channels']) != set(services(entry)) or any(
                 r['status'] == 'retryable' for r in entry['channels'].values()):
+            row = rows.get(entry['post_id'])
+            approved = bool(row and (row['approval_status'] == 'APPROVED' if entry['kind'] == 'video'
+                                     else plan.eligible(row)))
+            if not approved:
+                log.append('BLOCKED PARTIAL ' + entry['post_id'] + ': content missing or approval revoked; existing channel posts preserved')
+                continue
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
     default_slots = max(int(daily_targets.get(service,1)) for service in publish.ALL_CHANNELS)

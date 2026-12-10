@@ -4358,6 +4358,40 @@
         "youtube"
       ],
       "schedule_day": "2026-12-15"
+    },
+    {
+      "post_id": "Bbe6873c34b346518a8a1a437",
+      "kind": "batch",
+      "batch_date": "2026-12-10",
+      "batch_file": "0700_quick_tip.png",
+      "due": {
+        "facebook": "2026-12-10T07:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Chipping is one of the two things I'm still figuring out after 20 years. The other is my driver. Save this for your next round.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T07:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-10/0700_quick_tip.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

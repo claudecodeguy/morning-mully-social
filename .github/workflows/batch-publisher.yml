@@ -39,6 +39,17 @@ jobs:
         run: |
           python3 -m pip install -r automation/requirements.txt
           python3 -m unittest discover -s automation -p 'test_*.py' -v
+      - name: Report repository publishing gate
+        env:
+          PUBLISHING_ENABLED: ${{ vars.PUBLISHING_ENABLED }}
+        run: |
+          if [ "$PUBLISHING_ENABLED" = "true" ]; then
+            echo 'PUBLISHING_ENABLED=true' | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ -z "$PUBLISHING_ENABLED" ]; then
+            echo 'PUBLISHING_ENABLED is missing' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'PUBLISHING_ENABLED=false' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Select changed batch dates
         id: dates
         env:

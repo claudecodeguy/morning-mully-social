@@ -252,6 +252,15 @@ def news_card(key, bg, kicker, headline, body, source, cy=0.45, highlight=None):
     fh, lh_, hh = fit(d, headline.upper(), 'anton', W - 140, 240, 92, spacing=1.04)
     head_h = len(lh_) * hh
     y = H - 90 - body_h - 26 - head_h
+    # darken behind the text block so the yellow headline reads on bright photos
+    y0 = int(max(0, y - 220))
+    ramp = gradient(W, H - y0, 0, 225, (0, 0, 0), 0.0)
+    solid_from = int(min(H - y0, 200))
+    img = img.convert('RGBA')
+    img.alpha_composite(ramp, (0, y0))
+    img.alpha_composite(Image.new('RGBA', (W, H - y0 - solid_from), (0, 0, 0, 150)), (0, y0 + solid_from))
+    img = img.convert('RGB')
+    d = ImageDraw.Draw(img)
     y = draw_lines(d, lh_, fh, hh, 70, y, YELLOW, width=W - 140)
     y += 26
     for i, line in enumerate(lb):

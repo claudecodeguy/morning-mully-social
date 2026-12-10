@@ -11,7 +11,7 @@ Two Claude scheduled tasks run this (on Mike's Claude account, using its GitHub 
 | Time | Platforms | File | Template |
 |---|---|---|---|
 | 07:00 | Facebook, Instagram | 0700_quick_tip.png | tip_steps |
-| 09:00 | Facebook | 0900_news_card.png | news_card (morning run) |
+| 09:00 | Facebook | 0900_news_card.png | news_split (morning run) |
 | 11:30 | Facebook | 1130_one_liner.png | one_liner |
 | 13:00 | Facebook, Instagram | 1300_settle_this.png | settle_this |
 | 16:00 | Facebook | 1600_golf_deals.png | ball_deals |
@@ -37,7 +37,7 @@ Newsletter link as the first comment on 2 of the 5 posts (the tip and the deals)
 - Talk of golf (18:00): the most talked-about golf fact of the last 24 to 48 hours, as our own card (big number or phrase, one-line headline, two-sentence detail, source). It can't repeat the morning news story. Never screenshot or copy another account's post or photo. If a post on X broke the story and a news article you read quotes or names it, credit it with `handle`. The caption is Mike's dry punchline, from VOICE.md lines (e.g. his 90s scores), never a joke lifted from another page.
 - Question card (20:00): one short question every golfer has an opinion on, the kind that pulls lots of comments (Fore the Laughs' "Who's the best non-Tiger golfer of all time?" drew 80 comments). Pick a bright, colourful background; the template blurs and darkens it. No caption needed beyond a short line or none at all.
 - One-liners: universal golfer setup and punchline, not a claim about Mike. Model: Fore the Laughs' relatable joke posts.
-- News card: a golf story published that morning or the evening before, with real numbers and detail (Mike likes detail). Headline in caps, 3 to 4 sentence body, source and date on the card. Mike's take in the caption only from `VOICE.md`.
+- News card (Mike, Dec 10): use `news_split` (photo on top, solid dark panel, WHITE headline in sentence case, 3 short bullet points of under 18 words each, optional gold `stat` badge like '$2B'). Never put yellow or gold text over a photo, and never use the old `news_card` template. `news_paper` (cream, no photo) is the alternate for stories with no fitting photo. A golf story published that morning or the evening before, with real numbers. Mike's take in the caption only from `VOICE.md`.
 
 ## Evening run steps
 1. Work out tomorrow's date in America/Toronto. If `content/batches/<tomorrow>/` already exists, stop.

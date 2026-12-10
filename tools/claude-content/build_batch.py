@@ -15,7 +15,7 @@ spec.json:
   ]
 }
 
-Templates: news_card, tip_steps, settle_this, one_liner, ball_deals, question_card, talk_card (see mm_cards.py).
+Templates: news_card, tip_steps, settle_this, one_liner, ball_deals, question_card, talk_card, news_split, news_paper (see mm_cards.py).
 A row with template null is written to schedule.csv as-is (use for ADDED placeholders or files you made yourself).
 Files go to content/batches/<date>/. Photos used are logged in used.json so they rotate.
 """

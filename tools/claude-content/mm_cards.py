@@ -350,3 +350,74 @@ def talk_card(key, bg, big, headline, detail, source, handle=None, cy=0.5, kicke
     credit = ('via ' + handle + ' on X  |  ' if handle else '') + 'Source: ' + source
     d.text((W / 2, H - 70), credit, font=font('reg', 25), fill=(200, 210, 200), anchor='mm')
     save(img, key)
+
+
+# ---------- news card v2 (Dec 10): readable, digestible ----------
+
+def _wrap_fit(d, text, fname, maxw, maxh, start, minsize=24, spacing=1.15):
+    return fit(d, text, fname, maxw, maxh, start, minsize=minsize, spacing=spacing)
+
+
+def news_split(key, bg, kicker, headline, points, source, cy=0.5, stat=None, stat_label=None):
+    """Photo on top, solid dark panel below. White headline, up to 3 short bullet points.
+    stat: optional big number shown in a gold badge over the photo (e.g. '$2B')."""
+    PH = 600
+    img = Image.new('RGB', (W, H), (16, 32, 22))
+    top = photo(bg, None, cy).crop((0, int((H - PH) * 0.45), W, int((H - PH) * 0.45) + PH))
+    img.paste(top, (0, 0))
+    # fade photo into panel
+    g = Image.new('RGBA', (W, 160))
+    gd = ImageDraw.Draw(g)
+    for i in range(160):
+        gd.line([(0, i), (W, i)], fill=(16, 32, 22, int(255 * (i / 160) ** 1.4)))
+    img = img.convert('RGBA'); img.alpha_composite(g, (0, PH - 160)); img = img.convert('RGB')
+    d = ImageDraw.Draw(img)
+    kf = font('black', 30)
+    pill(d, 60 + d.textlength(kicker, font=kf) / 2 + 26, 64, kicker, kf, GOLD, DGREEN, padx=26, h=58)
+    if stat:
+        sf = font('anton', 120)
+        tw = d.textlength(stat, font=sf)
+        bx1 = W - 60; bx0 = bx1 - tw - 70
+        d.rounded_rectangle([bx0, 380, bx1, 540], 28, fill=GOLD)
+        d.text(((bx0 + bx1) / 2, 450), stat, font=sf, fill=DGREEN, anchor='mm')
+        if stat_label:
+            d.text(((bx0 + bx1) / 2, 520), stat_label.upper(), font=font('black', 22), fill=DGREEN, anchor='mm')
+    fh, lh_, hh = fit(d, headline, 'anton', W - 120, 250, 86, spacing=1.06)
+    y = draw_lines(d, lh_, fh, hh, 60, PH - 10, WHITE, width=W - 120)
+    y += 38
+    d.rectangle([60, y, 140, y + 8], fill=GOLD)
+    y += 36
+    fb = font('semi', 38)
+    for p in points[:3]:
+        f2, l2, h2 = fit(d, p, 'semi', W - 170, 140, 38, minsize=28, spacing=1.25)
+        d.ellipse([64, y + h2 / 2 - 9, 82, y + h2 / 2 + 9], fill=GOLD)
+        y = draw_lines(d, l2, f2, h2, 104, y, (236, 240, 232), width=W - 170) + 18
+    d.text((60, H - 48), 'Source: ' + source, font=font('reg', 24), fill=(160, 180, 165), anchor='lm')
+    save(img, key)
+
+
+def news_paper(key, kicker, headline, points, source, stat=None, stat_label=None):
+    """No photo: cream 'front page' card. Dark green headline, numbered takeaways. Max readability."""
+    img = Image.new('RGB', (W, H), CREAM)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 150], fill=DGREEN)
+    d.text((60, 75), kicker, font=font('black', 38), fill=GOLD, anchor='lm')
+    y = 200
+    if stat:
+        d.text((60, y), stat, font=font('anton', 190), fill=GREEN, anchor='la')
+        sw = d.textlength(stat, font=font('anton', 190))
+        if stat_label:
+            fl, ll, hl = fit(d, stat_label, 'bold', W - 120 - sw - 30, 160, 36, spacing=1.2)
+            draw_lines(d, ll, fl, hl, 60 + sw + 30, y + 95 - len(ll) * hl / 2, SOFT, width=W - 120 - sw - 30)
+        y += 230
+    fh, lh_, hh = fit(d, headline, 'anton', W - 120, 280, 92, spacing=1.06)
+    y = draw_lines(d, lh_, fh, hh, 60, y, INK, width=W - 120) + 30
+    d.line([(60, y), (W - 60, y)], fill=(210, 200, 175), width=3)
+    y += 34
+    for i, p in enumerate(points[:3]):
+        d.ellipse([60, y, 112, y + 52], fill=GREEN)
+        d.text((86, y + 26), str(i + 1), font=font('anton', 34), fill=WHITE, anchor='mm')
+        f2, l2, h2 = fit(d, p, 'semi', W - 200, 160, 42, minsize=28, spacing=1.25)
+        y = draw_lines(d, l2, f2, h2, 134, y + 4, INK, width=W - 200) + 40
+    d.text((60, H - 48), 'Source: ' + source, font=font('reg', 24), fill=SOFT, anchor='lm')
+    save(img, key, dark=False)

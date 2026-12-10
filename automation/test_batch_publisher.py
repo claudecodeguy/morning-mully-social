@@ -14,7 +14,7 @@ class BatchPublisherTests(unittest.TestCase):
         self.root = Path(self.tmp.name).resolve()
         self.root_patch = patch.object(batch.plan, "ROOT", self.root)
         self.root_patch.start()
-        self.day = date(2026, 12, 10)
+        self.day = date(2099, 12, 10)
         self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
         self.batch_dir.mkdir(parents=True)
         (self.batch_dir / "tip.png").write_bytes(b"fixture image")
@@ -33,7 +33,7 @@ class BatchPublisherTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def write_rows(self, rows):
-        fields = ["time_et", "platforms", "file", "caption", "first_comment"]
+        fields = ["time_et", "platforms", "file", "caption", "first_comment", "youtube_title"]
         with (self.batch_dir / "schedule.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
@@ -53,6 +53,7 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(reels[0]["payload"]["metadata"]["facebook"]["type"], "reel")
         self.assertEqual(reels[1]["payload"]["metadata"]["instagram"]["type"], "reel")
         self.assertEqual(reels[2]["payload"]["metadata"]["youtube"]["title"], reels[2]["caption"])
+        self.assertEqual(reels[2]["youtube_title"], reels[2]["caption"])
         self.assertEqual(len(skipped), 2)
         self.assertIn("missing file", skipped[0])
         self.assertIn("ADDED placeholder", skipped[1])
@@ -67,6 +68,13 @@ class BatchPublisherTests(unittest.TestCase):
         row["first_comment"] = "comment"
         with self.assertRaisesRegex(ValueError, "not YouTube Shorts"):
             batch.payload(row, "youtube", batch.publish.ALL_CHANNELS["youtube"])
+
+    def test_explicit_youtube_title_overrides_caption(self):
+        self.write_rows([{"time_et": "19:00", "platforms": "YouTube Short", "file": "rule.mp4",
+                          "caption": "Caption copy", "first_comment": "", "youtube_title": "Short title"}])
+        rows, _ = batch.batch_rows(self.batch_dir, self.day)
+        body = batch.payload(rows[0], "youtube", batch.publish.ALL_CHANNELS["youtube"])
+        self.assertEqual(body["metadata"]["youtube"]["title"], "Short title")
 
     def test_missing_schedule_fails_without_buffer_access(self):
         (self.batch_dir / "schedule.csv").unlink()

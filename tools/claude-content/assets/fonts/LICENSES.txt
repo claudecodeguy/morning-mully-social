@@ -1,0 +1,2 @@
+Anton: SIL Open Font License 1.1 (see Anton-OFL.txt).
+Inter: SIL Open Font License 1.1, https://github.com/rsms/inter/blob/master/LICENSE.txt

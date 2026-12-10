@@ -1,0 +1,55 @@
+# Claude daily content runbook
+
+Claude makes Morning Mully's daily image posts here and pushes them to `content/batches/YYYY-MM-DD/` on `main`. GitHub Actions schedules them in Buffer (see `automation/BATCH_PUBLISHING.md`). Claude never creates Buffer posts itself.
+
+Two Claude scheduled tasks run this (on Mike's Claude account, using its GitHub access):
+- **Evening run (about 8:40pm ET):** builds the next day's batch.
+- **Morning run (about 7:20am ET):** adds that day's news card.
+
+## Daily batch (all times ET)
+
+| Time | Platforms | File | Template |
+|---|---|---|---|
+| 07:00 | Facebook, Instagram | 0700_quick_tip.png | tip_steps |
+| 09:00 | Facebook | 0900_news_card.png | news_card (morning run) |
+| 11:30 | Facebook | 1130_one_liner.png | one_liner |
+| 13:00 | Facebook, Instagram | 1300_settle_this.png | settle_this |
+| 16:00 | Facebook | 1600_golf_deals.png | ball_deals |
+
+Reels are not part of the daily batch. The existing video schedule posts reels on its own.
+
+Newsletter link as the first comment on 2 of the 5 posts (the tip and the deals): `Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter`
+
+## Rules for every post
+- Every fact, price, date and rule comes from a page read during that run. Prefer the original source (retailer's own page, USGA or R&A, the news outlet's article). If you can't verify something, leave it out. If a row can't be filled, drop it from the batch or leave it marked `ADDED ...` so it's skipped.
+- No GreenFeeTracker price data.
+- No real people's photos and no copied images. Use only `assets/photos/` or images generated with an image tool Mike has connected (no real people in generated images).
+- Captions follow `VOICE.md`. Read `claude/mike-library.md` through the Projects tool too, if it's available, for anything newer.
+- No em dashes, hype words, stacked fragments or rhetorical question openers. `build_batch.py` blocks some of these, and also blocks the name Amado.
+- Don't repeat a joke, debate question, tip or deal from the last 30 days. Check the earlier `content/batches/*/schedule.csv` files.
+- Photos rotate: check `used.json` and don't reuse a background used in the last 14 days. Make a contact sheet of `assets/photos/` and look at it before you pick, so the photo matches the joke or topic.
+- Debate questions must be realistic for golfers (gimme range is 3 to 4 feet, not 8).
+- Tips: simple enough to get in one look, three steps of under 12 words each, from a reputable instruction source (PGA of America, Golf Digest, GOLF.com, a PGA pro's article). Mike found a formula-heavy tip too complicated.
+- Deals: national offers any U.S. golfer can use (balls, gear, tee-time sites), with per-ball or per-item math and the end date, checked on the retailer's or brand's page that day. Rotate brands and categories. If there's no new verified deal, re-check the current ones and only repeat after 7 days.
+- One-liners: universal golfer setup and punchline, not a claim about Mike. Model: Fore the Laughs' relatable joke posts.
+- News card: a golf story published that morning or the evening before, with real numbers and detail (Mike likes detail). Headline in caps, 3 to 4 sentence body, source and date on the card. Mike's take in the caption only from `VOICE.md`.
+
+## Evening run steps
+1. Work out tomorrow's date in America/Toronto. If `content/batches/<tomorrow>/` already exists, stop.
+2. Research and write the tip, one-liner, debate question and deals. Pick the photos.
+3. Write a spec JSON (format in `build_batch.py`). Put the 09:00 row in as `"template": null` with the caption `ADDED IN THE MORNING FROM THAT DAY'S NEWS`.
+4. Run `python3 tools/claude-content/build_batch.py spec.json`. Look at every image (open each PNG) and fix any overflow or bad crop.
+5. Run `python3 automation/batch_publisher.py --date <tomorrow>`. Expect the news row to be skipped.
+6. Commit only `content/batches/<tomorrow>/` and `tools/claude-content/used.json`, then push to `main`.
+7. Send Mike a short push notification listing the 4 posts and their captions.
+
+## Morning run steps
+1. Today's date in America/Toronto. If the 09:00 row in today's `schedule.csv` isn't `ADDED`, stop. If it's after 08:45, stop and tell Mike the news card was missed.
+2. Find a golf story from that morning or the evening before (Golf Monthly news, ESPN golf, GOLF.com, Golf Channel, PGA Tour). Read the article itself.
+3. Write `row.json` and run `python3 tools/claude-content/fill_row.py row.json`. Look at the image.
+4. Run the batch publisher dry run for today, commit only that batch folder and `used.json`, and push to `main`.
+5. Send Mike a push notification with the headline and caption.
+
+## Never
+- Push anything outside `content/batches/<date>/` and `tools/claude-content/`.
+- Touch existing Buffer posts, the evergreen or video libraries, catalog IDs, ledger history, workflows or repo variables.

@@ -16,9 +16,10 @@ Two Claude scheduled tasks run this (on Mike's Claude account, using its GitHub 
 | 13:00 | Facebook, Instagram | 1300_settle_this.png | settle_this |
 | 16:00 | Facebook | 1600_golf_deals.png | ball_deals |
 | 18:00 | Facebook | 1800_talk_of_golf.png | talk_card |
+| 19:00 | Facebook Reel, Instagram Reel, YouTube Short | 1900_rule_or_myth_reel.mp4 | from reels_ready/ |
 | 20:00 | Facebook, Instagram | 2000_question.png | question_card |
 
-Reels are not part of the daily batch. The existing video schedule posts reels on its own.
+Rule or myth reel (19:00, every day): take the first entry in `reels_ready/queue.json`, copy its file into the batch as `1900_rule_or_myth_reel.mp4` (row with `"template": null`, the entry's caption and `youtube_title`), then `git rm` that reel file and remove its entry from queue.json in the same commit. Reels are made in chat (the music license keeps the raw tracks out of this public repo). If the queue is empty, leave the 19:00 row out and tell Mike in the summary that the reel queue is empty. If 2 or fewer reels are left after this run, say so in the summary so more get made.
 
 Newsletter link as the first comment on 2 of the 5 posts (the tip and the deals): `Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter`
 
@@ -44,7 +45,7 @@ Newsletter link as the first comment on 2 of the 5 posts (the tip and the deals)
 3. Write a spec JSON (format in `build_batch.py`). Put the 09:00 row in as `"template": null` with the caption `ADDED IN THE MORNING FROM THAT DAY'S NEWS`.
 4. Run `python3 tools/claude-content/build_batch.py spec.json`. Look at every image (open each PNG) and fix any overflow or bad crop.
 5. Run `python3 automation/batch_publisher.py --date <tomorrow>`. Expect the news row to be skipped.
-6. Commit only `content/batches/<tomorrow>/` and `tools/claude-content/used.json`, then push to `main`.
+6. Commit only `content/batches/<tomorrow>/`, `tools/claude-content/used.json` and the `reels_ready/` change, then push to `main`.
 7. Send Mike a short push notification listing the 4 posts and their captions.
 
 ## Morning run steps

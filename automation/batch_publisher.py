@@ -76,7 +76,8 @@ def batch_rows(batch_dir, batch_date):
                 raise ValueError(f"row {line}: time_et must be HH:MM") from None
             if post_time.second or post_time.microsecond or post_time.tzinfo:
                 raise ValueError(f"row {line}: time_et must be a local HH:MM time")
-            row.update(line=line, media_path=media, due_at=datetime.combine(batch_date, post_time, TZ),
+            row.update(line=line, row_index=line - 1, media_path=media,
+                       due_at=datetime.combine(batch_date, post_time, TZ),
                        services=parse_platforms(row["platforms"]))
             identity = row["media_path"].read_bytes() + b"\0" + row["caption"].encode("utf-8")
             row["batch_id"] = "B" + hashlib.sha256(identity).hexdigest()[:24]
@@ -87,6 +88,40 @@ def batch_rows(batch_dir, batch_date):
 def asset_url(row):
     relative = row["media_path"].relative_to(plan.ROOT).as_posix()
     return plan.CONFIG["pages_base_url"].rstrip("/") + "/" + quote(relative, safe="/")
+
+
+def batch_channel_entry(entries, batch_date, row, service):
+    """Find an already scheduled batch row across content edits and legacy ledger entries."""
+    date_key = batch_date.isoformat()
+    for entry in entries:
+        if entry.get("kind") != "batch" or entry.get("batch_date") != date_key:
+            continue
+        recorded_row = entry.get("batch_row")
+        if recorded_row is not None:
+            if recorded_row == row["row_index"]:
+                return entry, entry.get("channels", {}).get(service)
+            continue
+
+    due_at = row["due_at"].astimezone(timezone.utc)
+    for entry in entries:
+        if entry.get("kind") != "batch" or entry.get("batch_date") != date_key:
+            continue
+        if entry.get("batch_row") is not None:
+            continue
+        if entry.get("batch_file") == row["file"]:
+            return entry, entry.get("channels", {}).get(service)
+        recorded_times = list(entry.get("due", {}).values())
+        for channel in entry.get("channels", {}).values():
+            payload = channel.get("payload") or {}
+            if payload.get("dueAt"):
+                recorded_times.append(payload["dueAt"])
+        for value in recorded_times:
+            try:
+                if datetime.fromisoformat(value).astimezone(timezone.utc) == due_at:
+                    return entry, entry.get("channels", {}).get(service)
+            except (TypeError, ValueError):
+                continue
+    return None, None
 
 
 def payload(row, service, channel_id):
@@ -122,20 +157,23 @@ def preview(batch_date, batch_dir):
     now = datetime.now(TZ)
     ledger_path = plan.ROOT / "data" / "publication-ledger.json"
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else {"entries": []}
-    published = {entry["post_id"]: entry for entry in ledger.get("entries", [])}
+    ledger_entries = ledger.get("entries", [])
     for row in rows:
         if row["due_at"] <= now:
             skipped.append(f"row {row['line']}: scheduled time {row['time_et']} ET has passed")
             continue
         for service, channel_id in row["services"]:
-            previous = published.get(row["batch_id"], {}).get("channels", {}).get(service)
+            previous_entry, previous = batch_channel_entry(ledger_entries, batch_date, row, service)
             if previous and previous.get("id"):
                 skipped.append(f"row {row['line']}: {row['file']} already recorded for {DISPLAY_NAMES[service]}")
                 continue
             body = payload(row, service, channel_id)
-            planned.append({"time_et": row["due_at"].strftime("%Y-%m-%d %H:%M"), "channel": DISPLAY_NAMES[service],
-                            "caption": row["caption"], "first_comment": row["first_comment"],
-                            "youtube_title": row.get("youtube_title") or row["caption"], "file": row["file"], "payload": body, "batch_id": row["batch_id"]})
+            planned.append({"time_et": row["due_at"].strftime("%Y-%m-%d %H:%M"),
+                            "batch_date": batch_date.isoformat(), "batch_row": row["row_index"],
+                            "channel": DISPLAY_NAMES[service], "caption": row["caption"],
+                            "first_comment": row["first_comment"],
+                            "youtube_title": row.get("youtube_title") or row["caption"],
+                            "file": row["file"], "payload": body, "batch_id": row["batch_id"]})
     return planned, skipped
 
 
@@ -149,16 +187,20 @@ def live_publish(planned):
     known = {entry["post_id"]: entry for entry in ledger.data["entries"]}
     log = []
     for item in planned:
-        if item["batch_id"] in known:
-            entry = known[item["batch_id"]]
-        else:
-            entry = {"post_id": item["batch_id"], "kind": "batch", "batch_date": item["time_et"][:10],
-                     "batch_file": item["file"], "due": {}, "channels": {}}
-            ledger.data["entries"].append(entry)
-            known[item["batch_id"]] = entry
         service = item["channel"].lower().replace(" ", "_")
         # Platform labels map directly to the ledger service names.
         service = {"facebook_reel": "facebook", "instagram_reel": "instagram", "youtube_short": "youtube"}.get(service, service)
+        row = {"row_index": item["batch_row"], "file": item["file"],
+               "due_at": datetime.fromisoformat(item["payload"]["dueAt"])}
+        entry = known.get(item["batch_id"])
+        if entry is None:
+            entry, _ = batch_channel_entry(
+                ledger.data["entries"], date.fromisoformat(item["batch_date"]), row, service)
+        if entry is None:
+            entry = {"post_id": item["batch_id"], "kind": "batch", "batch_date": item["batch_date"],
+                     "batch_row": item["batch_row"], "batch_file": item["file"], "due": {}, "channels": {}}
+            ledger.data["entries"].append(entry)
+        known[item["batch_id"]] = entry
         record = entry["channels"].get(service)
         body = item["payload"]
         if record:

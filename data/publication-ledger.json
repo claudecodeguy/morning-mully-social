@@ -4512,6 +4512,40 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B544b70f914be856ea261b629",
+      "kind": "batch",
+      "batch_date": "2026-12-10",
+      "batch_file": "1600_golf_ball_deals.png",
+      "due": {
+        "facebook": "2026-12-10T16:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "I mostly play new balls, but it depends how many I lost that day. At $1.28 a ball, losing a few hurts a little less. Prices checked Dec 9.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-10T16:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-10/1600_golf_ball_deals.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

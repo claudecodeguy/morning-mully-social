@@ -331,3 +331,22 @@ def question_card(key, bg, question, cy=0.5, kicker='ANSWER IN THE COMMENTS'):
     kf = font('black', 30)
     pill(d, W / 2, top + len(lines) * lh + 90, kicker, kf, GOLD, DGREEN, padx=28, h=62)
     save(img, key)
+
+
+def talk_card(key, bg, big, headline, detail, source, handle=None, cy=0.5, kicker='THE TALK OF GOLF'):
+    """The day's most talked-about golf fact as our own card (no screenshots of other people's posts).
+    big: the number or short phrase everyone's talking about (e.g. '$155,000'). handle: '@account' if an X post broke it."""
+    img = shade(photo(bg, None, cy).filter(ImageFilter.GaussianBlur(3)), top=120, bottom=200, mid=110)
+    d = ImageDraw.Draw(img)
+    pill(d, W / 2, 150, kicker, font('black', 32), GOLD, DGREEN, padx=30, h=64)
+    fbig = font('anton', 260)
+    while d.textlength(big, font=fbig) > W - 120 and fbig.size > 120:
+        fbig = font('anton', fbig.size - 10)
+    d.text((W / 2, 390), big, font=fbig, fill=YELLOW, anchor='mm')
+    fh, lh_, hh = fit(d, headline, 'black', W - 160, 330, 66, spacing=1.15)
+    y = draw_lines(d, lh_, fh, hh, 80, 590, WHITE, align='center', width=W - 160)
+    fd, ld, hd = fit(d, detail, 'semi', W - 200, 260, 38, spacing=1.3)
+    draw_lines(d, ld, fd, hd, 100, y + 40, CREAM, align='center', width=W - 200)
+    credit = ('via ' + handle + ' on X  |  ' if handle else '') + 'Source: ' + source
+    d.text((W / 2, H - 70), credit, font=font('reg', 25), fill=(200, 210, 200), anchor='mm')
+    save(img, key)

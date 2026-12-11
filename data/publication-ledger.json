@@ -1819,7 +1819,7 @@
       "channels": {
         "instagram": {
           "id": "6b0e2a819c075e0c0e2df0cd",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Seven years without a missed cut. Tiger Woods made 142 consecutive PGA TOUR cuts from 1998 to 2005, a record that still looks less believable with time. Winning gets the headlines. Avoiding one bad week for that long is its own form of greatness. Free Morning Mully newsletter in bio.\n\n#TigerWoods #PGATour #GolfRecords #GolfHistory #Golf",
@@ -1843,11 +1843,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-01T02:01:33.990420+00:00"
+          "scheduled_at": "2026-12-01T02:01:33.990420+00:00",
+          "published_at": "2026-12-10T20:05:59.030Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399913+00:00"
         },
         "facebook": {
           "id": "6b0e2a869c075e0c0e2df25f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Seven years without a missed cut. Tiger Woods made 142 consecutive PGA TOUR cuts from 1998 to 2005, a record that still looks less believable with time. Winning gets the headlines. Avoiding one bad week for that long is its own form of greatness. Free Morning Mully newsletter in bio.\n\n#TigerWoods #PGATour #GolfRecords #GolfHistory #Golf",
@@ -1870,7 +1872,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-01T02:01:33.990420+00:00"
+          "scheduled_at": "2026-12-01T02:01:33.990420+00:00",
+          "published_at": "2026-12-10T20:04:34.764Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399930+00:00"
         }
       }
     },
@@ -3336,7 +3340,7 @@
       "channels": {
         "instagram": {
           "id": "6b18eac694ff62185645d0fe",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Four grown men happily paying $500 to get humbled together. We'll be back next year.\n\nTag the guy who starts planning the next trip on the drive home.\n\n#GolfTrip #GolfBuddies #GolfMemes #WeekendGolfer #GolfHumor",
@@ -3360,11 +3364,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-09T05:44:34.419993+00:00"
+          "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
+          "published_at": "2026-12-11T14:06:58.488Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399956+00:00"
         },
         "facebook": {
           "id": "6b18eacb94ff62185645d411",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Four grown men happily paying $500 to get humbled together. We'll be back next year.\n\nTag the guy who starts planning the next trip on the drive home.\n\n#GolfTrip #GolfBuddies #GolfMemes #WeekendGolfer #GolfHumor",
@@ -3387,7 +3393,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-09T05:44:34.419993+00:00"
+          "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
+          "published_at": "2026-12-11T18:05:30.435Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399959+00:00"
         }
       },
       "content_test": true
@@ -3514,7 +3522,7 @@
       "channels": {
         "facebook": {
           "id": "6b1795abe9a01f6c1ca0c161",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "If we\u2019re deleting bad holes, I\u2019d like to announce my retirement from amateur golf.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3536,11 +3544,13 @@
             }
           },
           "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T15:05:52.751Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399963+00:00"
         },
         "instagram": {
           "id": "6b1795a694f7f1d40f716c36",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "If we\u2019re deleting bad holes, I\u2019d like to announce my retirement from amateur golf.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3563,7 +3573,9 @@
             }
           },
           "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T17:11:03.093Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399966+00:00"
         },
         "youtube": {
           "id": "6b12fb8c31ea7d1e8fc79ba7",
@@ -3620,7 +3632,7 @@
       "channels": {
         "facebook": {
           "id": "6b1795b694f7f1d40f717096",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf is the only sport where confidence can survive absolutely no supporting evidence.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3642,11 +3654,13 @@
             }
           },
           "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T22:02:11.861Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399969+00:00"
         },
         "instagram": {
           "id": "6b1795b1ee2d0d488212bba4",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf is the only sport where confidence can survive absolutely no supporting evidence.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3669,11 +3683,13 @@
             }
           },
           "scheduled_at": "2026-12-08T05:28:54.207512+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T22:05:20.655Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399972+00:00"
         },
         "youtube": {
           "id": "6b156fa48f3fff7d72fee898",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf is the only sport where confidence can survive absolutely no supporting evidence.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3700,7 +3716,9 @@
             }
           },
           "scheduled_at": "2026-12-06T14:22:23.826248+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-10T19:05:33.629Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399974+00:00"
         }
       },
       "sha256": "3dfc1a9f653db7d18476eb2600f1f1102c776dca1013b89c05bb8f8a150a1d54",
@@ -3724,7 +3742,7 @@
       "channels": {
         "facebook": {
           "id": "6b18ead694ff62185645d69f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "The longer you play golf, the more you realize the real entertainment is your foursome.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3746,11 +3764,13 @@
             }
           },
           "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-11T15:05:06.864Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399977+00:00"
         },
         "instagram": {
           "id": "6b18ead16c8b830c7502669c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "The longer you play golf, the more you realize the real entertainment is your foursome.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3773,11 +3793,13 @@
             }
           },
           "scheduled_at": "2026-12-09T05:44:34.419993+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-11T17:14:42.523Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399979+00:00"
         },
         "youtube": {
           "id": "6b156fa9b4760ec00e893520",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "The longer you play golf, the more you realize the real entertainment is your foursome.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3804,7 +3826,9 @@
             }
           },
           "scheduled_at": "2026-12-06T14:22:23.826248+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-11T02:01:55.175Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399982+00:00"
         }
       },
       "sha256": "e9fcce7b639ead0a170b02609e23affb73c87c4d07c739ca4bc7699f0d88da67",
@@ -3881,7 +3905,7 @@
         },
         "youtube": {
           "id": "6b1596b21c3199c0f2b3be85",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Amazing how every golfer has a perfectly reasonable explanation for an absolutely unreasonable round.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -3908,7 +3932,9 @@
             }
           },
           "scheduled_at": "2026-12-06T17:09:01.911951+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-11T20:04:59.924Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399986+00:00"
         }
       },
       "sha256": "44c9cdf5d54d7be4543b0bbbfb20fd14c00abd65f81c00385d59f290da3bb829",
@@ -4377,7 +4403,7 @@
       "channels": {
         "facebook": {
           "id": "6b19f3e5d456f1c6e62f7aa9",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Chipping is one of the two things I'm still figuring out after 20 years. The other is my driver. Save this for your next round.",
@@ -4397,11 +4423,13 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-10T12:02:08.969Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.399999+00:00"
         },
         "instagram": {
           "id": "6b19f3eae0c82bff34fe2bae",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Chipping is one of the two things I'm still figuring out after 20 years. The other is my driver. Save this for your next round.",
@@ -4422,7 +4450,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-10T12:04:53.151Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400002+00:00"
         }
       }
     },
@@ -4437,7 +4467,7 @@
       "channels": {
         "facebook": {
           "id": "6b19f3f0e63d8e6a1bcf902c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who has perfected this.",
@@ -4456,7 +4486,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-10T16:31:26.804Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400004+00:00"
         }
       }
     },
@@ -4472,7 +4504,7 @@
       "channels": {
         "facebook": {
           "id": "6b19f3f6d456f1c6e62f7cb0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "In my book, gimme range is 3 to 4 feet. Past that, you're putting it. Where's your line?",
@@ -4491,11 +4523,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-10T18:03:16.358Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400007+00:00"
         },
         "instagram": {
           "id": "6b19f3fbe63d8e6a1bcf924e",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "In my book, gimme range is 3 to 4 feet. Past that, you're putting it. Where's your line?",
@@ -4515,7 +4549,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-10T18:04:02.444Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400009+00:00"
         }
       }
     },
@@ -4530,7 +4566,7 @@
       "channels": {
         "facebook": {
           "id": "6b19f40198a36609c6ceeb57",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I mostly play new balls, but it depends how many I lost that day. At $1.28 a ball, losing a few hurts a little less. Prices checked Dec 9.",
@@ -4550,7 +4586,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-10T21:02:01.433Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400012+00:00"
         }
       }
     },
@@ -4567,7 +4605,7 @@
       "channels": {
         "facebook": {
           "id": "6b19f40798a36609c6ceecae",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? 3 golf rulings that start fights. Keep score and drop your number in the comments.",
@@ -4586,11 +4624,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T00:01:32.911Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400014+00:00"
         },
         "instagram": {
           "id": "6b19f40c98a36609c6ceeec1",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? 3 golf rulings that start fights. Keep score and drop your number in the comments.",
@@ -4610,11 +4650,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T00:03:04.902Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400017+00:00"
         },
         "youtube": {
           "id": "6b19f41198a36609c6ceeed0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? 3 golf rulings that start fights. Keep score and drop your number in the comments.",
@@ -4638,7 +4680,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T00:01:34.445Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400019+00:00"
         }
       }
     },
@@ -4654,7 +4698,7 @@
       "channels": {
         "facebook": {
           "id": "6b1ac893e136df32787c46da",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Troon runs courses in 45 states. Do you think a $2 billion price tag means higher fees down the road?",
@@ -4673,7 +4717,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-10T17:15:34.761Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400022+00:00"
         }
       }
     },
@@ -4689,7 +4735,7 @@
       "channels": {
         "facebook": {
           "id": "6b1c1f2d493a6639d4809e9f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "20 years of golf and I still shoot around 90, so I'll take any 3-putt I can save. Try this on your next long one.",
@@ -4709,11 +4755,13 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T16:34:15.913Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400025+00:00"
         },
         "instagram": {
           "id": "6b1c1f35f0acc85badcdb47d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "20 years of golf and I still shoot around 90, so I'll take any 3-putt I can save. Try this on your next long one.",
@@ -4734,7 +4782,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T16:35:15.044Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400027+00:00"
         }
       }
     },
@@ -4749,7 +4799,7 @@
       "channels": {
         "facebook": {
           "id": "6b1c1f3a493a6639d480ab18",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Only 5 of the 161 players at Q-School will leave with a PGA Tour card. Could you handle four rounds with that much on the line?",
@@ -4768,7 +4818,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T17:35:08.763Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400030+00:00"
         }
       }
     },
@@ -4783,7 +4835,7 @@
       "channels": {
         "facebook": {
           "id": "6b1c1f41493a6639d480ac2c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag your creek guy.",
@@ -4802,7 +4854,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T16:30:39.697Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400032+00:00"
         }
       }
     },
@@ -4818,7 +4872,7 @@
       "channels": {
         "facebook": {
           "id": "6b1c1f47b64bd9c0f1d2fe75",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, and your first drive of the day finds the trees. Do you hit another one or play it?",
@@ -4837,11 +4891,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T18:01:02.380Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400035+00:00"
         },
         "instagram": {
           "id": "6b1c1f4cf0acc85badcdc606",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Casual round, and your first drive of the day finds the trees. Do you hit another one or play it?",
@@ -4861,7 +4917,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-11T20:07:59.912Z",
+          "published_confirmed_at": "2026-12-11T20:53:31.400038+00:00"
         }
       }
     },

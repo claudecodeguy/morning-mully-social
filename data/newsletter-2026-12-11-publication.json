@@ -52,7 +52,7 @@
       "sent_at": "2026-12-11T20:55:29.292762+00:00"
     },
     "facebook": {
-      "status": "scheduled",
+      "status": "sent",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -97,7 +97,8 @@
           }
         }
       },
-      "buffer_id": "6b1c22048f298016c64e0143"
+      "buffer_id": "6b1c22048f298016c64e0143",
+      "sent_at": "2026-12-11T20:55:30.405832+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/rory-wants-a-break",

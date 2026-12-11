@@ -4540,7 +4540,32 @@
         "instagram": "2026-12-15T17:00:00+00:00",
         "youtube": "2026-12-16T00:20:00+00:00"
       },
-      "channels": {},
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "A perfectly normal person until someone hands them a scorecard and a club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-15T17:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_2E.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
       "sha256": "d5862f14500b8a95bd57314a086e635b422cce55fd1de7bb199dae0cae4c8801",
       "content_test": false,
       "target_services": [

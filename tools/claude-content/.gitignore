@@ -1,3 +1,4 @@
+__pycache__/
 # Licensed music and raw audio never go in this public repo (see reels/mm_reel.py)
 *.mp3
 *.wav

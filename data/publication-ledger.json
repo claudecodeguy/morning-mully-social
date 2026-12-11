@@ -4421,7 +4421,8 @@
           "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b1c62e52db604a508a070e1",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Every round starts with optimism and ends with a lengthy list of excuses.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4441,7 +4442,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
         }
       },
       "sha256": "e3b8fd9c510f7ddcd8064e9a5d99548c484fae76a2b299d1ad05a58b322dcb13",

@@ -1,0 +1,128 @@
+[
+ {
+  "reel": "reel_sample",
+  "statement": "You mark and replace your ball, then wind moves it. Play it from where it stopped.",
+  "verdict": "MYTH",
+  "rule": "13.1d"
+ },
+ {
+  "reel": "reel_sample",
+  "statement": "You can move leaves and sticks in a bunker.",
+  "verdict": "RULE",
+  "rule": "12.2a"
+ },
+ {
+  "reel": "reel_sample",
+  "statement": "Rangefinders are against the rules in a normal round.",
+  "verdict": "MYTH",
+  "rule": "4.3a"
+ },
+ {
+  "reel": "reel_001",
+  "statement": "You get 5 minutes to look for a lost ball.",
+  "verdict": "MYTH",
+  "rule": "18.2a"
+ },
+ {
+  "reel": "reel_001",
+  "statement": "Your shot hits your own golf bag. That's a penalty.",
+  "verdict": "MYTH",
+  "rule": "11.1a"
+ },
+ {
+  "reel": "reel_001",
+  "statement": "You drop from knee height, not shoulder height.",
+  "verdict": "RULE",
+  "rule": "14.3b"
+ },
+ {
+  "reel": "reel_002",
+  "statement": "You double-hit a chip. That counts as two strokes.",
+  "verdict": "MYTH",
+  "rule": "10.1a"
+ },
+ {
+  "reel": "reel_002",
+  "statement": "You can declare your ball unplayable in a bunker.",
+  "verdict": "RULE",
+  "rule": "19.1"
+ },
+ {
+  "reel": "reel_002",
+  "statement": "In a red penalty area you can always drop on the opposite side.",
+  "verdict": "MYTH",
+  "rule": "17.1d"
+ },
+ {
+  "reel": "reel_003",
+  "statement": "You can't fix spike marks on the green.",
+  "verdict": "MYTH",
+  "rule": "13.1c"
+ },
+ {
+  "reel": "reel_003",
+  "statement": "You bump your ball on the green with your putter. That's a penalty.",
+  "verdict": "MYTH",
+  "rule": "13.1d"
+ },
+ {
+  "reel": "reel_003",
+  "statement": "You can putt with the flagstick left in.",
+  "verdict": "RULE",
+  "rule": "13.2a"
+ },
+ {
+  "reel": "reel_004",
+  "statement": "You tee off in front of the markers. In stroke play it's just a do-over.",
+  "verdict": "MYTH",
+  "rule": "6.1b"
+ },
+ {
+  "reel": "reel_004",
+  "statement": "You can carry 15 clubs if one is a backup putter.",
+  "verdict": "MYTH",
+  "rule": "4.1b"
+ },
+ {
+  "reel": "reel_004",
+  "statement": "You have to say provisional before you hit a provisional ball.",
+  "verdict": "RULE",
+  "rule": "18.3"
+ },
+ {
+  "reel": "reel_005",
+  "statement": "Your putt hits your buddy's ball on the green. No penalty.",
+  "verdict": "MYTH",
+  "rule": "11.1a"
+ },
+ {
+  "reel": "reel_005",
+  "statement": "You get free relief from ground under repair.",
+  "verdict": "RULE",
+  "rule": "16.1"
+ },
+ {
+  "reel": "reel_005",
+  "statement": "Your ball plugs in the rough. You have to play it.",
+  "verdict": "MYTH",
+  "rule": "16.3"
+ },
+ {
+  "reel": "reel_006",
+  "statement": "Out of bounds? Drop where it went out and take one stroke.",
+  "verdict": "MYTH",
+  "rule": "18.2b"
+ },
+ {
+  "reel": "reel_006",
+  "statement": "You can press the grass down behind your ball with your club.",
+  "verdict": "MYTH",
+  "rule": "8.1"
+ },
+ {
+  "reel": "reel_006",
+  "statement": "Touching the sand right behind your ball in a bunker is a penalty.",
+  "verdict": "RULE",
+  "rule": "12.2b"
+ }
+]

@@ -19,9 +19,27 @@ Two Claude scheduled tasks run this (on Mike's Claude account, using its GitHub 
 | 20:00 | Facebook, Instagram | 2000_question.png | question_card |
 | 21:00 | Facebook Reel, Instagram Reel, YouTube Short | 2100_rule_or_myth_reel.mp4 | from reels_ready/ |
 
-Rule or myth reel (21:00, every day; moved from 19:00 on Dec 11 because the existing video schedule already posts at 10:00/12:00 and 19:00): take the first entry in `reels_ready/queue.json`, copy its file into the batch as `2100_rule_or_myth_reel.mp4` (row with `"template": null`, the entry's caption and `youtube_title`), then `git rm` that reel file and remove its entry from queue.json in the same commit. Reels are made in chat (the music license keeps the raw tracks out of this public repo). If the queue is empty, leave the 21:00 row out and tell Mike in the summary that the reel queue is empty. If 2 or fewer reels are left after this run, say so in the summary so more get made.
+Rule or myth reel (21:00, every day; moved from 19:00 on Dec 11 because the existing video schedule already posts at 10:00/12:00 and 19:00): take the first entry in `reels_ready/queue.json`, copy its file into the batch as `2100_rule_or_myth_reel.mp4` (row with `"template": null`, the entry's caption and `youtube_title`), then `git rm` that reel file and remove its entry from queue.json in the same commit. If the queue is empty, leave the 21:00 row out and say so in the summary. Then refill the queue (next section).
 
 Newsletter link as the first comment on 2 of the 5 posts (the tip and the deals): `Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter`
+
+## Making new reels (every evening run, after taking tomorrow's reel)
+
+Keep at least 5 reels in `reels_ready/queue.json`. If fewer than 5 are left, make new ones until there are 5 (usually 1 a night).
+
+1. Clone the private music repo next to this one: add_repo owner `claudecodeguy`, repo `morning-mully-private`, access `read`, then clone it. The tracks are in its `music/` folder. Never copy them into this repo (`tools/claude-content/.gitignore` blocks audio files; don't work around it).
+2. Pick 3 rules statements golfers commonly get wrong or argue about, at least one RULE and one MYTH, with a mix of situations (tee, fairway, bunker, green, penalty areas, lost ball, equipment). Check `reels/rules_used.json`: never reuse a statement or the same point of a rule that is already there.
+3. Verify each one on randa.org (the R&A Rules of Golf) or usga.org in this run, reading the actual rule page. If a page doesn't clearly confirm it, drop it and pick another. Skip anything that depends on a local rule unless the point is that it needs one.
+4. Write a spec like `reels/example_spec.json`:
+   - Statement: plain words, written the way a golfer would say it, 80 characters or fewer.
+   - Verdict: `RULE` (true) or `MYTH` (false).
+   - Explanation: one or two short sentences, 95 characters or fewer, ending with the rule number ("Rule 16.3.").
+   - `bgs`: 3 photos from `assets/photos` that fit each statement (prefer the `ai2_r_`, `ai2_rule_`, `ai_rule_` and `ai3_pov_` ones), no repeats within a reel and not the same 3 as the last reel.
+   - `music`: rotate `mully_lofi.mp3` (start 10), `mully_acoustic.mp3` (start 25) and `mully_funk.mp3` (start 55) so two reels in a row don't share a track.
+5. Render: `python3 reels/mm_reel.py SPEC.json reels_ready/reel_NNN.mp4 --music-dir ../../../morning-mully-private/music --stills` (NNN is one higher than the highest number ever used; check `rules_used.json` and the queue). It takes about a minute. The video must be 32.6 seconds with an audio stream (check with ffprobe).
+6. Open the 4 `_still` JPGs and check that no text overflows, is cut off or is hard to read. Fix the wording and render again if needed. Delete the stills before committing.
+7. Append the reel to `reels_ready/queue.json` with `file`, `caption` (VOICE.md rules; ask people to keep score and drop their number in the comments), `youtube_title` (under 70 characters, "Rule or Myth?" plus the topics) and `rules` (rule numbers and what was checked). Append the 3 statements to `reels/rules_used.json`.
+8. Commit the new mp4, queue.json and rules_used.json with the batch. Never commit the spec, stills or any audio.
 
 ## Rules for every post
 - Every fact, price, date and rule comes from a page read during that run. Prefer the original source (retailer's own page, USGA or R&A, the news outlet's article). If you can't verify something, leave it out. If a row can't be filled, drop it from the batch or leave it marked `ADDED ...` so it's skipped.

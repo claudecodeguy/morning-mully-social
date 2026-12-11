@@ -4292,6 +4292,30 @@
           },
           "scheduled_at": "2026-12-09T02:57:56.930272+00:00",
           "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Golf would be a much cheaper hobby if we were capable of admitting we're the problem.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_1A.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
         }
       },
       "sha256": "a6b7c26f3bb3b12b3ce2f0fd9c2f270176cced251f0073972cf79c8b1198177d",

@@ -4737,6 +4737,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B8385e22a5495d5ca90e1c69a",
+      "kind": "batch",
+      "batch_date": "2026-12-11",
+      "batch_file": "0900_news_card.png",
+      "due": {
+        "facebook": "2026-12-11T12:35:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Only 5 of the 161 players at Q-School will leave with a PGA Tour card. Could you handle four rounds with that much on the line?",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T12:35:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-11/0900_news_card.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

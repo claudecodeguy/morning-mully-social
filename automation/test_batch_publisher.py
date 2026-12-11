@@ -1,7 +1,7 @@
 import csv
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,6 +15,12 @@ class BatchPublisherTests(unittest.TestCase):
         self.root_patch = patch.object(batch.plan, "ROOT", self.root)
         self.root_patch.start()
         self.day = date(2026, 12, 10)
+        # Preview intentionally ignores old slots. Keep fixtures independent of
+        # the runner's date without weakening that production safeguard.
+        self.clock_patch = patch.object(batch, "datetime", wraps=datetime)
+        self.clock = self.clock_patch.start()
+        self.addCleanup(self.clock_patch.stop)
+        self.clock.now.return_value = datetime(2026, 12, 10, 6, 0, tzinfo=batch.TZ)
         self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
         self.batch_dir.mkdir(parents=True)
         (self.batch_dir / "tip.png").write_bytes(b"fixture image")
@@ -60,6 +66,39 @@ class BatchPublisherTests(unittest.TestCase):
     def test_duplicate_channel_in_row_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "same channel more than once"):
             batch.parse_platforms("Facebook, Facebook Reel")
+
+    def test_2100_rule_reel_maps_to_all_three_platforms(self):
+        self.day = date(2026, 12, 12)
+        self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
+        self.batch_dir.mkdir(parents=True)
+        name = "2100_rule_or_myth_reel.mp4"
+        (self.batch_dir / name).write_bytes(b"fixture video")
+        self.write_rows([{"time_et": "21:00",
+                          "platforms": "Facebook Reel, Instagram Reel, YouTube Short",
+                          "file": name, "caption": "Rule or myth?", "first_comment": ""}])
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(skipped, [])
+        self.assertEqual([item["channel"] for item in planned], ["Facebook", "Instagram", "YouTube"])
+        for item in planned:
+            self.assertEqual(item["file"], name)
+            self.assertEqual(item["payload"]["dueAt"], "2026-12-12T21:00:00-05:00")
+            due = datetime.fromisoformat(item["payload"]["dueAt"])
+            self.assertEqual(due.astimezone(timezone.utc).isoformat(), "2026-12-13T02:00:00+00:00")
+            self.assertTrue(item["payload"]["assets"][0]["video"]["url"].endswith(name))
+        self.assertEqual(planned[0]["payload"]["metadata"]["facebook"]["type"], "reel")
+        self.assertEqual(planned[1]["payload"]["metadata"]["instagram"]["type"], "reel")
+        self.assertEqual(planned[2]["payload"]["metadata"]["youtube"]["type"], "short")
+
+    def test_preview_keeps_recent_slots_but_skips_six_hour_old_slots(self):
+        self.write_rows([{"time_et": "07:00", "platforms": "Instagram", "file": "tip.png",
+                          "caption": "Ready caption", "first_comment": ""}])
+        self.clock.now.return_value = datetime(2026, 12, 10, 12, 59, tzinfo=batch.TZ)
+        planned, _ = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(len(planned), 1)
+        self.clock.now.return_value = datetime(2026, 12, 10, 13, 0, tzinfo=batch.TZ)
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(planned, [])
+        self.assertIn("passed more than 6 hours ago", skipped[0])
 
     def test_first_comment_on_youtube_is_rejected(self):
         rows, _ = batch.batch_rows(self.batch_dir, self.day)

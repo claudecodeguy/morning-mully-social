@@ -4683,7 +4683,8 @@
       "batch_date": "2026-12-11",
       "batch_file": "0700_quick_tip.png",
       "due": {
-        "facebook": "2026-12-11T11:34:00-05:00"
+        "facebook": "2026-12-11T11:34:00-05:00",
+        "instagram": "2026-12-11T11:35:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -4705,6 +4706,30 @@
             "metadata": {
               "facebook": {
                 "type": "post",
+                "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
+              }
+            }
+          }
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "20 years of golf and I still shoot around 90, so I'll take any 3-putt I can save. Try this on your next long one.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T11:35:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-11/0700_quick_tip.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true,
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }

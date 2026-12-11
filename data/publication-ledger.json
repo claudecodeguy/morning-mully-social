@@ -4864,6 +4864,40 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Baaa84291418c6cdb3a234e16",
+      "kind": "batch",
+      "batch_date": "2026-12-11",
+      "batch_file": "1600_golf_deals.png",
+      "due": {
+        "facebook": "2026-12-11T16:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "TaylorMade SpeedSoft at 2 dozen for $45 works out to $1.88 a ball, good through Jan 3. The Wilson buy 2, get 1 has no end date posted, so don't sit on it. Prices checked Dec 10.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T16:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-11/1600_golf_deals.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

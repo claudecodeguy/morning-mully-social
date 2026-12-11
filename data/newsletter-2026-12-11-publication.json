@@ -1,6 +1,55 @@
 {
   "issue_date": "2026-12-11",
-  "channels": {},
+  "channels": {
+    "instagram": {
+      "status": "pending",
+      "payload": {
+        "channelId": "6af61a2f62b70b94b00da2ab",
+        "mode": "customScheduled",
+        "schedulingType": "automatic",
+        "dueAt": "2026-12-11T16:30:00Z",
+        "text": "Rory is thinking about taking months off after the 2027 Ryder Cup. The guy earned it.\n\nKisner on the grind, Harrington on Tiger, a $54.99 Callaway jacket and Scheffler's ranking lead.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nWould you take months off if you were Rory?\n\n#golf #rorymcilroy #golfdeals #pgatour #golfhumor",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/b1773aac78f66b3910df2398b9b60aa9a4d358bc/assets/newsletters/carousel-2026-12-11-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/d883d38344434431bd097c4668ef7fb5abe619e9/assets/newsletters/carousel-2026-12-11-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/c8fa3a0e37eaed3acdf85fb06bbf81f7d753abe3/assets/newsletters/carousel-2026-12-11-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/fe86ca1291e4c8b185095e82d6c6921234a5bec2/assets/newsletters/carousel-2026-12-11-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/04c8f8fc9fff9dcee0e4aa2d20d40817183f0386/assets/newsletters/carousel-2026-12-11-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/108ae094830126b33416f961b44f02a1b976607c/assets/newsletters/carousel-2026-12-11-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "post",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    }
+  },
   "issue_url": "https://morningmully.beehiiv.com/p/rory-wants-a-break",
   "issue_title": "Rory wants a break",
   "carousel": {

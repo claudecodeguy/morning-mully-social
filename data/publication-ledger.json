@@ -4783,7 +4783,7 @@
       "channels": {
         "facebook": {
           "id": "6b1c1f41493a6639d480ac2c",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag your creek guy.",

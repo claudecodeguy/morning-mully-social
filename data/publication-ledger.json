@@ -4320,7 +4320,8 @@
           "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b1c62d6f0acc85bade2a169",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf would be a much cheaper hobby if we were capable of admitting we're the problem.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4340,7 +4341,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
         }
       },
       "sha256": "a6b7c26f3bb3b12b3ce2f0fd9c2f270176cced251f0073972cf79c8b1198177d",

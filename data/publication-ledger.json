@@ -4542,7 +4542,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b1c62fcb64bd9c0f1e6fa49",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A perfectly normal person until someone hands them a scorecard and a club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4563,7 +4564,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
         }
       },
       "sha256": "d5862f14500b8a95bd57314a086e635b422cce55fd1de7bb199dae0cae4c8801",

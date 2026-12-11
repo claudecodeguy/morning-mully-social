@@ -4812,7 +4812,8 @@
       "batch_date": "2026-12-11",
       "batch_file": "1300_settle_this.png",
       "due": {
-        "facebook": "2026-12-11T13:00:00-05:00"
+        "facebook": "2026-12-11T13:00:00-05:00",
+        "instagram": "2026-12-11T13:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -4834,6 +4835,29 @@
             "metadata": {
               "facebook": {
                 "type": "post"
+              }
+            }
+          }
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Casual round, and your first drive of the day finds the trees. Do you hit another one or play it?",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T13:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-11/1300_settle_this.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
               }
             }
           }

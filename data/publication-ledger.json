@@ -5021,6 +5021,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B9f1ea02112db516a2cf2f97e",
+      "kind": "batch",
+      "batch_date": "2026-12-11",
+      "batch_file": "2000_question.png",
+      "due": {
+        "facebook": "2026-12-11T20:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Mine's Pebble Beach or St Andrews. Augusta is impossible, but who doesn't want to play there.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-11T20:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-11/2000_question.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

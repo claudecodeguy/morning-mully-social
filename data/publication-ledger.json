@@ -4464,7 +4464,32 @@
         "instagram": "2026-12-15T00:00:00+00:00",
         "youtube": "2026-12-15T17:10:00+00:00"
       },
-      "channels": {},
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "The best part of golf is getting humbled and immediately booking another tee time.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-15T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch%206%20-%20Dec%209/Morning_Mully_1B.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
       "sha256": "1f932aef6f1c7fee902d0aa5a39a53c8a24103fdf57e0976ecf648d738b2307b",
       "content_test": false,
       "target_services": [

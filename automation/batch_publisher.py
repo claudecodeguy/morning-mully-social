@@ -54,6 +54,7 @@ def batch_rows(batch_dir, batch_date):
             raise ValueError("schedule.csv must include: " + ", ".join(sorted(FIELDS)))
         for line, raw in enumerate(reader, start=2):
             row = {key: (raw.get(key) or "") for key in FIELDS}
+            row["youtube_title"] = (raw.get("youtube_title") or "").strip()
             for key in ("time_et", "platforms", "file"):
                 row[key] = row[key].strip()
             if row["caption"].lstrip().startswith("ADDED"):
@@ -115,7 +116,10 @@ def payload(row, service, channel_id):
     asset = {"video": {"url": asset_url(row)}} if is_video else {"image": {"url": asset_url(row)}}
     platform = {"facebook": "Facebook" if service == "facebook" else "", "instagram": "Instagram"}.get(service)
     if service == "youtube":
-        metadata = {"youtube": {"type": "short", "title": row["caption"], "categoryId": "17",
+        title = row.get("youtube_title") or row["caption"]
+        if len(title) > 100:
+            raise ValueError("YouTube title exceeds 100 characters; supply a shorter youtube_title")
+        metadata = {"youtube": {"type": "short", "title": title, "categoryId": "17",
                                 "privacy": "public", "madeForKids": False, "notifySubscribers": True}}
         if row["first_comment"]:
             raise ValueError("Buffer first comments are supported for Facebook and Instagram, not YouTube Shorts")

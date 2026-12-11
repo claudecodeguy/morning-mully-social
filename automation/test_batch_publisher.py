@@ -39,7 +39,7 @@ class BatchPublisherTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def write_rows(self, rows):
-        fields = ["time_et", "platforms", "file", "caption", "first_comment"]
+        fields = ["time_et", "platforms", "file", "caption", "first_comment", "youtube_title"]
         with (self.batch_dir / "schedule.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
@@ -88,6 +88,28 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(planned[0]["payload"]["metadata"]["facebook"]["type"], "reel")
         self.assertEqual(planned[1]["payload"]["metadata"]["instagram"]["type"], "reel")
         self.assertEqual(planned[2]["payload"]["metadata"]["youtube"]["type"], "short")
+
+    def test_short_youtube_title_preserves_the_full_caption(self):
+        caption = "Rule or myth? " + "A detailed explanation for the video description. " * 4
+        self.write_rows([{"time_et": "21:00",
+                          "platforms": "Facebook Reel, Instagram Reel, YouTube Short",
+                          "file": "rule.mp4", "caption": caption,
+                          "first_comment": "", "youtube_title": "Rule or Myth? Golf rulings"}])
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(skipped, [])
+        self.assertEqual(len(planned), 3)
+        self.assertTrue(all(item["payload"]["text"] == caption for item in planned))
+        self.assertEqual(planned[2]["payload"]["metadata"]["youtube"]["title"], "Rule or Myth? Golf rulings")
+
+    def test_overlong_youtube_title_is_rejected_before_buffer_writes(self):
+        rows, _ = batch.batch_rows(self.batch_dir, self.day)
+        row = next(item for item in rows if item["file"] == "rule.mp4")
+        for explicit in (False, True):
+            with self.subTest(explicit=explicit):
+                row["caption"] = "Long description. " * 10 if not explicit else "Short description"
+                row["youtube_title"] = "x" * 101 if explicit else ""
+                with self.assertRaisesRegex(ValueError, "YouTube title exceeds 100"):
+                    batch.payload(row, "youtube", batch.publish.ALL_CHANNELS["youtube"])
 
     def test_preview_keeps_recent_slots_but_skips_six_hour_old_slots(self):
         self.write_rows([{"time_et": "07:00", "platforms": "Instagram", "file": "tip.png",

@@ -5636,6 +5636,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Bc92f7966d84472aa2eef6c2c",
+      "kind": "batch",
+      "batch_date": "2026-12-12",
+      "batch_file": "2100_rule_or_myth_reel.mp4",
+      "due": {
+        "facebook": "2026-12-12T21:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Rule or myth? Three more for your next round. Keep score and drop your number in the comments.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T21:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-12/2100_rule_or_myth_reel.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

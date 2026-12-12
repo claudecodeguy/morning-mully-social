@@ -5415,6 +5415,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Bc382d45c0bd0a5ae6803139a",
+      "kind": "batch",
+      "batch_date": "2026-12-12",
+      "batch_file": "1130_one_liner.png",
+      "due": {
+        "facebook": "2026-12-12T11:30:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Tag the buddy who blames the driver.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T11:30:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-12/1130_one_liner.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

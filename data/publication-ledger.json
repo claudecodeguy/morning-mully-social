@@ -5584,7 +5584,8 @@
       "batch_date": "2026-12-12",
       "batch_file": "2000_question.png",
       "due": {
-        "facebook": "2026-12-12T20:00:00-05:00"
+        "facebook": "2026-12-12T20:00:00-05:00",
+        "instagram": "2026-12-12T20:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -5606,6 +5607,29 @@
             "metadata": {
               "facebook": {
                 "type": "post"
+              }
+            }
+          }
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Mine's the 3 wood.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T20:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-12/2000_question.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
               }
             }
           }

@@ -5589,7 +5589,7 @@
       "channels": {
         "facebook": {
           "id": "6b1ca985bc9ba00e323f02df",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Mine's the 3 wood.",

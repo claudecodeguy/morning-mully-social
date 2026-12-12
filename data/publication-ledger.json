@@ -5361,7 +5361,8 @@
       "batch_date": "2026-12-12",
       "batch_file": "0700_quick_tip.png",
       "due": {
-        "facebook": "2026-12-12T07:00:00-05:00"
+        "facebook": "2026-12-12T07:00:00-05:00",
+        "instagram": "2026-12-12T07:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -5383,6 +5384,30 @@
             "metadata": {
               "facebook": {
                 "type": "post",
+                "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
+              }
+            }
+          }
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Most bunker trouble starts with trying to hit the ball. You're hitting the sand, and the sand moves the ball. Save this for your next round.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-12T07:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-12/0700_quick_tip.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true,
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }

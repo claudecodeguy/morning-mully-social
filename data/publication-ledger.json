@@ -5461,7 +5461,7 @@
       "channels": {
         "facebook": {
           "id": "6b1ca96eeb81417f37e3cc17",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I ride, but I keep telling myself I'll walk more. Which camp are you in?",

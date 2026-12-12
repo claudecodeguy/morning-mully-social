@@ -1,4 +1,7 @@
 {
+ "ai2_c1.jpg": [
+  "2026-12-12"
+ ],
  "ai2_r_nudge.jpg": [
   "2026-12-11"
  ],
@@ -7,6 +10,12 @@
  ],
  "ai2_rule_clubs.jpg": [
   "2026-12-11"
+ ],
+ "ai2_w4.jpg": [
+  "2026-12-12"
+ ],
+ "ai2_w5.jpg": [
+  "2026-12-12"
  ],
  "ai3_pov_drive.jpg": [
   "2026-12-11"
@@ -17,10 +26,19 @@
  "ai4_t_fairway.jpg": [
   "2026-12-10"
  ],
+ "ai4_t_tee.jpg": [
+  "2026-12-12"
+ ],
  "ai_caption.jpg": [
   "2026-12-11"
  ],
+ "ai_rank_cart.jpg": [
+  "2026-12-12"
+ ],
  "ai_wyr_drive.jpg": [
   "2026-12-11"
+ ],
+ "cartoons": [
+  "c001_new_driver_same_slice"
  ]
 }

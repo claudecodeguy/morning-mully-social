@@ -5648,7 +5648,7 @@
       "channels": {
         "facebook": {
           "id": "6b1ca991f30f22d7069df022",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? Three more for your next round. Keep score and drop your number in the comments.",

@@ -5735,7 +5735,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b1d3dfdf30f22d706c567d8",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Davis Riley won on the PGA Tour in 2024, and now he's at Q-School playing for one of five cards. With two rounds left, who are you pulling for?",

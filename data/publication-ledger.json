@@ -6129,7 +6129,7 @@
       "channels": {
         "facebook": {
           "id": "6b1df9864e5641fbcc953f7f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "You'll hit it shorter when it's cold, so plan for it. Save this for your next chilly round.",
@@ -6149,11 +6149,13 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T12:01:33.554Z",
+          "published_confirmed_at": "2026-12-13T13:55:12.457192+00:00"
         },
         "instagram": {
           "id": "6b1df98c4e5641fbcc954121",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "You'll hit it shorter when it's cold, so plan for it. Save this for your next chilly round.",
@@ -6174,7 +6176,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T12:04:32.323Z",
+          "published_confirmed_at": "2026-12-13T13:55:12.457210+00:00"
         }
       }
     },

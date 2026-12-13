@@ -6486,6 +6486,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Be5e5a999c4821e629b17ae1d",
+      "kind": "batch",
+      "batch_date": "2026-12-13",
+      "batch_file": "0900_news_card.png",
+      "due": {
+        "facebook": "2026-12-13T09:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Woad and Fitzpatrick played their last seven holes in 7 under in alternate shot. Who would you want as your alternate shot partner?",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-13T09:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-13/0900_news_card.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

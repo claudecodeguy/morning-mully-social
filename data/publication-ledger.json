@@ -5974,6 +5974,43 @@
           "published_confirmed_at": "2026-12-13T00:36:46.054392+00:00"
         }
       }
+    },
+    {
+      "post_id": "M012",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-13T14:00:00+00:00",
+        "facebook": "2026-12-13T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Math homework: subtraction by mulligan. The kids seem skeptical of my methodology.\n\nWhich 'adjustment' do you use when telling people your score?\n\n#GolfDad #GolfScore #GolfMemes #GolfHumor #WeekendGolfer",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-13T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M012.jpg",
+                  "metadata": {
+                    "altText": "Dad in a kitchen explains a golf-score calculation on a whiteboard to two skeptical children."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": true
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -5804,7 +5804,7 @@
       "channels": {
         "facebook": {
           "id": "6b1ca985bc9ba00e323f02df",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Mine's the 3 wood.",
@@ -5823,11 +5823,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T01:01:22.638Z",
+          "published_confirmed_at": "2026-12-13T02:55:47.733089+00:00"
         },
         "instagram": {
           "id": "6b1ca98beb81417f37e3d088",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Mine's the 3 wood.",
@@ -5847,7 +5849,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T01:01:51.456Z",
+          "published_confirmed_at": "2026-12-13T02:55:47.733108+00:00"
         }
       }
     },
@@ -5864,7 +5868,7 @@
       "channels": {
         "facebook": {
           "id": "6b1ca991f30f22d7069df022",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? Three more for your next round. Keep score and drop your number in the comments.",
@@ -5883,11 +5887,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T02:01:15.787Z",
+          "published_confirmed_at": "2026-12-13T02:55:47.733111+00:00"
         },
         "instagram": {
           "id": "6b1ca9976424bceeb2f01349",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Three more for your next round. Keep score and drop your number in the comments.",
@@ -5907,11 +5913,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T02:01:40.788Z",
+          "published_confirmed_at": "2026-12-13T02:55:47.733114+00:00"
         },
         "youtube": {
           "id": "6b1ca99cf30f22d7069df2f1",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Three more for your next round. Keep score and drop your number in the comments.",
@@ -5935,7 +5943,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T02:01:08.168Z",
+          "published_confirmed_at": "2026-12-13T02:55:47.733116+00:00"
         }
       }
     },

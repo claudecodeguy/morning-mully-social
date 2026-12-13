@@ -6076,6 +6076,31 @@
             }
           },
           "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Every foursome has a bomber, a putter, a guy who brings the beer, and me: just happy to be invited.\n\nWhich one are you, according to the group chat?\n\n#GolfBuddies #GolfMemes #GolfHumor #Foursome #WeekendGolfer",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T18:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M013.jpg",
+                  "metadata": {
+                    "altText": "Green four-quadrant golf-buddy chart categorizing a long hitter, putter, cheerleader and the narrator."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
         }
       },
       "content_test": true

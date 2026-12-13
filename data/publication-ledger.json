@@ -4329,7 +4329,7 @@
         },
         "instagram": {
           "id": "6b19c11d0fc1e806a4794f66",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Nobody roasts you quite like the friends who voluntarily spend four hours with you every Saturday.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4351,11 +4351,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-09T20:58:32.425379+00:00"
+          "scheduled_at": "2026-12-09T20:58:32.425379+00:00",
+          "published_at": "2026-12-13T17:11:40.801Z",
+          "published_confirmed_at": "2026-12-13T17:41:18.175664+00:00"
         },
         "facebook": {
           "id": "6b19c124b612582ec32171a0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Nobody roasts you quite like the friends who voluntarily spend four hours with you every Saturday.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4376,7 +4378,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-09T20:58:32.425379+00:00"
+          "scheduled_at": "2026-12-09T20:58:32.425379+00:00",
+          "published_at": "2026-12-13T15:04:28.609Z",
+          "published_confirmed_at": "2026-12-13T17:41:18.175683+00:00"
         }
       },
       "sha256": "88437f8e52495acdd05ec7676bb7f1c297a2610c2e3971ab9079a4c388b62b78",
@@ -5995,7 +5999,7 @@
       "channels": {
         "instagram": {
           "id": "6b1de8ca4e5641fbcc9134e3",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Math homework: subtraction by mulligan. The kids seem skeptical of my methodology.\n\nWhich 'adjustment' do you use when telling people your score?\n\n#GolfDad #GolfScore #GolfMemes #GolfHumor #WeekendGolfer",
@@ -6019,7 +6023,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00",
+          "published_at": "2026-12-13T14:02:54.266Z",
+          "published_confirmed_at": "2026-12-13T17:41:18.175723+00:00"
         },
         "facebook": {
           "id": "6b1de8d057640054284963f0",
@@ -6193,7 +6199,7 @@
       "channels": {
         "facebook": {
           "id": "6b1df992bee0e9daaeb2daf2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "This is why I skip the range. Feels like I use up all my best shots there.",
@@ -6212,7 +6218,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T16:30:37.096Z",
+          "published_confirmed_at": "2026-12-13T17:41:18.175731+00:00"
         }
       }
     },
@@ -6502,7 +6510,7 @@
       "channels": {
         "facebook": {
           "id": "6b1e8fadbee0e9daaedd0ec2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Woad and Fitzpatrick played their last seven holes in 7 under in alternate shot. Who would you want as your alternate shot partner?",
@@ -6521,7 +6529,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T14:00:18.334Z",
+          "published_confirmed_at": "2026-12-13T17:41:18.175745+00:00"
         }
       }
     }

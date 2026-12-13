@@ -4658,7 +4658,8 @@
           "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b1de8bebee0e9daaeae9424",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "The best part of golf is getting humbled and immediately booking another tee time.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4678,7 +4679,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
         }
       },
       "sha256": "1f932aef6f1c7fee902d0aa5a39a53c8a24103fdf57e0976ecf648d738b2307b",

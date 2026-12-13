@@ -2742,7 +2742,7 @@
       "due": {
         "instagram": "2026-12-06T18:00:00+00:00",
         "facebook": "2026-12-06T14:00:00+00:00",
-        "youtube": "2026-12-16T17:00:00+00:00"
+        "youtube": "2026-12-16T18:00:00+00:00"
       },
       "channels": {
         "facebook": {
@@ -2799,6 +2799,34 @@
           "scheduled_at": "2026-12-06T14:01:29.308394+00:00",
           "published_at": "2026-12-06T18:02:23.539Z",
           "published_confirmed_at": "2026-12-06T22:07:17.461742+00:00"
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "A golf rules question about Cost Strokes. What is your call?\n\nMore golf from Morning Mully. #Shorts\n\n#Golf #GolfHumor #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-16T18:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/rules/rules_05_cost_strokes.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Golf Rules: Cost Strokes #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
         }
       },
       "sha256": "4faec97ec3ab40aeddffee6dcbbaba02ed7dffeb0fc28f7cb1dc8c6a9ec75332",

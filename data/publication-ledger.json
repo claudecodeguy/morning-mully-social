@@ -6497,7 +6497,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b1e8fadbee0e9daaedd0ec2",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Woad and Fitzpatrick played their last seven holes in 7 under in alternate shot. Who would you want as your alternate shot partner?",

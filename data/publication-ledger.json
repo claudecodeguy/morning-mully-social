@@ -6050,7 +6050,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b1de8d62efac0defce8fdf4",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Every foursome has a bomber, a putter, a guy who brings the beer, and me: just happy to be invited.\n\nWhich one are you, according to the group chat?\n\n#GolfBuddies #GolfMemes #GolfHumor #Foursome #WeekendGolfer",
@@ -6073,7 +6074,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
         }
       },
       "content_test": true

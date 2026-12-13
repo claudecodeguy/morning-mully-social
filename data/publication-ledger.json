@@ -6260,6 +6260,40 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Bb96cffe18bbb203793c74f17",
+      "kind": "batch",
+      "batch_date": "2026-12-13",
+      "batch_file": "1600_golf_deals.png",
+      "due": {
+        "facebook": "2026-12-13T16:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Chrome Tour at 2 dozen for $100 is $2.08 a ball, which matters when you're still figuring out your driver after 20 years. Neither deal lists an end date. Prices checked Dec 12.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-13T16:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-13/1600_golf_deals.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

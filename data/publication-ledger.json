@@ -6012,7 +6012,8 @@
           "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b1de8d057640054284963f0",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Math homework: subtraction by mulligan. The kids seem skeptical of my methodology.\n\nWhich 'adjustment' do you use when telling people your score?\n\n#GolfDad #GolfScore #GolfMemes #GolfHumor #WeekendGolfer",
@@ -6034,7 +6035,8 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
         }
       },
       "content_test": true

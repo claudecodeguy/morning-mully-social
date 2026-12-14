@@ -6849,7 +6849,8 @@
       "batch_date": "2026-12-14",
       "batch_file": "2000_question.png",
       "due": {
-        "facebook": "2026-12-14T20:00:00-05:00"
+        "facebook": "2026-12-14T20:00:00-05:00",
+        "instagram": "2026-12-14T20:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -6871,6 +6872,29 @@
             "metadata": {
               "facebook": {
                 "type": "post"
+              }
+            }
+          }
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Be honest. Your playing partners might be reading.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T20:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-14/2000_question.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
               }
             }
           }

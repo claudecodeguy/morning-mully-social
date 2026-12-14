@@ -6853,7 +6853,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b1f4bd7cc218f1d97dde798",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Be honest. Your playing partners might be reading.",

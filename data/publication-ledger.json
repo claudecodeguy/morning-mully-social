@@ -6631,7 +6631,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4bae5764005428b2408b",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I'm still figuring out my driver after 20 years, so I'm starting with the part I can control. Save this for your next round.",

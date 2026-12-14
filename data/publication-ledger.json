@@ -6668,7 +6668,8 @@
           "scheduled_at": "2026-12-13T17:41:17.260061+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b207c0fcc963722843884c3",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Lost three of my own balls. Found one Pro V1 in the rough. Basically broke even.\n\nHow many found balls make a triple bogey worth it?\n\n#LostGolfBalls #ProV1 #GolfMemes #GolfHumor #GolfLife",
@@ -6690,7 +6691,8 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
         }
       },
       "content_test": false

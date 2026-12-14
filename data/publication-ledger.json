@@ -7045,6 +7045,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B74db2b9dbe7a45bae3418864",
+      "kind": "batch",
+      "batch_date": "2026-12-14",
+      "batch_file": "0900_news_card.png",
+      "due": {
+        "facebook": "2026-12-14T09:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Fitzpatrick and Woad made five birdies over their last six holes to win by two. What's the best stretch of holes you've ever put together?",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T09:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-14/0900_news_card.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

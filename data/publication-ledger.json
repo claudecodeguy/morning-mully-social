@@ -6655,7 +6655,8 @@
           }
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b1f4bb3409ff95798a516d3",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "I'm still figuring out my driver after 20 years, so I'm starting with the part I can control. Save this for your next round.",

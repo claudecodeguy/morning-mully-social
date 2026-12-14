@@ -6808,6 +6808,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B8be2a1e7f2a80b02bf91128e",
+      "kind": "batch",
+      "batch_date": "2026-12-14",
+      "batch_file": "1800_talk_of_golf.png",
+      "due": {
+        "facebook": "2026-12-14T18:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Greyson Sigg's PGA Tour card came down to a 12-footer. Gimme range is 3 to 4 feet, so he had to putt it like the rest of us.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T18:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-14/1800_talk_of_golf.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

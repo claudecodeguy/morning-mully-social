@@ -6734,7 +6734,8 @@
           "scheduled_at": "2026-12-13T17:41:17.260061+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b207c15de170f7913b8cd5a",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: 07A Still Away Heckler. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -6754,7 +6755,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
         }
       },
       "sha256": "9db9ea28ccd0423404ae39475ca7a088e5dc766b9791f56135437bad5083313d",

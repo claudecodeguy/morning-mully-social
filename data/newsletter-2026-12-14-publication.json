@@ -51,7 +51,7 @@
       "buffer_id": "6b2017723cf0e436772f7029"
     },
     "facebook": {
-      "status": "pending",
+      "status": "accepted",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -95,7 +95,8 @@
             "type": "post"
           }
         }
-      }
+      },
+      "buffer_id": "6b201778b8cec1aefa9dffa0"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-plus-scottie",

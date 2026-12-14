@@ -6877,7 +6877,8 @@
           }
         },
         "instagram": {
-          "status": "pending",
+          "id": "6b1f4bdc5f81751efe405ed8",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Be honest. Your playing partners might be reading.",

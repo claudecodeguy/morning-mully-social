@@ -6725,7 +6725,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b1f4bbfbee0e9daae161ff5",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, 150 out. Do you zap the flag or trust your eyes?",

@@ -6842,6 +6842,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B0696ba2b22b859c3d7b6cb6c",
+      "kind": "batch",
+      "batch_date": "2026-12-14",
+      "batch_file": "2000_question.png",
+      "due": {
+        "facebook": "2026-12-14T20:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Be honest. Your playing partners might be reading.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-14T20:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-14/2000_question.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

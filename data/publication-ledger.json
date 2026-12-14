@@ -6961,7 +6961,8 @@
           }
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b1f4bee5764005428b25000",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Tee boxes, club counts and provisionals. Keep score and drop your number in the comments.",

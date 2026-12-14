@@ -4436,7 +4436,7 @@
       "channels": {
         "youtube": {
           "id": "6b18c3ba9deff8d778dd8705",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf would be a much cheaper hobby if we were capable of admitting we're the problem.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4463,7 +4463,9 @@
             }
           },
           "scheduled_at": "2026-12-09T02:57:56.930272+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-14T17:09:27.680Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489674+00:00"
         },
         "instagram": {
           "id": "6b1c62cfa005c256b6112fad",
@@ -4572,7 +4574,7 @@
         },
         "instagram": {
           "id": "6b1c62dd8f298016c660b4a9",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Every round starts with optimism and ends with a lengthy list of excuses.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4594,11 +4596,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-14T17:13:21.855Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489693+00:00"
         },
         "facebook": {
           "id": "6b1c62e52db604a508a070e1",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Every round starts with optimism and ends with a lengthy list of excuses.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4619,7 +4623,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-14T15:05:48.232Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489696+00:00"
         }
       },
       "sha256": "e3b8fd9c510f7ddcd8064e9a5d99548c484fae76a2b299d1ad05a58b322dcb13",
@@ -6105,7 +6111,7 @@
       "channels": {
         "instagram": {
           "id": "6b1de8d62efac0defce8fdf4",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Every foursome has a bomber, a putter, a guy who brings the beer, and me: just happy to be invited.\n\nWhich one are you, according to the group chat?\n\n#GolfBuddies #GolfMemes #GolfHumor #Foursome #WeekendGolfer",
@@ -6129,11 +6135,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00",
+          "published_at": "2026-12-14T14:05:42.504Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489723+00:00"
         },
         "facebook": {
           "id": "6b1de8dccc218f1d977614cc",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Every foursome has a bomber, a putter, a guy who brings the beer, and me: just happy to be invited.\n\nWhich one are you, according to the group chat?\n\n#GolfBuddies #GolfMemes #GolfHumor #Foursome #WeekendGolfer",
@@ -6156,7 +6164,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00",
+          "published_at": "2026-12-14T18:05:20.548Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489725+00:00"
         }
       },
       "content_test": true
@@ -6688,7 +6698,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4bae5764005428b2408b",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I'm still figuring out my driver after 20 years, so I'm starting with the part I can control. Save this for your next round.",
@@ -6708,11 +6718,13 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T12:02:14.940Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489737+00:00"
         },
         "instagram": {
           "id": "6b1f4bb3409ff95798a516d3",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "I'm still figuring out my driver after 20 years, so I'm starting with the part I can control. Save this for your next round.",
@@ -6733,7 +6745,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T12:02:53.576Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489739+00:00"
         }
       }
     },
@@ -6748,7 +6762,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4bb95f81751efe405a44",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "My most-used word on the course starts with F, and it isn't fore.",
@@ -6767,7 +6781,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T16:31:32.148Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489742+00:00"
         }
       }
     },
@@ -6783,7 +6799,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4bbfbee0e9daae161ff5",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, 150 out. Do you zap the flag or trust your eyes?",
@@ -6802,11 +6818,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T18:03:49.492Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489745+00:00"
         },
         "instagram": {
           "id": "6b1f4bc55f81751efe405b3f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Casual round, 150 out. Do you zap the flag or trust your eyes?",
@@ -6826,7 +6844,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T18:05:50.533Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489746+00:00"
         }
       }
     },
@@ -6841,7 +6861,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4bcacc218f1d97dde58d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Snell's 5 dozen haul works out to $1.25 a ball. I mostly play new balls, so 60 at a time sounds about right. Prices checked Dec 13.",
@@ -6861,7 +6881,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T21:02:53.577Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489749+00:00"
         }
       }
     },
@@ -6876,7 +6898,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4bd14e5641fbccf8ef18",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Greyson Sigg's PGA Tour card came down to a 12-footer. Gimme range is 3 to 4 feet, so he had to putt it like the rest of us.",
@@ -6895,7 +6917,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T23:02:08.522Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489752+00:00"
         }
       }
     },
@@ -7057,7 +7081,7 @@
       "channels": {
         "facebook": {
           "id": "6b1fe112fd4892d1f790c2a2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Fitzpatrick and Woad made five birdies over their last six holes to win by two. What's the best stretch of holes you've ever put together?",
@@ -7076,7 +7100,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T14:00:42.581Z",
+          "published_confirmed_at": "2026-12-14T23:30:12.489758+00:00"
         }
       }
     }

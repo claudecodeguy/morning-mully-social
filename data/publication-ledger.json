@@ -6666,6 +6666,31 @@
             }
           },
           "scheduled_at": "2026-12-13T17:41:17.260061+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Lost three of my own balls. Found one Pro V1 in the rough. Basically broke even.\n\nHow many found balls make a triple bogey worth it?\n\n#LostGolfBalls #ProV1 #GolfMemes #GolfHumor #GolfLife",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-15T18:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M014.jpg",
+                  "metadata": {
+                    "altText": "Golfer celebrates enthusiastically after finding a premium ball, despite losing several of his own."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
         }
       },
       "content_test": false

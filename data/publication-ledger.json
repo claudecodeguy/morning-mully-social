@@ -7197,7 +7197,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b207c1bac21d036a8c5fbfc",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Technically I was only two over. There was absolutely no need to specify which nine.\n\nWhat's your most selective golf statistic?\n\n#GolfWife #GolfMarriage #GolfMemes #GolfHumor #GolfLife",
@@ -7220,7 +7221,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
         }
       },
       "content_test": true

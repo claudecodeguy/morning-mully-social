@@ -52,7 +52,7 @@
       "sent_at": "2026-12-14T23:32:15.475919+00:00"
     },
     "facebook": {
-      "status": "scheduled",
+      "status": "sent",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -97,7 +97,8 @@
           }
         }
       },
-      "buffer_id": "6b201778b8cec1aefa9dffa0"
+      "buffer_id": "6b201778b8cec1aefa9dffa0",
+      "sent_at": "2026-12-14T23:32:17.101504+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-plus-scottie",

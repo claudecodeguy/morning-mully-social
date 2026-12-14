@@ -2,7 +2,7 @@
   "issue_date": "2026-12-14",
   "channels": {
     "instagram": {
-      "status": "scheduled",
+      "status": "sent",
       "payload": {
         "channelId": "6af61a2f62b70b94b00da2ab",
         "mode": "customScheduled",
@@ -48,7 +48,8 @@
           }
         }
       },
-      "buffer_id": "6b2017723cf0e436772f7029"
+      "buffer_id": "6b2017723cf0e436772f7029",
+      "sent_at": "2026-12-14T23:32:15.475919+00:00"
     },
     "facebook": {
       "status": "scheduled",

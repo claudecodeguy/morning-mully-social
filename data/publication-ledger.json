@@ -4298,7 +4298,7 @@
       "channels": {
         "youtube": {
           "id": "6b183af56ed1baa70c6b0427",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Nobody roasts you quite like the friends who voluntarily spend four hours with you every Saturday.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4325,7 +4325,9 @@
             }
           },
           "scheduled_at": "2026-12-08T17:14:24.119891+00:00",
-          "manual_reordered_at": "2026-12-09T17:47:00+00:00"
+          "manual_reordered_at": "2026-12-09T17:47:00+00:00",
+          "published_at": "2026-12-14T00:03:02.027Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443648+00:00"
         },
         "instagram": {
           "id": "6b19c11d0fc1e806a4794f66",
@@ -4435,7 +4437,7 @@
         },
         "instagram": {
           "id": "6b1c62cfa005c256b6112fad",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf would be a much cheaper hobby if we were capable of admitting we're the problem.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4457,11 +4459,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-14T00:04:02.938Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443667+00:00"
         },
         "facebook": {
           "id": "6b1c62d6f0acc85bade2a169",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf would be a much cheaper hobby if we were capable of admitting we're the problem.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4482,7 +4486,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-14T00:02:09.562Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443670+00:00"
         }
       },
       "sha256": "a6b7c26f3bb3b12b3ce2f0fd9c2f270176cced251f0073972cf79c8b1198177d",
@@ -6029,7 +6035,7 @@
         },
         "facebook": {
           "id": "6b1de8d057640054284963f0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Math homework: subtraction by mulligan. The kids seem skeptical of my methodology.\n\nWhich 'adjustment' do you use when telling people your score?\n\n#GolfDad #GolfScore #GolfMemes #GolfHumor #WeekendGolfer",
@@ -6052,7 +6058,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00",
+          "published_at": "2026-12-13T18:02:35.362Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443694+00:00"
         }
       },
       "content_test": true
@@ -6236,7 +6244,7 @@
       "channels": {
         "facebook": {
           "id": "6b1df99957640054284d8d58",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "December fairways are rough on everybody. Casual round with your group, do you play it down or bump it onto a good lie?",
@@ -6255,11 +6263,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T18:02:35.201Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443701+00:00"
         },
         "instagram": {
           "id": "6b1df9a074fb133409265823",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "December fairways are rough on everybody. Casual round with your group, do you play it down or bump it onto a good lie?",
@@ -6279,7 +6289,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T18:04:01.081Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443703+00:00"
         }
       }
     },
@@ -6294,7 +6306,7 @@
       "channels": {
         "facebook": {
           "id": "6b1df9a52efac0defced694b",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Chrome Tour at 2 dozen for $100 is $2.08 a ball, which matters when you're still figuring out your driver after 20 years. Neither deal lists an end date. Prices checked Dec 12.",
@@ -6314,7 +6326,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T21:01:13.953Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443705+00:00"
         }
       }
     },
@@ -6329,7 +6343,7 @@
       "channels": {
         "facebook": {
           "id": "6b1df9acbee0e9daaeb2e688",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I always thought LIV was a ticking time bomb. Turns out the bomb comes with a claims deadline.",
@@ -6348,7 +6362,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-13T23:01:09.206Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443708+00:00"
         }
       }
     },
@@ -6364,7 +6380,7 @@
       "channels": {
         "facebook": {
           "id": "6b1df9b2cc218f1d977a4257",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "One pick each. Defend it in the comments.",
@@ -6383,11 +6399,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T01:01:21.149Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443710+00:00"
         },
         "instagram": {
           "id": "6b1df9b82efac0defced75b0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "One pick each. Defend it in the comments.",
@@ -6407,7 +6425,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T01:02:23.062Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443711+00:00"
         }
       }
     },
@@ -6424,7 +6444,7 @@
       "channels": {
         "facebook": {
           "id": "6b1df9bf4e5641fbcc954f68",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? Three green rulings for your next round. Keep score and drop your number in the comments.",
@@ -6443,11 +6463,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T02:01:26.758Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443713+00:00"
         },
         "instagram": {
           "id": "6b1df9c54e5641fbcc955222",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Three green rulings for your next round. Keep score and drop your number in the comments.",
@@ -6467,11 +6489,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T02:04:06.129Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443715+00:00"
         },
         "youtube": {
           "id": "6b1df9cdbee0e9daaeb2eaab",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Three green rulings for your next round. Keep score and drop your number in the comments.",
@@ -6495,7 +6519,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-14T02:01:21.553Z",
+          "published_confirmed_at": "2026-12-14T05:22:07.443717+00:00"
         }
       }
     },

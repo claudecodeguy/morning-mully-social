@@ -7223,6 +7223,31 @@
             }
           },
           "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Technically I was only two over. There was absolutely no need to specify which nine.\n\nWhat's your most selective golf statistic?\n\n#GolfWife #GolfMarriage #GolfMemes #GolfHumor #GolfLife",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-16T18:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M015.jpg",
+                  "metadata": {
+                    "altText": "Phone chat with a spouse where a golfer claims to be two over while ignoring the front-nine score."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
         }
       },
       "content_test": true

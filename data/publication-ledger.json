@@ -7584,6 +7584,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B7646502806f0493b76622ebc",
+      "kind": "batch",
+      "batch_date": "2026-12-15",
+      "batch_file": "1800_talk_of_golf.png",
+      "due": {
+        "facebook": "2026-12-15T18:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Gary Player is teeing it up at 91. 20 years of golf and I still shoot around 90, so he and I are basically even.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-15T18:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-15/1800_talk_of_golf.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -7857,6 +7857,43 @@
           "published_confirmed_at": "2026-12-15T17:07:58.086435+00:00"
         }
       }
+    },
+    {
+      "post_id": "M016",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-17T14:00:00+00:00",
+        "facebook": "2026-12-17T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Recovery time: three days. Regrets: absolutely zero. Bank balance: let's not discuss it.\n\nWhat's your real recovery time after a golf trip?\n\n#GolfTrip #GolfBuddies #GolfMemes #GolfHumor #WeekendGolfer",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-17T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M016.jpg",
+                  "metadata": {
+                    "altText": "Exhausted man lies in bed with a checklist of golf-trip consequences and zero regrets."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": true
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

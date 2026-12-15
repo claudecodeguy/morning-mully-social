@@ -7395,6 +7395,40 @@
         "youtube"
       ],
       "schedule_day": "2026-12-16"
+    },
+    {
+      "post_id": "B01fa3a190514c6bf38c6efc0",
+      "kind": "batch",
+      "batch_date": "2026-12-15",
+      "batch_file": "0700_quick_tip.png",
+      "due": {
+        "facebook": "2026-12-15T07:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "My 3 wood is the club I'd throw in a lake, so this one is for me as much as you. Save this for your next round.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-15T07:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-15/0700_quick_tip.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -7896,6 +7896,44 @@
         }
       },
       "content_test": true
+    },
+    {
+      "post_id": "V120",
+      "kind": "video",
+      "slot": 1,
+      "due": {
+        "instagram": "2026-12-17T17:00:00+00:00",
+        "facebook": "2026-12-17T15:00:00+00:00",
+        "youtube": "2026-12-17T17:00:00+00:00"
+      },
+      "channels": {},
+      "sha256": "1e7fceda1e759ca937ca01dbada1432e53a56ecb566333cf56694e9207a0ae8d",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-17"
+    },
+    {
+      "post_id": "V111",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-18T00:00:00+00:00",
+        "facebook": "2026-12-18T00:00:00+00:00",
+        "youtube": "2026-12-18T00:00:00+00:00"
+      },
+      "channels": {},
+      "sha256": "75ae0a018c9ef856ef6514ff48e6933cbbe466f40f360a4bade5f3ff32a91e82",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-17"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -4574,7 +4574,7 @@
       "channels": {
         "youtube": {
           "id": "6b19c12d0fc1e806a4795079",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Every round starts with optimism and ends with a lengthy list of excuses.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4600,7 +4600,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-09T20:58:32.425379+00:00"
+          "scheduled_at": "2026-12-09T20:58:32.425379+00:00",
+          "published_at": "2026-12-15T00:10:07.573Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296652+00:00"
         },
         "instagram": {
           "id": "6b1c62dd8f298016c660b4a9",
@@ -4679,7 +4681,7 @@
       "channels": {
         "instagram": {
           "id": "6b1c62eca005c256b6113050",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "The best part of golf is getting humbled and immediately booking another tee time.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4701,7 +4703,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-15T00:06:46.271Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296672+00:00"
         },
         "youtube": {
           "id": "6b1c62f4a005c256b6113069",
@@ -4735,7 +4739,7 @@
         },
         "facebook": {
           "id": "6b1de8bebee0e9daaeae9424",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "The best part of golf is getting humbled and immediately booking another tee time.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4756,7 +4760,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00",
+          "published_at": "2026-12-15T00:02:43.236Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296675+00:00"
         }
       },
       "sha256": "1f932aef6f1c7fee902d0aa5a39a53c8a24103fdf57e0976ecf648d738b2307b",
@@ -7017,7 +7023,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4bd7cc218f1d97dde798",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Be honest. Your playing partners might be reading.",
@@ -7036,11 +7042,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T01:02:01.151Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296718+00:00"
         },
         "instagram": {
           "id": "6b1f4bdc5f81751efe405ed8",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Be honest. Your playing partners might be reading.",
@@ -7060,7 +7068,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T01:04:04.809Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296720+00:00"
         }
       }
     },
@@ -7077,7 +7087,7 @@
       "channels": {
         "facebook": {
           "id": "6b1f4be2409ff95798a521fd",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? Tee boxes, club counts and provisionals. Keep score and drop your number in the comments.",
@@ -7096,11 +7106,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T02:01:34.939Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296722+00:00"
         },
         "instagram": {
           "id": "6b1f4be8bee0e9daae162436",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Tee boxes, club counts and provisionals. Keep score and drop your number in the comments.",
@@ -7120,11 +7132,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T02:02:34.165Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296724+00:00"
         },
         "youtube": {
           "id": "6b1f4bee5764005428b25000",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Tee boxes, club counts and provisionals. Keep score and drop your number in the comments.",
@@ -7148,7 +7162,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T02:01:21.380Z",
+          "published_confirmed_at": "2026-12-15T05:07:26.296726+00:00"
         }
       }
     },

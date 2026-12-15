@@ -7490,6 +7490,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B1ca2572c7fce7b4d914c172e",
+      "kind": "batch",
+      "batch_date": "2026-12-15",
+      "batch_file": "1300_settle_this.png",
+      "due": {
+        "facebook": "2026-12-15T13:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Casual round, your group is watching, and you miss it completely. Does that one go on the card?",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-15T13:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-15/1300_settle_this.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

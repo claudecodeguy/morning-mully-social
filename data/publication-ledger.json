@@ -7467,7 +7467,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b209db88f61f5c2da46a4a8",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who is always hitting it pretty good.",

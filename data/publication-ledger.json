@@ -4816,7 +4816,7 @@
       "channels": {
         "instagram": {
           "id": "6b1c62fcb64bd9c0f1e6fa49",
-          "status": "scheduled",
+          "status": "sending",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A perfectly normal person until someone hands them a scorecard and a club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4872,7 +4872,7 @@
         },
         "facebook": {
           "id": "6b1de8c4cc218f1d97760b7c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A perfectly normal person until someone hands them a scorecard and a club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4893,7 +4893,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00",
+          "published_at": "2026-12-15T15:05:52.772Z",
+          "published_confirmed_at": "2026-12-15T17:07:58.086336+00:00"
         }
       },
       "sha256": "d5862f14500b8a95bd57314a086e635b422cce55fd1de7bb199dae0cae4c8801",
@@ -6677,7 +6679,7 @@
       "channels": {
         "instagram": {
           "id": "6b1ed8c5a50980c69c64813f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Lost three of my own balls. Found one Pro V1 in the rough. Basically broke even.\n\nHow many found balls make a triple bogey worth it?\n\n#LostGolfBalls #ProV1 #GolfMemes #GolfHumor #GolfLife",
@@ -6701,7 +6703,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T17:41:17.260061+00:00"
+          "scheduled_at": "2026-12-13T17:41:17.260061+00:00",
+          "published_at": "2026-12-15T14:07:58.670Z",
+          "published_confirmed_at": "2026-12-15T17:07:58.086399+00:00"
         },
         "facebook": {
           "id": "6b207c0fcc963722843884c3",
@@ -7454,7 +7458,7 @@
       "channels": {
         "facebook": {
           "id": "6b209dacac21d036a8cefff5",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "My 3 wood is the club I'd throw in a lake, so this one is for me as much as you. Save this for your next round.",
@@ -7474,11 +7478,13 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T12:02:21.476Z",
+          "published_confirmed_at": "2026-12-15T17:07:58.086421+00:00"
         },
         "instagram": {
           "id": "6b209db248a3319c550ee035",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "My 3 wood is the club I'd throw in a lake, so this one is for me as much as you. Save this for your next round.",
@@ -7499,7 +7505,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T12:03:36.366Z",
+          "published_confirmed_at": "2026-12-15T17:07:58.086424+00:00"
         }
       }
     },
@@ -7514,7 +7522,7 @@
       "channels": {
         "facebook": {
           "id": "6b209db88f61f5c2da46a4a8",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who is always hitting it pretty good.",
@@ -7533,7 +7541,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T16:31:31.657Z",
+          "published_confirmed_at": "2026-12-15T17:07:58.086426+00:00"
         }
       }
     },
@@ -7823,7 +7833,7 @@
       "channels": {
         "facebook": {
           "id": "6b2132d82de750ba086e91ed",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Augusta is impossible for me, but who doesn't want to play there. Rickie Fowler is two spots short and has until spring to fix it. Do you think he gets in?",
@@ -7842,7 +7852,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T14:00:56.696Z",
+          "published_confirmed_at": "2026-12-15T17:07:58.086435+00:00"
         }
       }
     }

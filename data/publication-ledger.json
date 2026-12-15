@@ -7502,7 +7502,7 @@
       "channels": {
         "facebook": {
           "id": "6b209dbf8f61f5c2da46a532",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, your group is watching, and you miss it completely. Does that one go on the card?",

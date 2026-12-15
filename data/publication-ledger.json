@@ -7867,7 +7867,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b2173f6f6b8e583fcc24fe2",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Recovery time: three days. Regrets: absolutely zero. Bank balance: let's not discuss it.\n\nWhat's your real recovery time after a golf trip?\n\n#GolfTrip #GolfBuddies #GolfMemes #GolfHumor #WeekendGolfer",
@@ -7890,7 +7891,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-15T17:07:56.472193+00:00"
         }
       },
       "content_test": true

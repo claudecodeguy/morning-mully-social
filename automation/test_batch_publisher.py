@@ -122,12 +122,16 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(planned, [])
         self.assertIn("passed more than 6 hours ago", skipped[0])
 
-    def test_first_comment_on_youtube_is_rejected(self):
+    def test_first_comment_is_kept_on_facebook_instagram_and_skipped_on_youtube(self):
         rows, _ = batch.batch_rows(self.batch_dir, self.day)
         row = next(x for x in rows if x["file"] == "rule.mp4")
         row["first_comment"] = "comment"
-        with self.assertRaisesRegex(ValueError, "not YouTube Shorts"):
-            batch.payload(row, "youtube", batch.publish.ALL_CHANNELS["youtube"])
+        for service, channel in row["services"]:
+            body = batch.payload(row, service, channel)
+            if service == "youtube":
+                self.assertNotIn("firstComment", body["metadata"][service])
+            else:
+                self.assertEqual(body["metadata"][service]["firstComment"], "comment")
 
     def test_missing_schedule_fails_without_buffer_access(self):
         (self.batch_dir / "schedule.csv").unlink()
@@ -170,6 +174,59 @@ class BatchPublisherTests(unittest.TestCase):
         with patch.object(batch.clock, "monotonic", side_effect=[0, 1]), patch.object(batch.clock, "sleep"):
             self.assertFalse(batch.wait_for_media("https://pages.test/image.png", timeout=0, interval=1,
                                                   opener=lambda *a, **k: (_ for _ in ()).throw(OSError())))
+
+
+    def test_video_first_day_and_news_placeholder(self):
+        self.day = date(2026, 12, 17)
+        self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
+        self.batch_dir.mkdir(parents=True)
+        rows = []
+        for slot in ("07:00", "09:00", "11:30", "16:00", "18:00", "21:00"):
+            name = slot.replace(":", "") + "_news.mp4"
+            (self.batch_dir / name).write_bytes(name.encode())
+            rows.append(dict(time_et=slot, platforms="Facebook Reel, Instagram Reel, YouTube Short",
+                             file=name, caption="ADDED news" if slot == "09:00" else "Video " + slot,
+                             first_comment="Newsletter link", youtube_title="Golf " + slot))
+        for slot in ("13:00", "20:00"):
+            name = slot.replace(":", "") + ".png"
+            (self.batch_dir / name).write_bytes(name.encode())
+            rows.append(dict(time_et=slot, platforms="Facebook", file=name, caption="Image " + slot,
+                             first_comment="", youtube_title=""))
+        self.write_rows(rows)
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(len(planned), 17)
+        self.assertIn("ADDED placeholder", skipped[0])
+        rows[1]["caption"] = "Fresh morning news"
+        self.write_rows(rows)
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(skipped, [])
+        self.assertEqual(len(planned), 20)
+        for row in rows:
+            posts = [p for p in planned if p["file"] == row["file"]]
+            self.assertEqual(len(posts), 1 if row["platforms"] == "Facebook" else 3)
+            self.assertTrue(all(p["payload"]["dueAt"] == "2026-12-17T" + row["time_et"] + ":00-05:00" for p in posts))
+
+    def test_live_publish_does_not_create_before_pages_is_ready(self):
+        from unittest.mock import MagicMock
+        rows, _ = batch.batch_rows(self.batch_dir, self.day)
+        row = rows[1]
+        body = batch.payload(row, "youtube", batch.publish.ALL_CHANNELS["youtube"])
+        item = dict(batch_id=row["batch_id"], time_et="2026-12-10 19:00", file=row["file"],
+                    channel="YouTube", payload=body)
+        ledger = MagicMock()
+        ledger.data = {"entries": []}
+        api = MagicMock()
+        api.posts.return_value = []
+        with patch.dict(batch.os.environ, PUBLISHING_ENABLED="true", GITHUB_REF="refs/heads/main"), \
+             patch.object(batch.publish, "Buffer", return_value=api), \
+             patch.object(batch.publish, "Ledger", return_value=ledger), \
+             patch.object(batch.publish, "validate_state"), \
+             patch.object(batch, "wait_for_media", return_value=False) as wait:
+            log = batch.live_publish([item])
+        wait.assert_called_once_with(body["assets"][0]["video"]["url"])
+        api.create.assert_not_called()
+        self.assertIn("Pages media not ready", log[0])
+        self.assertEqual(ledger.data["entries"][0]["channels"]["youtube"]["status"], "pending")
 
 
 if __name__ == "__main__":

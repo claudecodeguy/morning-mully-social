@@ -34,9 +34,13 @@ class SchedulerTests(unittest.TestCase):
 
     def test_dated_source_is_not_an_independent_fact_check(self):
         row = next(x for x in plan.rows("statistics.csv") if x["post_id"] == "S001")
+        row.update(fact_check_status='', fact_check_date='', fact_check_note='',
+                   fact_check_content_sha256='')
         self.assertFalse(plan.statistic_is_source_checked(row))
         row.update(fact_check_status="VERIFIED", fact_check_date="2026-11-29",
                    fact_check_note="Claim matched against the cited official championship record.")
+        self.assertFalse(plan.statistic_is_source_checked(row))
+        row['fact_check_content_sha256'] = plan.statistic_content_sha256(row)
         self.assertTrue(plan.statistic_is_source_checked(row))
 
     def test_old_newsletter_not_reused(self):

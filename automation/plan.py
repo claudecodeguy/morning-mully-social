@@ -2,6 +2,7 @@
 """Morning Mully read-only schedule preview. Never calls Buffer or publishes."""
 import argparse
 import csv
+import hashlib
 import json
 import sys
 import urllib.request
@@ -22,6 +23,22 @@ def rows(filename):
         return sorted(list(csv.DictReader(f)), key=lambda row: row["post_id"])
 
 
+def statistic_content_sha256(row):
+    """Bind a review to the exact graphic, copy, and cited source (not queue state)."""
+    fields = ('post_id', 'image_path', 'title', 'instagram_caption',
+              'facebook_caption', 'hashtags', 'alt_text', 'source_name', 'source_url')
+    content = {key: row.get(key, '') for key in fields}
+    try:
+        path = Path(row['image_path'])
+        if path.is_absolute() or '..' in path.parts:
+            return ''
+        content['image_sha256'] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+    except (KeyError, OSError, ValueError):
+        return ''
+    return hashlib.sha256(json.dumps(content, ensure_ascii=False, sort_keys=True,
+                                    separators=(',', ':')).encode('utf-8')).hexdigest()
+
+
 def statistic_is_source_checked(row):
     """Require an explicit current fact-check against an authoritative HTTPS source."""
     if row.get("content_type") != "stat":
@@ -30,16 +47,18 @@ def statistic_is_source_checked(row):
     fact_status = row.get("fact_check_status", "").strip().upper()
     try:
         parsed = urlparse(source)
-        checked = date.fromisoformat(row.get("fact_check_date", "")[:10])
+        checked = date.fromisoformat(row.get("fact_check_date", ""))
     except (ValueError, TypeError):
         return False
     trusted = ("pgatour.com", "lpga.com", "masters.com", "rydercup.com",
                "usga.org", "theopen.com", "randa.org", "golfcanada.ca",
                "europeantour.com", "champions-tour.com", "golfchannel.com",
-               "usopen.com", "pgachampionship.com", "tigerwoods.com", "pgatourhq.com")
+               "usopen.com", "pgachampionship.com", "tigerwoods.com", "pgatourhq.com", "owgr.com")
     host = (parsed.hostname or "").lower()
     return (fact_status == "VERIFIED" and bool(row.get("fact_check_note", "").strip())
             and parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in trusted)
+            and bool(row.get('fact_check_content_sha256'))
+            and row['fact_check_content_sha256'] == statistic_content_sha256(row)
             and checked <= datetime.now(ZoneInfo(CONFIG["timezone"])).date())
 
 

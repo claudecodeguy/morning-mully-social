@@ -8338,6 +8338,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B5ac908935e949d1a1674d2e9",
+      "kind": "batch",
+      "batch_date": "2026-12-16",
+      "batch_file": "1800_talk_of_golf.png",
+      "due": {
+        "facebook": "2026-12-16T18:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "His worst round of the year was an 81. I shoot in the late 80s and early 90s, so I'd frame that one.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-16T18:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-16/1800_talk_of_golf.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -7464,7 +7464,7 @@
       "due": {
         "instagram": "2026-12-17T00:00:00+00:00",
         "facebook": "2026-12-17T00:00:00+00:00",
-        "youtube": "2026-12-17T00:00:00+00:00"
+        "youtube": "2026-12-22T01:00:00+00:00"
       },
       "channels": {
         "instagram": {
@@ -7517,6 +7517,34 @@
             }
           },
           "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "There are two unforgivable things in golf: slow play and interrupting a perfectly good backswing with a beer.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-22T01:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/MM_B4_12_Beer_In_Backswing.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "There are two unforgivable things in golf: slow play and interrupting a perfectly goo #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            }
+          }
         }
       },
       "sha256": "2b3030bc8efb2888e79e7ebccb58499c6a6bf36c29f441737f77a51e13ce6a43",

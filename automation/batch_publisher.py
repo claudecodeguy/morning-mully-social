@@ -121,8 +121,7 @@ def payload(row, service, channel_id):
             raise ValueError("YouTube title exceeds 100 characters; supply a shorter youtube_title")
         metadata = {"youtube": {"type": "short", "title": title, "categoryId": "17",
                                 "privacy": "public", "madeForKids": False, "notifySubscribers": True}}
-        if row["first_comment"]:
-            raise ValueError("Buffer first comments are supported for Facebook and Instagram, not YouTube Shorts")
+        # Buffer does not expose first comments for Shorts; keep them on FB/IG only.
     else:
         kind = "reel" if reel or (service == "instagram" and is_video) else "post"
         service_metadata = {"type": kind}

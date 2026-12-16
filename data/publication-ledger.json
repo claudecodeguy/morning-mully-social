@@ -8221,7 +8221,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b21eecdff6a6920646167fa",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the one who hit confirm.",

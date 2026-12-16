@@ -4739,7 +4739,7 @@
         },
         "youtube": {
           "id": "6b1c62f4a005c256b6113069",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "The best part of golf is getting humbled and immediately booking another tee time.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4765,7 +4765,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-15T17:14:19.740Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841486+00:00"
         },
         "facebook": {
           "id": "6b1de8bebee0e9daaeae9424",
@@ -4816,7 +4818,7 @@
       "channels": {
         "instagram": {
           "id": "6b1c62fcb64bd9c0f1e6fa49",
-          "status": "sending",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "A perfectly normal person until someone hands them a scorecard and a club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4838,11 +4840,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-15T17:12:25.504Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841507+00:00"
         },
         "youtube": {
           "id": "6b1c6303a005c256b6113295",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "A perfectly normal person until someone hands them a scorecard and a club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -4868,7 +4872,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-11T20:53:30.484995+00:00"
+          "scheduled_at": "2026-12-11T20:53:30.484995+00:00",
+          "published_at": "2026-12-16T00:20:09.705Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841510+00:00"
         },
         "facebook": {
           "id": "6b1de8c4cc218f1d97760b7c",
@@ -6709,7 +6715,7 @@
         },
         "facebook": {
           "id": "6b207c0fcc963722843884c3",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Lost three of my own balls. Found one Pro V1 in the rough. Basically broke even.\n\nHow many found balls make a triple bogey worth it?\n\n#LostGolfBalls #ProV1 #GolfMemes #GolfHumor #GolfLife",
@@ -6732,7 +6738,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
+          "scheduled_at": "2026-12-14T23:30:11.601694+00:00",
+          "published_at": "2026-12-15T18:04:20.800Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841549+00:00"
         }
       },
       "content_test": false
@@ -6749,7 +6757,7 @@
       "channels": {
         "instagram": {
           "id": "6b1ed8cc4e5641fbccd7e9f6",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 07A Still Away Heckler. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -6771,11 +6779,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T17:41:17.260061+00:00"
+          "scheduled_at": "2026-12-13T17:41:17.260061+00:00",
+          "published_at": "2026-12-16T00:08:45.990Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841552+00:00"
         },
         "facebook": {
           "id": "6b207c15de170f7913b8cd5a",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf humour: 07A Still Away Heckler. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -6796,7 +6806,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
+          "scheduled_at": "2026-12-14T23:30:11.601694+00:00",
+          "published_at": "2026-12-16T00:01:59.676Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841554+00:00"
         }
       },
       "sha256": "9db9ea28ccd0423404ae39475ca7a088e5dc766b9791f56135437bad5083313d",
@@ -7559,7 +7571,7 @@
       "channels": {
         "facebook": {
           "id": "6b209dbf8f61f5c2da46a532",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, your group is watching, and you miss it completely. Does that one go on the card?",
@@ -7578,11 +7590,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T18:04:20.812Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841573+00:00"
         },
         "instagram": {
           "id": "6b209dc5ac21d036a8cf056f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Casual round, your group is watching, and you miss it completely. Does that one go on the card?",
@@ -7602,7 +7616,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T18:04:49.803Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841575+00:00"
         }
       }
     },
@@ -7617,7 +7633,7 @@
       "channels": {
         "facebook": {
           "id": "6b209dca8f61f5c2da46a6b6",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "72 Vice balls works out to $2.50 a ball, and Titleist's free 2-day shipping ends Dec 16 if these are a gift. Prices checked Dec 14.",
@@ -7637,7 +7653,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T21:02:14.048Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841578+00:00"
         }
       }
     },
@@ -7652,7 +7670,7 @@
       "channels": {
         "facebook": {
           "id": "6b209dd0de170f7913c1fb7b",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Gary Player is teeing it up at 91. 20 years of golf and I still shoot around 90, so he and I are basically even.",
@@ -7671,7 +7689,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-15T23:01:57.468Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841580+00:00"
         }
       }
     },
@@ -7687,7 +7707,7 @@
       "channels": {
         "facebook": {
           "id": "6b209dd648a3319c550ee6d3",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Bonus points if your buddy gave it to you mid-round.",
@@ -7706,11 +7726,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T01:01:57.451Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841583+00:00"
         },
         "instagram": {
           "id": "6b209ddc48a3319c550ee71f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Bonus points if your buddy gave it to you mid-round.",
@@ -7730,7 +7752,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T01:03:28.651Z",
+          "published_confirmed_at": "2026-12-16T01:11:53.841584+00:00"
         }
       }
     },

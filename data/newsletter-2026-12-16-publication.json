@@ -51,7 +51,7 @@
       "buffer_id": "6b22b8d2035811b39f93dffe"
     },
     "facebook": {
-      "status": "pending",
+      "status": "accepted",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -95,7 +95,8 @@
             "type": "post"
           }
         }
-      }
+      },
+      "buffer_id": "6b22b8d9035811b39f93eeba"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/scheffler-tied-tiger-he-s-not-tiger-yet",

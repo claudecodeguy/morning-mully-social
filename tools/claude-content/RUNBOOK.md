@@ -23,7 +23,7 @@ Buffer data Dec 7 to 16: short videos reached thousands of people on Facebook, i
 
 Every video row needs a `youtube_title` (under 70 characters, plain words, no hashtags). Codex's own videos keep their slots (10:00, 12:00, 15:00, 19:00); don't schedule anything of ours at those times. The talk of golf card is retired.
 
-Newsletter link as the first comment on the tip and the deals: `Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter`. Only do this once `automation/batch_publisher.py` skips first comments for YouTube instead of raising an error (look at `payload()`: if it still raises "Buffer first comments are supported for Facebook and Instagram, not YouTube Shorts", leave `first_comment` empty on every video row, or the whole batch fails).
+Newsletter link as the first comment on 4 posts: the tip (07:00), settle this (13:00), the deals (16:00) and the question (20:00). Use the post's template name as utm_campaign, for example: `Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this`. `automation/batch_publisher.py` keeps first comments on Facebook and Instagram and leaves them off YouTube Shorts, so video rows can carry one too.
 
 ## Setup for videos (both runs)
 

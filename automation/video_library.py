@@ -87,7 +87,7 @@ def generated_copy(row):
         'facebook_caption': caption,
         'hashtags': '#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer',
         'youtube_title': caption[:85].rstrip('.,: ') + ' #Shorts',
-        'youtube_description': caption,
+        'youtube_description': caption + '\n\nCheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=youtube&utm_medium=social&utm_campaign=shorts',
     }
 
 

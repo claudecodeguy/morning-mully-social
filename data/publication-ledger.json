@@ -7831,7 +7831,7 @@
       "channels": {
         "facebook": {
           "id": "6b209de2cc9637228441ea2e",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? Three more that start arguments. Keep score and drop your number in the comments.",
@@ -7850,11 +7850,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T02:01:43.399Z",
+          "published_confirmed_at": "2026-12-16T08:12:33.318051+00:00"
         },
         "instagram": {
           "id": "6b209de8cc9637228441ea6f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Three more that start arguments. Keep score and drop your number in the comments.",
@@ -7874,11 +7876,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T02:02:20.405Z",
+          "published_confirmed_at": "2026-12-16T08:12:33.318067+00:00"
         },
         "youtube": {
           "id": "6b209dedac21d036a8cf09e5",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Three more that start arguments. Keep score and drop your number in the comments.",
@@ -7902,7 +7906,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T02:01:41.480Z",
+          "published_confirmed_at": "2026-12-16T08:12:33.318071+00:00"
         }
       }
     },

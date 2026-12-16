@@ -8786,6 +8786,29 @@
             }
           },
           "scheduled_at": "2026-12-16T19:11:31.514326+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Contributed absolutely nothing to the scramble. Ready to explain where the boys went wrong. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-19T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/MM_Nov26_04_Blaming_Scramble_Team.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
         }
       },
       "sha256": "e9a7679c8ff44070aa45f294b957823fb0765e2ffe7210388e750fd9045f4a32",

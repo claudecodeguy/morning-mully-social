@@ -8168,7 +8168,7 @@
       "channels": {
         "facebook": {
           "id": "6b21eec13bd148c2c99fff53",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Going for the hero shot through a tiny gap is how a 5 turns into an 8. Save this for the next time you're in the trees.",
@@ -8188,11 +8188,13 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T12:02:39.680Z",
+          "published_confirmed_at": "2026-12-16T12:25:04.317395+00:00"
         },
         "instagram": {
           "id": "6b21eec75737ad86445bd41b",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Going for the hero shot through a tiny gap is how a 5 turns into an 8. Save this for the next time you're in the trees.",
@@ -8213,7 +8215,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T12:02:54.914Z",
+          "published_confirmed_at": "2026-12-16T12:25:04.317411+00:00"
         }
       }
     },

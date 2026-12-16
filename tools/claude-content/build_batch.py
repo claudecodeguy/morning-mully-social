@@ -15,6 +15,13 @@ spec.json:
   ]
 }
 
+Videos (Dec 16): a row whose file ends in .mp4 becomes a 1080x1920 video.
+  - Any card template with an .mp4 file: the card is rendered, then turned into a short video
+    (optional "video": {"dur": 10, "music": "mm_lite_rock.mp3", "start": 12}).
+  - "meme_video": args {"caption": "...", "image": "../../cartoons/c001.png" or a photo name}, about 8 seconds.
+  - "myth_short": args {"statement", "verdict", "explanation", "bg"}, 9 seconds.
+  Music comes from the private repo (see reels/mm_video.py); tracks rotate so none repeats within a day.
+
 Templates: news_card, tip_steps, settle_this, one_liner, ball_deals, question_card, talk_card, news_split, news_paper (see mm_cards.py).
 A row with template null is written to schedule.csv as-is (use for ADDED placeholders or files you made yourself).
 Files go to content/batches/<date>/. Photos used are logged in used.json so they rotate.
@@ -38,6 +45,37 @@ def check_text(label, text):
         raise SystemExit(f'{label}: banned text {hits}')
 
 
+def _music_rotation(date):
+    import random
+    sys.path.insert(0, os.path.join(HERE, 'reels'))
+    import mm_video as V
+    t = V.tracks()
+    random.Random(date).shuffle(t)
+    return V, t
+
+
+def make_video(V, rot, i, r, out, key, args):
+    v = r.get('video') or {}
+    tr = rot[i % len(rot)]
+    music = v.get('music') or tr['file']
+    if 'start' in v:
+        start = v['start']
+    else:
+        x = next((x for x in rot if x['file'] == music), tr)
+        start = x['start'] + (hash(key) % 1000) / 1000 * max(0, x['end'] - x['start'] - 15)
+    dest = out + r['file']
+    tpl = r['template']
+    if tpl == 'meme_video':
+        V.meme_video(dest, args['caption'], args['image'], music, start, args.get('dur', 8.0))
+    elif tpl == 'myth_short':
+        V.myth_short(dest, args['statement'], args['verdict'], args['explanation'], args['bg'], music, start)
+    else:
+        png = out + key + '.png'
+        V.card_video(png, dest, float(v.get('dur', 10)), music, start)
+        os.remove(png)
+    return music
+
+
 def main(spec_path):
     spec = json.load(open(spec_path))
     date = spec['date']
@@ -48,6 +86,8 @@ def main(spec_path):
     used_path = os.path.join(HERE, 'used.json')
     used = json.load(open(used_path)) if os.path.exists(used_path) else {}
     rows = []
+    V = rot = None
+    nvid = 0
     for r in spec['rows']:
         for field in ('caption', 'first_comment', 'youtube_title'):
             check_text(f"{r['file']} {field}", r.get(field, '') or '')
@@ -57,8 +97,15 @@ def main(spec_path):
             for k, v in args.items():
                 check_text(f"{r['file']} {k}", json.dumps(v))
             key = os.path.splitext(r['file'])[0]
-            getattr(C, tpl)(key, **args)
-            bg = args.get('bg')
+            if tpl not in ('meme_video', 'myth_short'):
+                getattr(C, tpl)(key, **args)
+            if r['file'].endswith('.mp4'):
+                if V is None:
+                    V, rot = _music_rotation(date)
+                m = make_video(V, rot, nvid, r, out, key, args)
+                nvid += 1
+                print(r['file'], 'music', m)
+            bg = args.get('bg') or args.get('image')
             if bg:
                 used.setdefault(bg, []).append(date)
         rows.append([r['time'], r['platforms'], r['file'], r['caption'], r.get('first_comment', ''), r.get('youtube_title', '')])

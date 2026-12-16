@@ -1,45 +1,54 @@
 # Claude daily content runbook
 
-Claude makes Morning Mully's daily image posts here and pushes them to `content/batches/YYYY-MM-DD/` on `main`. GitHub Actions schedules them in Buffer (see `automation/BATCH_PUBLISHING.md`). Claude never creates Buffer posts itself.
+Claude makes Morning Mully's daily posts here and pushes them to `content/batches/YYYY-MM-DD/` on `main`. GitHub Actions schedules them in Buffer (see `automation/BATCH_PUBLISHING.md`). Claude never creates Buffer posts itself.
 
 Two Claude scheduled tasks run this (on Mike's Claude account, using its GitHub access):
 - **Evening run (about 8:40pm ET):** builds the next day's batch.
-- **Morning run (about 7:20am ET):** adds that day's news card.
+- **Morning run (about 7:20am ET):** adds that day's news video.
 
-## Daily batch (all times ET)
+## Daily batch (all times ET, changed Dec 16)
+
+Buffer data Dec 7 to 16: short videos reached thousands of people on Facebook, image cards reached 2 to 13 (Facebook only shows images to the page's few followers), and the 33 second myth reel lost most viewers by second 14. So almost everything is now a short vertical video, images go to Facebook only, and Instagram and YouTube get videos only.
 
 | Time | Platforms | File | Template |
 |---|---|---|---|
-| 07:00 | Facebook, Instagram | 0700_quick_tip.png | tip_steps |
-| 09:00 | Facebook | 0900_news_card.png | news_split (morning run) |
-| 11:30 | Facebook | 1130_one_liner.png | one_liner |
-| 13:00 | Facebook, Instagram | 1300_settle_this.png | settle_this |
-| 16:00 | Facebook | 1600_golf_deals.png | ball_deals |
-| 18:00 | Facebook | 1800_talk_of_golf.png | talk_card |
-| 20:00 | Facebook, Instagram | 2000_question.png | question_card |
-| 21:00 | Facebook Reel, Instagram Reel, YouTube Short | 2100_rule_or_myth_reel.mp4 | from reels_ready/ |
+| 07:00 | Facebook Reel, Instagram Reel, YouTube Short | 0700_quick_tip.mp4 | tip_steps, `"video": {"dur": 12}` |
+| 09:00 | Facebook Reel, Instagram Reel, YouTube Short | 0900_news.mp4 | news_split as a video (morning run) |
+| 11:30 | Facebook Reel, Instagram Reel, YouTube Short | 1130_meme.mp4 | meme_video |
+| 13:00 | Facebook | 1300_settle_this.png | settle_this |
+| 16:00 | Facebook Reel, Instagram Reel, YouTube Short | 1600_golf_deals.mp4 | ball_deals, `"video": {"dur": 10}` |
+| 18:00 | Facebook Reel, Instagram Reel, YouTube Short | 1800_meme.mp4 | meme_video |
+| 20:00 | Facebook | 2000_question.png | question_card |
+| 21:00 | Facebook Reel, Instagram Reel, YouTube Short | 2100_rule_or_myth.mp4 | myth_short |
 
-Rule or myth reel (21:00, every day; moved from 19:00 on Dec 11 because the existing video schedule already posts at 10:00/12:00 and 19:00): take the first entry in `reels_ready/queue.json`, copy its file into the batch as `2100_rule_or_myth_reel.mp4` (row with `"template": null`, the entry's caption and `youtube_title`), then `git rm` that reel file and remove its entry from queue.json in the same commit. If the queue is empty, leave the 21:00 row out and say so in the summary. Then refill the queue (next section).
+Every video row needs a `youtube_title` (under 70 characters, plain words, no hashtags). Codex's own videos keep their slots (10:00, 12:00, 15:00, 19:00); don't schedule anything of ours at those times. The talk of golf card is retired.
 
-Newsletter link as the first comment on 2 of the 5 posts (the tip and the deals): `Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter`
+Newsletter link as the first comment on the tip and the deals: `Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter`
 
-## Making new reels (every evening run, after taking tomorrow's reel)
+## Setup for videos (both runs)
 
-Keep at least 5 reels in `reels_ready/queue.json`. If fewer than 5 are left, make new ones until there are 5 (usually 1 a night).
+- Clone the private music repo next to this one: add_repo owner `claudecodeguy`, repo `morning-mully-private`, access `read`, then clone it into the same parent folder. Tracks and their usable start/end seconds are in its `music/tracks.json`. Never copy tracks into this repo (`tools/claude-content/.gitignore` blocks audio files; don't work around it). If the private repo can't be cloned, still build the image rows, leave the video rows out and say why in the summary.
+- `pip install --break-system-packages opencv-python-headless pillow numpy` and make sure `ffmpeg` exists (`apt-get install -y ffmpeg` if not).
+- `build_batch.py` turns any row whose file ends in `.mp4` into a video and rotates music so no track repeats within a day. It takes about 20 seconds per video.
+- Check every video: `python3 -c "import sys; sys.path.insert(0,'tools/claude-content/reels'); import mm_video as V; V.stills('FILE.mp4',[0.2, DUR-0.5],'/tmp/x')"` (for myth shorts use `[0.2, 2.5, 4.8, 8.5]`), then open the stills and check that nothing overflows, gets cut off or is hard to read. Fix and rebuild if needed. Never commit stills.
 
-1. Clone the private music repo next to this one: add_repo owner `claudecodeguy`, repo `morning-mully-private`, access `read`, then clone it. The tracks are in its `music/` folder. Never copy them into this repo (`tools/claude-content/.gitignore` blocks audio files; don't work around it).
-2. Pick 3 rules statements golfers commonly get wrong or argue about, at least one RULE and one MYTH, with a mix of situations (tee, fairway, bunker, green, penalty areas, lost ball, equipment). Check `reels/rules_used.json`: never reuse a statement or the same point of a rule that is already there.
-3. Verify each one on randa.org (the R&A Rules of Golf) or usga.org in this run, reading the actual rule page. If a page doesn't clearly confirm it, drop it and pick another. Skip anything that depends on a local rule unless the point is that it needs one.
-4. Write a spec like `reels/example_spec.json`:
-   - Statement: plain words, written the way a golfer would say it, 80 characters or fewer.
-   - Verdict: `RULE` (true) or `MYTH` (false).
-   - Explanation: one or two short sentences, 95 characters or fewer, ending with the rule number ("Rule 16.3.").
-   - `bgs`: 3 photos from `assets/photos` that fit each statement (prefer the `ai2_r_`, `ai2_rule_`, `ai_rule_` and `ai3_pov_` ones), no repeats within a reel and not the same 3 as the last reel.
-   - `music`: rotate `mully_lofi.mp3` (start 10), `mully_acoustic.mp3` (start 25) and `mully_funk.mp3` (start 55) so two reels in a row don't share a track.
-5. Render: `python3 reels/mm_reel.py SPEC.json reels_ready/reel_NNN.mp4 --music-dir ../../../morning-mully-private/music --stills` (NNN is one higher than the highest number ever used; check `rules_used.json` and the queue). It takes about a minute. The video must be 32.6 seconds with an audio stream (check with ffprobe).
-6. Open the 4 `_still` JPGs and check that no text overflows, is cut off or is hard to read. Fix the wording and render again if needed. Delete the stills before committing.
-7. Append the reel to `reels_ready/queue.json` with `file`, `caption` (VOICE.md rules; ask people to keep score and drop their number in the comments), `youtube_title` (under 70 characters, "Rule or Myth?" plus the topics) and `rules` (rule numbers and what was checked). Append the 3 statements to `reels/rules_used.json`.
-8. Commit the new mp4, queue.json and rules_used.json with the batch. Never commit the spec, stills or any audio.
+## Meme videos (11:30 and 18:00)
+
+Modeled on the page's best Facebook posts (7 to 11 second videos with one relatable line, 2K to 57K reach): a white caption box on top and a picture below with a slow push-in, about 8 seconds.
+- `caption`: one relatable line about amateur golf, 95 characters or fewer, in the formats that work: "When your buddy...", "Me after...", "The guy who...", "Every group has...". Universal golfer life, never a claim about Mike.
+- `image`: use the oldest Codex cartoon in `cartoons/queue.json` that is `"done": true`, whose png exists and whose id is not in `used.json["cartoons"]`; set `image` to `"../../cartoons/<id>.png"` and `caption` to that entry's joke exactly, then add the id to `used.json["cartoons"]`. If no cartoon is ready, write a new joke and pick a fitting photo from `assets/photos/` (not used in the last 14 days).
+- Post caption: one short line plus a tag or question ("Tag the guy who does this."). No hashtag walls; 2 or 3 hashtags at most.
+- Cartoon supply: Codex makes the cartoons. When fewer than 10 queue entries are `"done": false`, add 14 new original jokes to the end of the queue (same fields, unique ids, `"done": false`): relatable amateur self-roasts, equipment buys, inconsistent play, unreasonable confidence and buddy banter for men 25 to 55. Never change or remove existing entries or touch the pngs (Codex owns them). Never reuse or reword a joke from another page.
+
+## Rule or myth short (21:00, every day)
+
+One rule in 9 seconds: the question and RULE/MYTH buttons are on screen from the first frame, a 3 second countdown, the answer at 4.3 seconds, then the explanation. Long multi-question reels are retired (people left by second 14).
+1. Pick one rules statement golfers commonly get wrong or argue about. Alternate RULE and MYTH day to day. Check `reels/rules_used.json`: never reuse a statement or the same point of a rule that's already there.
+2. Verify it on randa.org (the R&A Rules of Golf) or usga.org in this run, reading the actual rule page. If the page doesn't clearly confirm it, pick another. Skip anything that depends on a local rule unless the point is that it needs one.
+3. Row: `"template": "myth_short"`, args `statement` (the way a golfer would say it, 70 characters or fewer), `verdict` (`RULE` or `MYTH`), `explanation` (one or two short sentences, 95 characters or fewer, ending with the rule number like "Rule 16.3."), `bg` (a fitting photo from `assets/photos`, prefer `ai2_r_`, `ai2_rule_`, `ai_rule_`, `ai3_pov_`).
+4. Caption: "Rule or myth? Answer before it flips." plus one short line. `youtube_title`: "Rule or Myth? " plus the topic.
+5. Append `{"reel": "<date>", "statement", "verdict", "rule"}` to `reels/rules_used.json` and commit it with the batch.
+6. If no rule can be verified, leave the 21:00 row out and say so in the summary.
 
 ## Rules for every post
 - Every fact, price, date and rule comes from a page read during that run. Prefer the original source (retailer's own page, USGA or R&A, the news outlet's article). If you can't verify something, leave it out. If a row can't be filled, drop it from the batch or leave it marked `ADDED ...` so it's skipped.
@@ -52,27 +61,28 @@ Keep at least 5 reels in `reels_ready/queue.json`. If fewer than 5 are left, mak
 - Debate questions must be realistic for golfers (gimme range is 3 to 4 feet, not 8).
 - Tips: simple enough to get in one look, three steps of under 12 words each, from a reputable instruction source (PGA of America, Golf Digest, GOLF.com, a PGA pro's article). Mike found a formula-heavy tip too complicated.
 - Deals: national offers any U.S. golfer can use (balls, gear, tee-time sites), with per-ball or per-item math and the end date, checked on the retailer's or brand's page that day. Rotate brands and categories. If there's no new verified deal, re-check the current ones and only repeat after 7 days.
-- Talk of golf (18:00): the most talked-about golf fact of the last 24 to 48 hours, as our own card (big number or phrase, one-line headline, two-sentence detail, source). It can't repeat the morning news story. Never screenshot or copy another account's post or photo. If a post on X broke the story and a news article you read quotes or names it, credit it with `handle`. The caption is Mike's dry punchline, from VOICE.md lines (e.g. his 90s scores), never a joke lifted from another page.
+- Talk of golf (retired Dec 16, kept for reference): the most talked-about golf fact of the last 24 to 48 hours, as our own card (big number or phrase, one-line headline, two-sentence detail, source). It can't repeat the morning news story. Never screenshot or copy another account's post or photo. If a post on X broke the story and a news article you read quotes or names it, credit it with `handle`. The caption is Mike's dry punchline, from VOICE.md lines (e.g. his 90s scores), never a joke lifted from another page.
 - Question card (20:00): one short question every golfer has an opinion on, the kind that pulls lots of comments (Fore the Laughs' "Who's the best non-Tiger golfer of all time?" drew 80 comments). Pick a bright, colourful background; the template blurs and darkens it. No caption needed beyond a short line or none at all.
-- One-liner cartoons (from Dec 11): Codex turns entries in `cartoons/queue.json` into `cartoons/<id>.png` each morning with built-in image generation and marks them `"done": true`. For the 11:30 one-liner, use the oldest entry that is done, whose png exists, and whose id is not yet in `used.json` under the key `"cartoons"`. Use `one_liner` with `bg` set to `"../../cartoons/<id>.png"` and `text` set to the entry's joke exactly, then add the id to `used.json["cartoons"]`. Never change or remove existing entries in `cartoons/queue.json` or touch the pngs (Codex owns them); appending new entries is fine. If no unused cartoon is ready, use a photo from the library as before. When fewer than 5 queue entries are not done, add 14 new original jokes (same fields, unique ids, `"done": false`) to the end of the queue: relatable amateur self-roasts, equipment buys, inconsistent play, unreasonable confidence and buddy banter for men 25 to 55. Never reuse or reword a joke from another page.
-- One-liners: universal golfer setup and punchline, not a claim about Mike. Model: Fore the Laughs' relatable joke posts.
-- News card (Mike, Dec 10): use `news_split` (photo on top, solid dark panel, WHITE headline in sentence case, 3 short bullet points of under 18 words each, optional gold `stat` badge like '$2B'). Never put yellow or gold text over a photo, and never use the old `news_card` template. `news_paper` (cream, no photo) is the alternate for stories with no fitting photo. A golf story published that morning or the evening before, with real numbers. Mike's take in the caption only from `VOICE.md`.
+- Meme and one-liner jokes: universal golfer setup and punchline, not a claim about Mike.
+- News (Mike, Dec 10; video from Dec 16): use `news_split` (photo on top, solid dark panel, WHITE headline in sentence case, 3 short bullet points of under 18 words each, optional gold `stat` badge like '$2B'). Never put yellow or gold text over a photo, and never use the old `news_card` template. `news_paper` (cream, no photo) is the alternate for stories with no fitting photo. A golf story published that morning or the evening before, with real numbers. Mike's take in the caption only from `VOICE.md`.
 
 ## Evening run steps
 1. Work out tomorrow's date in America/Toronto. If `content/batches/<tomorrow>/` already exists, stop.
-2. Research and write the tip, one-liner, debate question and deals. Pick the photos.
-3. Write a spec JSON (format in `build_batch.py`). Put the 09:00 row in as `"template": null` with the caption `ADDED IN THE MORNING FROM THAT DAY'S NEWS`.
-4. Run `python3 tools/claude-content/build_batch.py spec.json`. Look at every image (open each PNG) and fix any overflow or bad crop.
-5. Run `python3 automation/batch_publisher.py --date <tomorrow>`. Expect the news row to be skipped.
-6. Commit only `content/batches/<tomorrow>/`, `tools/claude-content/used.json` and the `reels_ready/` change, then push to `main`.
-7. Send Mike a short push notification listing the 4 posts and their captions.
+2. Setup for videos (above).
+3. Research and write the tip, two meme captions (or cartoon jokes), settle this, deals, question and the rule or myth short. Pick the photos and cartoons.
+4. Write a spec JSON (format in `build_batch.py`) with the 8 rows in the table. Put the 09:00 row in as `"template": null`, file `0900_news.mp4`, platforms `Facebook Reel, Instagram Reel, YouTube Short`, caption `ADDED IN THE MORNING FROM THAT DAY'S NEWS`.
+5. Run `python3 tools/claude-content/build_batch.py spec.json`. Check every PNG and every video's stills, and fix anything that overflows or is hard to read.
+6. Run `python3 automation/batch_publisher.py --date <tomorrow>`. Expect the news row to be skipped.
+7. Commit only `content/batches/<tomorrow>/`, `tools/claude-content/used.json`, `tools/claude-content/reels/rules_used.json` and any new cartoon queue entries, then push to `main`.
+8. Send Mike a short summary listing the posts and their captions, plus anything skipped and why.
 
 ## Morning run steps
-1. Today's date in America/Toronto. If the 09:00 row in today's `schedule.csv` isn't `ADDED`, stop. If it's after 08:45, stop and tell Mike the news card was missed.
-2. Find a golf story from that morning or the evening before (Golf Monthly news, ESPN golf, GOLF.com, Golf Channel, PGA Tour). Read the article itself.
-3. Write `row.json` and run `python3 tools/claude-content/fill_row.py row.json`. Look at the image.
-4. Run the batch publisher dry run for today, commit only that batch folder and `used.json`, and push to `main`.
-5. Send Mike a push notification with the headline and caption.
+1. Today's date in America/Toronto. If the 09:00 row in today's `schedule.csv` isn't `ADDED`, stop. If it's after 08:45, stop and tell Mike the news post was missed.
+2. Setup for videos (above).
+3. Find a golf story from that morning or the evening before (Golf Monthly news, ESPN golf, GOLF.com, Golf Channel, PGA Tour). Read the article itself.
+4. Write `row.json` with `"template": "news_split"` and run `python3 tools/claude-content/fill_row.py row.json`. If the row's file ends in `.mp4` it becomes a 10 second video. Include `youtube_title` (under 70 characters) in `row.json`. Check the video's stills.
+5. Run the batch publisher dry run for today, commit only that batch folder and `used.json`, and push to `main`.
+6. Send Mike a push notification with the headline and caption.
 
 ## Never
 - Push anything outside `content/batches/<date>/` and `tools/claude-content/`.

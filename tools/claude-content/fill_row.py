@@ -7,7 +7,10 @@ row.json:
 {"date": "2026-12-11", "time": "09:00", "template": "news_card",
  "args": {"bg": "ai4_t_trophy.jpg", "kicker": "GOLF NEWS  |  DEC 11", "headline": "...", "body": "...",
           "source": "Golf Monthly, Dec. 11, 2026", "highlight": "..."},
- "caption": "...", "first_comment": ""}
+ "caption": "...", "first_comment": "", "youtube_title": "... (needed when the file is an .mp4)"}
+
+If the row's file is an .mp4, the card is rendered and turned into a 10 second video (reels/mm_video.py,
+music from the private repo). Optional "dur" and "music".
 
 Renders the file named in that row's schedule.csv entry and replaces its caption.
 """
@@ -33,9 +36,25 @@ def main(path):
     check_text('caption', r['caption'])
     check_text('args', json.dumps(r['args']))
     C.OUT2 = out
-    getattr(C, r['template'])(os.path.splitext(row[2])[0], **r['args'])
+    key = os.path.splitext(row[2])[0]
+    getattr(C, r['template'])(key, **r['args'])
+    if row[2].endswith('.mp4'):
+        import random
+        sys.path.insert(0, os.path.join(HERE, 'reels'))
+        import mm_video as V
+        t = [x for x in V.tracks() if x['file'] != r.get('avoid_music')]
+        x = random.Random(r['date'] + r['time']).choice(t)
+        music = r.get('music') or x['file']
+        V.card_video(out + key + '.png', out + row[2], float(r.get('dur', 10)), music,
+                     x['start'] + random.random() * max(0, x['end'] - x['start'] - 15))
+        os.remove(out + key + '.png')
     row[3] = r['caption']
     row[4] = r.get('first_comment', '')
+    if r.get('youtube_title'):
+        check_text('youtube_title', r['youtube_title'])
+        while len(row) < 6:
+            row.append('')
+        row[5] = r['youtube_title']
     used_path = os.path.join(HERE, 'used.json')
     used = json.load(open(used_path)) if os.path.exists(used_path) else {}
     if r['args'].get('bg'):

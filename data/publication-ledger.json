@@ -8371,7 +8371,7 @@
       "channels": {
         "facebook": {
           "id": "6b21eedf5737ad86445bdbb2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Two of these work out to $1.67 a ball. I mostly play new balls, but how long they stay mine is another story. Prices checked Dec 15.",
@@ -8391,7 +8391,9 @@
                 "firstComment": "Free golf newsletter, 3 mornings a week: https://greenfeetracker.com/newsletter"
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T21:02:16.495Z",
+          "published_confirmed_at": "2026-12-16T21:45:10.555664+00:00"
         }
       }
     },

@@ -8613,7 +8613,8 @@
           "scheduled_at": "2026-12-16T12:25:02.106750+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b22e2746cc3958aef04a3ea",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A scramble partner is a friend until the team starts checking handicaps.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -8633,7 +8634,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-16T19:11:31.514326+00:00"
         }
       },
       "sha256": "bc06acfd9f775c278b8b89d88bc6859eb124a6b8ee2ba2adee26438b84c07f63",

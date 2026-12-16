@@ -8439,7 +8439,8 @@
       "batch_file": "2100_rule_or_myth_reel.mp4",
       "due": {
         "facebook": "2026-12-16T21:00:00-05:00",
-        "instagram": "2026-12-16T21:00:00-05:00"
+        "instagram": "2026-12-16T21:00:00-05:00",
+        "youtube": "2026-12-16T21:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -8485,6 +8486,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Rule or myth? Out of bounds, tapping down grass and bunker sand. Keep score and drop your number in the comments.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-16T21:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-16/2100_rule_or_myth_reel.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Rule or Myth? Out of bounds, pressing down grass and bunker sand",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

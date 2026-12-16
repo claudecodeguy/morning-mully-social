@@ -8491,7 +8491,8 @@
           }
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b21ef023bd148c2c9a00494",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Out of bounds, tapping down grass and bunker sand. Keep score and drop your number in the comments.",

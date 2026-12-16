@@ -8541,7 +8541,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b22832734ba6f6edeff86a4",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Golf humour: 02B Replacement Scramble Partner. Tag the golfer this reminds you of.\n\n#Golf #GolfHumor #MorningMully",
@@ -8562,7 +8563,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-16T12:25:02.106750+00:00"
         }
       },
       "sha256": "bc06acfd9f775c278b8b89d88bc6859eb124a6b8ee2ba2adee26438b84c07f63",

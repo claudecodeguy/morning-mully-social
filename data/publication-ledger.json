@@ -8748,6 +8748,50 @@
         }
       },
       "content_test": true
+    },
+    {
+      "post_id": "V042",
+      "kind": "video",
+      "slot": 2,
+      "due": {
+        "instagram": "2026-12-19T00:00:00+00:00",
+        "facebook": "2026-12-19T00:00:00+00:00",
+        "youtube": "2026-12-19T00:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Contributed absolutely nothing to the scramble. Ready to explain where the boys went wrong.\n\nTag the golfer this reminds you of.\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-19T00:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/MM_Nov26_04_Blaming_Scramble_Team.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "sha256": "e9a7679c8ff44070aa45f294b957823fb0765e2ffe7210388e750fd9045f4a32",
+      "content_test": true,
+      "target_services": [
+        "instagram",
+        "facebook",
+        "youtube"
+      ],
+      "schedule_day": "2026-12-18"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

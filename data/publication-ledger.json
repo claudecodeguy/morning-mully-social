@@ -8314,7 +8314,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b21eedf5737ad86445bdbb2",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Two of these work out to $1.67 a ball. I mostly play new balls, but how long they stay mine is another story. Prices checked Dec 15.",

@@ -8611,6 +8611,29 @@
             }
           },
           "scheduled_at": "2026-12-16T12:25:02.106750+00:00"
+        },
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "A scramble partner is a friend until the team starts checking handicaps.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "needsApproval": false,
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-18T15:00:00+00:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/batch-5/02B_Replacement_Scramble_Partner.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
         }
       },
       "sha256": "bc06acfd9f775c278b8b89d88bc6859eb124a6b8ee2ba2adee26438b84c07f63",

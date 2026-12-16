@@ -8788,7 +8788,8 @@
           "scheduled_at": "2026-12-16T19:11:31.514326+00:00"
         },
         "facebook": {
-          "status": "pending",
+          "id": "6b23067095c98ae7d4a0b796",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Contributed absolutely nothing to the scramble. Ready to explain where the boys went wrong. Which golfer in your group does this?\n\n#GolfMemes #GolfHumor #WeekendGolfer #MorningMully",
@@ -8808,7 +8809,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-16T21:45:05.500202+00:00"
         }
       },
       "sha256": "e9a7679c8ff44070aa45f294b957823fb0765e2ffe7210388e750fd9045f4a32",

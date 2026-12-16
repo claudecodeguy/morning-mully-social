@@ -8682,6 +8682,43 @@
           "published_confirmed_at": "2026-12-16T19:11:33.027256+00:00"
         }
       }
+    },
+    {
+      "post_id": "M017",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-18T14:00:00+00:00",
+        "facebook": "2026-12-18T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Three-putting is the only part of my game with reliable consistency.\n\nWhat's your most painful three-putt story?\n\n#ThreePutt #GolfPutting #GolfMemes #GolfHumor #WeekendGolfer",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-18T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M017.jpg",
+                  "metadata": {
+                    "altText": "Silhouetted golfer putting at sunset beneath a joke that two putts would be a miracle."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": true
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

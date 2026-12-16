@@ -7519,7 +7519,8 @@
           "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b22e26ac1701d64949f8d4f",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "There are two unforgivable things in golf: slow play and interrupting a perfectly good backswing with a beer.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -7544,7 +7545,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-16T19:11:31.514326+00:00"
         }
       },
       "sha256": "2b3030bc8efb2888e79e7ebccb58499c6a6bf36c29f441737f77a51e13ce6a43",

@@ -11672,7 +11672,7 @@
       "channels": {
         "facebook": {
           "id": "6b234acf4de1011d29efc794",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Distance+ works out to $1.67 a ball, which is about right for a guy still figuring out his driver. Prices checked Dec 16.",
@@ -11691,11 +11691,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T21:02:27.536Z",
+          "published_confirmed_at": "2026-12-17T21:15:18.347471+00:00"
         },
         "instagram": {
           "id": "6b234ad595d4c490d9e72fe1",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Distance+ works out to $1.67 a ball, which is about right for a guy still figuring out his driver. Prices checked Dec 16.",
@@ -11715,11 +11717,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T21:03:58.771Z",
+          "published_confirmed_at": "2026-12-17T21:15:18.347491+00:00"
         },
         "youtube": {
           "id": "6b234adcf2e4ce8c6e550ecc",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Distance+ works out to $1.67 a ball, which is about right for a guy still figuring out his driver. Prices checked Dec 16.",
@@ -11743,7 +11747,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T21:02:20.668Z",
+          "published_confirmed_at": "2026-12-17T21:15:18.347494+00:00"
         }
       }
     },

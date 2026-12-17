@@ -8004,7 +8004,7 @@
       "channels": {
         "instagram": {
           "id": "6b2173f6f6b8e583fcc24fe2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Recovery time: three days. Regrets: absolutely zero. Bank balance: let's not discuss it.\n\nWhat's your real recovery time after a golf trip?\n\n#GolfTrip #GolfBuddies #GolfMemes #GolfHumor #WeekendGolfer",
@@ -8028,7 +8028,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-15T17:07:56.472193+00:00"
+          "scheduled_at": "2026-12-15T17:07:56.472193+00:00",
+          "published_at": "2026-12-17T14:08:13.672Z",
+          "published_confirmed_at": "2026-12-17T14:42:31.756825+00:00"
         },
         "facebook": {
           "id": "6b21e57815fab30c3c48d4d7",
@@ -11478,7 +11480,7 @@
       "channels": {
         "facebook": {
           "id": "6b234408b22d0a9fb23e1eb5",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "The ball flies higher and shorter off an uphill lie, so your normal club won't get there. Save this for your next hilly course.",
@@ -11497,11 +11499,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T12:02:29.561Z",
+          "published_confirmed_at": "2026-12-17T14:42:31.756914+00:00"
         },
         "instagram": {
           "id": "6b23440ec39baa1a1184d166",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "The ball flies higher and shorter off an uphill lie, so your normal club won't get there. Save this for your next hilly course.",
@@ -11521,11 +11525,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T12:03:06.594Z",
+          "published_confirmed_at": "2026-12-17T14:42:31.756917+00:00"
         },
         "youtube": {
           "id": "6b2344157f34d5a51fcb50a9",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "The ball flies higher and shorter off an uphill lie, so your normal club won't get there. Save this for your next hilly course.",
@@ -11549,7 +11555,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T12:02:17.083Z",
+          "published_confirmed_at": "2026-12-17T14:42:31.756918+00:00"
         }
       }
     },

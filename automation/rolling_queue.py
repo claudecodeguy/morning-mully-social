@@ -341,8 +341,18 @@ def refill(api, ledger, images, videos, now, live=False):
             priority = 1
         return day, priority
 
+    # Keep the explicitly reserved Dec 16 batch isolated from older reaction reels.
+    reserved_batch = ledger.data.get('dec16_batch', {})
+    reserved_ids = set(reserved_batch.get('sequence', []))
+    reserved_start = reserved_batch.get('start', '')
+    reserved_end = reserved_batch.get('end', '')
+    local_today = now.astimezone(tz).date().isoformat()
+    batch_active = bool(reserved_ids and reserved_start <= local_today <= reserved_end)
+
     # Fill each date's required video/image pair before optional second reels.
     for entry in sorted(ledger.data['entries'], key=refill_priority):
+        if batch_active and entry['kind'] == 'video' and entry['post_id'] not in reserved_ids:
+            continue  # Resume older partial deliveries after the reserved batch.
         if set(entry['channels']) != set(services(entry)) or any(
                 r['status'] == 'retryable' for r in entry['channels'].values()):
             row = rows.get(entry['post_id'])
@@ -358,6 +368,8 @@ def refill(api, ledger, images, videos, now, live=False):
         for n in range(15):
             day = now.astimezone(tz).date() + timedelta(days=n)
             if queue_pass in ('primary_video', 'extra_video'):
+                if reserved_ids and reserved_start <= day.isoformat() <= reserved_end:
+                    continue  # The daily batch slot is already reserved in the ledger.
                 if n > int(plan.CONFIG.get('video_queue_days',3)):
                     continue
                 required_slots = default_slots

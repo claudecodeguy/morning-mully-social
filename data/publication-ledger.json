@@ -11554,7 +11554,8 @@
       "batch_file": "1130_meme.mp4",
       "due": {
         "facebook": "2026-12-17T11:30:00-05:00",
-        "instagram": "2026-12-17T11:30:00-05:00"
+        "instagram": "2026-12-17T11:30:00-05:00",
+        "youtube": "2026-12-17T11:30:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -11600,6 +11601,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Tag the guy who lives off one good shot.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-17T11:30:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-17/1130_meme.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "One good 7 iron and he's booking again",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

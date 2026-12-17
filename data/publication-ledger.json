@@ -9631,6 +9631,36 @@
             "needsApproval": false
           },
           "scheduled_at": "2026-12-17T01:29:13.241Z"
+        },
+        "youtube": {
+          "id": "6b233af49d055cc19db4d465",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-25T00:00:00.000Z",
+            "text": "Honest scorekeeping is a dangerous thing to introduce halfway through a round.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02C_Honest_Scorekeeping.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Honest scorekeeping is a dangerous thing to introduce halfway through a round #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:24.362Z"
         }
       },
       "sha256": "de2d1073aeffaa1b93bb62f586f4163b314cd079ae2284ac7d10577115b3f16d",
@@ -9651,7 +9681,89 @@
         "instagram": "2026-12-26T00:00:00.000Z",
         "youtube": "2026-12-26T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233af6b6be098f594860d1",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-26T00:00:00.000Z",
+            "text": "When the cart girl remembers your order, you may be playing a little too often.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08C_Cart_Girl_Remembers.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:26.022Z"
+        },
+        "instagram": {
+          "id": "6b233af75124c03760f5671c",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-26T00:00:00.000Z",
+            "text": "When the cart girl remembers your order, you may be playing a little too often.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08C_Cart_Girl_Remembers.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:27.732Z"
+        },
+        "youtube": {
+          "id": "6b233af9ee13432a33a14b4e",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-26T00:00:00.000Z",
+            "text": "When the cart girl remembers your order, you may be playing a little too often.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08C_Cart_Girl_Remembers.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "When the cart girl remembers your order, you may be playing a little too often #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:29.420Z"
+        }
+      },
       "sha256": "a64f156ed58848ffd631b1a25acff691931f94fb34e209648ad3e4f59598752e",
       "content_test": false,
       "target_services": [
@@ -9670,7 +9782,89 @@
         "instagram": "2026-12-27T00:00:00.000Z",
         "youtube": "2026-12-27T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233afbb6be098f5948612e",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-27T00:00:00.000Z",
+            "text": "Twilight golf: the sun moves a lot faster when you’re on the 16th tee.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_01D_Twilight_Ten_Minutes_Later.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:31.010Z"
+        },
+        "instagram": {
+          "id": "6b233afcee13432a33a14b53",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-27T00:00:00.000Z",
+            "text": "Twilight golf: the sun moves a lot faster when you’re on the 16th tee.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_01D_Twilight_Ten_Minutes_Later.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:32.678Z"
+        },
+        "youtube": {
+          "id": "6b233afe55ab2eb5f0330e6a",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-27T00:00:00.000Z",
+            "text": "Twilight golf: the sun moves a lot faster when you’re on the 16th tee.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_01D_Twilight_Ten_Minutes_Later.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Twilight golf: the sun moves a lot faster when you’re on the 16th tee #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:34.399Z"
+        }
+      },
       "sha256": "9b30a1533a6d933ccad63f8f54cea2d94b9b465271038694c5f3aab67beb7a3d",
       "content_test": false,
       "target_services": [
@@ -9689,7 +9883,89 @@
         "instagram": "2026-12-28T00:00:00.000Z",
         "youtube": "2026-12-28T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233aff5124c03760f5672a",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-28T00:00:00.000Z",
+            "text": "Rental clubs: finally, a legitimate excuse for my usual score.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_03E_Resort_Rental_Clubs.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:35.915Z"
+        },
+        "instagram": {
+          "id": "6b233b01ee13432a33a14b56",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-28T00:00:00.000Z",
+            "text": "Rental clubs: finally, a legitimate excuse for my usual score.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_03E_Resort_Rental_Clubs.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:37.449Z"
+        },
+        "youtube": {
+          "id": "6b233b02b6be098f594863d2",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-28T00:00:00.000Z",
+            "text": "Rental clubs: finally, a legitimate excuse for my usual score.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_03E_Resort_Rental_Clubs.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Rental clubs: finally, a legitimate excuse for my usual score #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:38.813Z"
+        }
+      },
       "sha256": "674e3b034b5b9343c50bfa86138e8c8d8d2bd08b98ce904b3ef41381b7e8fca3",
       "content_test": false,
       "target_services": [
@@ -9708,7 +9984,89 @@
         "instagram": "2026-12-29T00:00:00.000Z",
         "youtube": "2026-12-29T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b04b6be098f594863d5",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-29T00:00:00.000Z",
+            "text": "The bunker photo is going on Instagram. The next three shots are not.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_04E_Bunker_Photo_First.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:40.402Z"
+        },
+        "instagram": {
+          "id": "6b233b05b6be098f594863d6",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-29T00:00:00.000Z",
+            "text": "The bunker photo is going on Instagram. The next three shots are not.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_04E_Bunker_Photo_First.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:41.926Z"
+        },
+        "youtube": {
+          "id": "6b233b079d055cc19db4d574",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-29T00:00:00.000Z",
+            "text": "The bunker photo is going on Instagram. The next three shots are not.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_04E_Bunker_Photo_First.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The bunker photo is going on Instagram. The next three shots are not #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:43.489Z"
+        }
+      },
       "sha256": "13006afd55382d44c9900d357914341598e7062721e3018a0519eb57758d8049",
       "content_test": false,
       "target_services": [
@@ -9727,7 +10085,33 @@
         "instagram": "2026-12-30T00:00:00.000Z",
         "youtube": "2026-12-30T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b08ee13432a33a14dc8",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T00:00:00.000Z",
+            "text": "The launch monitor has absolutely no respect for my version of events.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05D_Launch_Monitor_Reality.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:44.771Z"
+        }
+      },
       "sha256": "6fc0900f31f323c2728f88bfae9379a69c996584da2939e3a90ece2ebd113479",
       "content_test": false,
       "target_services": [

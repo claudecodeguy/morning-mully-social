@@ -9025,6 +9025,36 @@
             "needsApproval": false
           },
           "scheduled_at": "2026-12-17T01:30:00Z"
+        },
+        "youtube": {
+          "id": "6b233ad59cdc00899a6b3e55",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-19T00:00:00.000Z",
+            "text": "Funny how every white ball in the rough suddenly belongs to your buddy.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_01B_White_Ball_Claim.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Funny how every white ball in the rough suddenly belongs to your buddy #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:28:53.255Z"
         }
       },
       "sha256": "e56b2b0023fd8a911832b9023b696c291c09c5e484778fb8b47ff6960cc37136",
@@ -9096,6 +9126,36 @@
             "needsApproval": false
           },
           "scheduled_at": "2026-12-17T01:30:00Z"
+        },
+        "youtube": {
+          "id": "6b233ad65124c03760f56539",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-20T00:00:00.000Z",
+            "text": "At least the approach shot found a green. Details are negotiable.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_03D_Wrong_Green.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "At least the approach shot found a green. Details are negotiable #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:28:54.749Z"
         }
       },
       "sha256": "9c0af2164e6411030e4aaa01ab686ef46ab76bc19ea5b5c778038389414bc99e",
@@ -9167,6 +9227,36 @@
             "needsApproval": false
           },
           "scheduled_at": "2026-12-17T01:30:00Z"
+        },
+        "youtube": {
+          "id": "6b233ad8b6be098f59486034",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-21T00:00:00.000Z",
+            "text": "Amazing how much distance a ball marker can travel without a passport.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_04A_Moving_The_Marker.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Amazing how much distance a ball marker can travel without a passport #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:28:56.191Z"
         }
       },
       "sha256": "5492a58e562160edbccc6451ee60f4d0519f316aa184bfb644ab219af5aefa16",
@@ -9187,7 +9277,89 @@
         "instagram": "2026-12-22T00:00:00.000Z",
         "youtube": "2026-12-22T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233ad9b6be098f59486038",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-22T00:00:00.000Z",
+            "text": "The clubhouse receipt is the one scorecard you can’t edit.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05B_Clubhouse_Receipt_Timestamp.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:28:57.939Z"
+        },
+        "instagram": {
+          "id": "6b233adb5124c03760f56555",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-22T00:00:00.000Z",
+            "text": "The clubhouse receipt is the one scorecard you can’t edit.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05B_Clubhouse_Receipt_Timestamp.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:28:59.531Z"
+        },
+        "youtube": {
+          "id": "6b233adc9d055cc19db4d0f6",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-22T00:00:00.000Z",
+            "text": "The clubhouse receipt is the one scorecard you can’t edit.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05B_Clubhouse_Receipt_Timestamp.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The clubhouse receipt is the one scorecard you can’t edit #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:00.963Z"
+        }
+      },
       "sha256": "a42b83d4e014c96ac1c6bcb4f2af6c484eb19025449dfae883c1d68e4c2fcd57",
       "content_test": false,
       "target_services": [
@@ -9206,7 +9378,89 @@
         "instagram": "2026-12-23T00:00:00.000Z",
         "youtube": "2026-12-23T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233ade9d055cc19db4d0fb",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-23T00:00:00.000Z",
+            "text": "Suddenly everyone remembers your birthday when you join a private club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06A_Private_Club_New_Friends.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:02.619Z"
+        },
+        "instagram": {
+          "id": "6b233ae09cdc00899a6b3fc1",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-23T00:00:00.000Z",
+            "text": "Suddenly everyone remembers your birthday when you join a private club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06A_Private_Club_New_Friends.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:04.102Z"
+        },
+        "youtube": {
+          "id": "6b233ae19cdc00899a6b3fc5",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-23T00:00:00.000Z",
+            "text": "Suddenly everyone remembers your birthday when you join a private club.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06A_Private_Club_New_Friends.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Suddenly everyone remembers your birthday when you join a private club #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:05.641Z"
+        }
+      },
       "sha256": "8fd0b0c71c9086250760c09fcc1378cc0486d790d832b45100b33b0a335d8c47",
       "content_test": false,
       "target_services": [
@@ -9225,7 +9479,89 @@
         "instagram": "2026-12-24T00:00:00.000Z",
         "youtube": "2026-12-24T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233ae39cdc00899a6b3fc9",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T00:00:00.000Z",
+            "text": "All that preparation and somehow the most important piece of equipment stayed home.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07B_Forgot_The_Ball.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:07.042Z"
+        },
+        "instagram": {
+          "id": "6b233ae4ee13432a33a14a48",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T00:00:00.000Z",
+            "text": "All that preparation and somehow the most important piece of equipment stayed home.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07B_Forgot_The_Ball.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:08.515Z"
+        },
+        "youtube": {
+          "id": "6b233ae6b6be098f59486052",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T00:00:00.000Z",
+            "text": "All that preparation and somehow the most important piece of equipment stayed home.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07B_Forgot_The_Ball.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "All that preparation and somehow the most important piece of equipment stayed home #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:10.141Z"
+        }
+      },
       "sha256": "ec060c80ffb20078699e678c024678087968915a220cccfb8c214d9706c73fda",
       "content_test": false,
       "target_services": [
@@ -9244,7 +9580,59 @@
         "instagram": "2026-12-25T00:00:00.000Z",
         "youtube": "2026-12-25T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233ae75124c03760f566e7",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-25T00:00:00.000Z",
+            "text": "Honest scorekeeping is a dangerous thing to introduce halfway through a round.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02C_Honest_Scorekeeping.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:11.678Z"
+        },
+        "instagram": {
+          "id": "6b233ae955ab2eb5f0330765",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-25T00:00:00.000Z",
+            "text": "Honest scorekeeping is a dangerous thing to introduce halfway through a round.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02C_Honest_Scorekeeping.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:13.241Z"
+        }
+      },
       "sha256": "de2d1073aeffaa1b93bb62f586f4163b314cd079ae2284ac7d10577115b3f16d",
       "content_test": false,
       "target_services": [

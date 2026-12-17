@@ -8545,7 +8545,7 @@
       "channels": {
         "facebook": {
           "id": "6b21eef65737ad86445bdcf2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? Out of bounds, tapping down grass and bunker sand. Keep score and drop your number in the comments.",
@@ -8564,11 +8564,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T02:01:45.874Z",
+          "published_confirmed_at": "2026-12-17T07:49:23.969214+00:00"
         },
         "instagram": {
           "id": "6b21eefc11a78920f85b6d79",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Out of bounds, tapping down grass and bunker sand. Keep score and drop your number in the comments.",
@@ -8588,11 +8590,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T02:03:22.219Z",
+          "published_confirmed_at": "2026-12-17T07:49:23.969234+00:00"
         },
         "youtube": {
           "id": "6b21ef023bd148c2c9a00494",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Out of bounds, tapping down grass and bunker sand. Keep score and drop your number in the comments.",
@@ -8616,7 +8620,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T02:01:33.330Z",
+          "published_confirmed_at": "2026-12-17T07:49:23.969238+00:00"
         }
       }
     },

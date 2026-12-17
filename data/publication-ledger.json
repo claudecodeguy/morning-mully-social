@@ -11634,6 +11634,39 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Bbfd1f6cf71466919ea7a7d5f",
+      "kind": "batch",
+      "batch_date": "2026-12-17",
+      "batch_file": "1600_golf_deals.mp4",
+      "due": {
+        "facebook": "2026-12-17T16:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Distance+ works out to $1.67 a ball, which is about right for a guy still figuring out his driver. Prices checked Dec 16.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-17T16:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-17/1600_golf_deals.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

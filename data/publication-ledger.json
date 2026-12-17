@@ -11766,7 +11766,7 @@
       "channels": {
         "facebook": {
           "id": "6b234aa9b22d0a9fb2402691",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who gets generous once it's over.",
@@ -11785,11 +11785,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T23:01:54.677Z",
+          "published_confirmed_at": "2026-12-17T23:07:45.159510+00:00"
         },
         "instagram": {
           "id": "6b234aaf95d4c490d9e71064",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Tag the guy who gets generous once it's over.",
@@ -11809,11 +11811,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T23:03:48.844Z",
+          "published_confirmed_at": "2026-12-17T23:07:45.159549+00:00"
         },
         "youtube": {
           "id": "6b234ab6f2e4ce8c6e5508b9",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Tag the guy who gets generous once it's over.",
@@ -11837,7 +11841,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T23:01:37.105Z",
+          "published_confirmed_at": "2026-12-17T23:07:45.159553+00:00"
         }
       }
     },

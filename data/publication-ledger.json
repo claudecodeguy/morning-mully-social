@@ -10590,7 +10590,89 @@
         "instagram": "2027-01-04T00:00:00.000Z",
         "youtube": "2027-01-04T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b3855ab2eb5f0333c2b",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-04T00:00:00.000Z",
+            "text": "A birdie with a handicap stroke is the fastest way to lose friends.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_01E_Handicap_Stroke_After_Birdie.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:32.024Z"
+        },
+        "instagram": {
+          "id": "6b233b399d055cc19db4f4b4",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-04T00:00:00.000Z",
+            "text": "A birdie with a handicap stroke is the fastest way to lose friends.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_01E_Handicap_Stroke_After_Birdie.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:33.857Z"
+        },
+        "youtube": {
+          "id": "6b233b3b9cdc00899a6b5e60",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-04T00:00:00.000Z",
+            "text": "A birdie with a handicap stroke is the fastest way to lose friends.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_01E_Handicap_Stroke_After_Birdie.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "A birdie with a handicap stroke is the fastest way to lose friends #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:35.343Z"
+        }
+      },
       "sha256": "3a9a1a498be3b753a8dc19af446257ae2de88c5a75e31a4aadab33192085f155",
       "content_test": false,
       "target_services": [
@@ -10609,7 +10691,89 @@
         "instagram": "2027-01-05T00:00:00.000Z",
         "youtube": "2027-01-05T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b3d55ab2eb5f0333d36",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-05T00:00:00.000Z",
+            "text": "Finding out your buddies played without you hurts more than a three-putt.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_03F_Golf_Without_Me.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:37.037Z"
+        },
+        "instagram": {
+          "id": "6b233b3e9cdc00899a6b5e9a",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-05T00:00:00.000Z",
+            "text": "Finding out your buddies played without you hurts more than a three-putt.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_03F_Golf_Without_Me.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:38.558Z"
+        },
+        "youtube": {
+          "id": "6b233b4055ab2eb5f0333df7",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-05T00:00:00.000Z",
+            "text": "Finding out your buddies played without you hurts more than a three-putt.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_03F_Golf_Without_Me.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Finding out your buddies played without you hurts more than a three-putt #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:40.555Z"
+        }
+      },
       "sha256": "835d6b93fdebf4785839de74e85d9d359b18aba0423aad01afebab0f977e6d9e",
       "content_test": false,
       "target_services": [
@@ -10628,7 +10792,89 @@
         "instagram": "2027-01-06T00:00:00.000Z",
         "youtube": "2027-01-06T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b42ee13432a33a16def",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-06T00:00:00.000Z",
+            "text": "Saving the good balls for a round worthy of them. So far, no luck.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_04F_Saving_The_Good_Balls.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:42.377Z"
+        },
+        "instagram": {
+          "id": "6b233b439d055cc19db4f798",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-06T00:00:00.000Z",
+            "text": "Saving the good balls for a round worthy of them. So far, no luck.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_04F_Saving_The_Good_Balls.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:43.789Z"
+        },
+        "youtube": {
+          "id": "6b233b459d055cc19db4f7be",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-06T00:00:00.000Z",
+            "text": "Saving the good balls for a round worthy of them. So far, no luck.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_04F_Saving_The_Good_Balls.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Saving the good balls for a round worthy of them. So far, no luck #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:45.591Z"
+        }
+      },
       "sha256": "fb7db19152eb661db3cb4c7ccc40e194d6c4a0a07cc9ac0a3e7d15e69c36f35a",
       "content_test": false,
       "target_services": [
@@ -10647,7 +10893,89 @@
         "instagram": "2027-01-07T00:00:00.000Z",
         "youtube": "2027-01-07T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b4755ab2eb5f033431b",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-07T00:00:00.000Z",
+            "text": "A driver raffle is a remarkably convenient explanation for a new driver.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05E_Driver_Raffle_Excuse.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:47.786Z"
+        },
+        "instagram": {
+          "id": "6b233b4955ab2eb5f0334419",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-07T00:00:00.000Z",
+            "text": "A driver raffle is a remarkably convenient explanation for a new driver.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05E_Driver_Raffle_Excuse.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:49.773Z"
+        },
+        "youtube": {
+          "id": "6b233b4b9cdc00899a6b6325",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-07T00:00:00.000Z",
+            "text": "A driver raffle is a remarkably convenient explanation for a new driver.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05E_Driver_Raffle_Excuse.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "A driver raffle is a remarkably convenient explanation for a new driver #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:51.319Z"
+        }
+      },
       "sha256": "0fa0a2e46b6e0102d379213cfd0068ca5ce5315ecd8c385d395f73c8b2857fce",
       "content_test": false,
       "target_services": [
@@ -10666,7 +10994,59 @@
         "instagram": "2027-01-08T00:00:00.000Z",
         "youtube": "2027-01-08T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b4d9d055cc19db4fa66",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-08T00:00:00.000Z",
+            "text": "Every uphill putt is basically flat until you leave it six feet short.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02E_Basically_Flat.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:53.064Z"
+        },
+        "instagram": {
+          "id": "6b233b4eee13432a33a17183",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-08T00:00:00.000Z",
+            "text": "Every uphill putt is basically flat until you leave it six feet short.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02E_Basically_Flat.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:54.553Z"
+        }
+      },
       "sha256": "1b2a069bc063e3388d6e43495275e3741ee2b4f569a42c689fafbe63c141d5aa",
       "content_test": false,
       "target_services": [

@@ -11045,6 +11045,36 @@
             "needsApproval": false
           },
           "scheduled_at": "2026-12-17T01:30:54.553Z"
+        },
+        "youtube": {
+          "id": "6b233b5a5124c03760f5993f",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-08T00:00:00.000Z",
+            "text": "Every uphill putt is basically flat until you leave it six feet short.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02E_Basically_Flat.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Every uphill putt is basically flat until you leave it six feet short #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:06.324Z"
         }
       },
       "sha256": "1b2a069bc063e3388d6e43495275e3741ee2b4f569a42c689fafbe63c141d5aa",
@@ -11065,7 +11095,89 @@
         "instagram": "2027-01-09T00:00:00.000Z",
         "youtube": "2027-01-09T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b5cb6be098f5948965b",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-09T00:00:00.000Z",
+            "text": "The best man speech can wait. The tee time cannot.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06F_Best_Man_Golf_Trip.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:08.185Z"
+        },
+        "instagram": {
+          "id": "6b233b5d9d055cc19db5050c",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-09T00:00:00.000Z",
+            "text": "The best man speech can wait. The tee time cannot.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06F_Best_Man_Golf_Trip.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:09.644Z"
+        },
+        "youtube": {
+          "id": "6b233b5f55ab2eb5f0335290",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-09T00:00:00.000Z",
+            "text": "The best man speech can wait. The tee time cannot.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06F_Best_Man_Golf_Trip.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The best man speech can wait. The tee time cannot #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:11.203Z"
+        }
+      },
       "sha256": "851acef773beecdc170dd9f356626e3eb896b73b9b2130089a0dcb66fbce8842",
       "content_test": false,
       "target_services": [
@@ -11084,7 +11196,89 @@
         "instagram": "2027-01-10T00:00:00.000Z",
         "youtube": "2027-01-10T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b61b6be098f5948988e",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-10T00:00:00.000Z",
+            "text": "Blaming the wind indoors takes a special level of commitment.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07F_Indoor_Wind_Excuse.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:13.227Z"
+        },
+        "instagram": {
+          "id": "6b233b6255ab2eb5f0335489",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-10T00:00:00.000Z",
+            "text": "Blaming the wind indoors takes a special level of commitment.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07F_Indoor_Wind_Excuse.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:14.976Z"
+        },
+        "youtube": {
+          "id": "6b233b64b6be098f59489892",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-10T00:00:00.000Z",
+            "text": "Blaming the wind indoors takes a special level of commitment.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07F_Indoor_Wind_Excuse.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Blaming the wind indoors takes a special level of commitment #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:16.361Z"
+        }
+      },
       "sha256": "293cd2ffaa2271a2f1f4f832c0879a778721ed249413dd1977cad1e389ee40d3",
       "content_test": false,
       "target_services": [
@@ -11103,7 +11297,89 @@
         "instagram": "2027-01-11T00:00:00.000Z",
         "youtube": "2027-01-11T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b66ee13432a33a18053",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-11T00:00:00.000Z",
+            "text": "Golf lessons and helping a friend move: only one gets a golfer out of bed early.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08F_Lesson_Or_Help_Moving.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:18.004Z"
+        },
+        "instagram": {
+          "id": "6b233b675124c03760f59d02",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-11T00:00:00.000Z",
+            "text": "Golf lessons and helping a friend move: only one gets a golfer out of bed early.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08F_Lesson_Or_Help_Moving.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:19.526Z"
+        },
+        "youtube": {
+          "id": "6b233b695124c03760f59d14",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-11T00:00:00.000Z",
+            "text": "Golf lessons and helping a friend move: only one gets a golfer out of bed early.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08F_Lesson_Or_Help_Moving.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Golf lessons and helping a friend move: only one gets a golfer out of bed early #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:31:21.043Z"
+        }
+      },
       "sha256": "df612deae1af85fb4dbabd279971a95a0ee4f4d3e03da542491570893eeee1c7",
       "content_test": false,
       "target_services": [

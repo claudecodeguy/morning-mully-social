@@ -10110,6 +10110,62 @@
             "needsApproval": false
           },
           "scheduled_at": "2026-12-17T01:29:44.771Z"
+        },
+        "instagram": {
+          "id": "6b233b14ee13432a33a14e84",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T00:00:00.000Z",
+            "text": "The launch monitor has absolutely no respect for my version of events.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05D_Launch_Monitor_Reality.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:56.205Z"
+        },
+        "youtube": {
+          "id": "6b233b159cdc00899a6b4b22",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T00:00:00.000Z",
+            "text": "The launch monitor has absolutely no respect for my version of events.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_05D_Launch_Monitor_Reality.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The launch monitor has absolutely no respect for my version of events #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:29:57.831Z"
         }
       },
       "sha256": "6fc0900f31f323c2728f88bfae9379a69c996584da2939e3a90ece2ebd113479",
@@ -10130,7 +10186,89 @@
         "instagram": "2026-12-31T00:00:00.000Z",
         "youtube": "2026-12-31T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b18ee13432a33a14ec3",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T00:00:00.000Z",
+            "text": "A four-hour round has a very flexible definition of four hours.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06D_Actual_Finish_Time.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:00.564Z"
+        },
+        "instagram": {
+          "id": "6b233b1a55ab2eb5f033149e",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T00:00:00.000Z",
+            "text": "A four-hour round has a very flexible definition of four hours.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06D_Actual_Finish_Time.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:02.079Z"
+        },
+        "youtube": {
+          "id": "6b233b1b9cdc00899a6b4d8a",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T00:00:00.000Z",
+            "text": "A four-hour round has a very flexible definition of four hours.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_06D_Actual_Finish_Time.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "A four-hour round has a very flexible definition of four hours #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:03.711Z"
+        }
+      },
       "sha256": "a2504e492dba26b05dada9f1ba3d959933774578066631b2aa67006171456c5e",
       "content_test": false,
       "target_services": [
@@ -10149,7 +10287,89 @@
         "instagram": "2027-01-01T00:00:00.000Z",
         "youtube": "2027-01-01T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b1d55ab2eb5f0331525",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T00:00:00.000Z",
+            "text": "The range swing and the first-tee swing have never met.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02D_Range_Swing_Crisis.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:05.525Z"
+        },
+        "instagram": {
+          "id": "6b233b1fb6be098f594873a2",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T00:00:00.000Z",
+            "text": "The range swing and the first-tee swing have never met.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02D_Range_Swing_Crisis.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:07.710Z"
+        },
+        "youtube": {
+          "id": "6b233b21b6be098f59487668",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T00:00:00.000Z",
+            "text": "The range swing and the first-tee swing have never met.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02D_Range_Swing_Crisis.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The range swing and the first-tee swing have never met #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:09.861Z"
+        }
+      },
       "sha256": "df208c7a75e6c689adf03f4d5a2d5d9f8d5935a976408ddd629eeb8bb6c5f488",
       "content_test": false,
       "target_services": [
@@ -10168,7 +10388,89 @@
         "instagram": "2027-01-02T00:00:00.000Z",
         "youtube": "2027-01-02T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b23ee13432a33a15ada",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T00:00:00.000Z",
+            "text": "A terrible shot becomes a brilliant layup with the right delivery.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07D_Good_Layup.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:11.467Z"
+        },
+        "instagram": {
+          "id": "6b233b25b6be098f59487eb6",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T00:00:00.000Z",
+            "text": "A terrible shot becomes a brilliant layup with the right delivery.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07D_Good_Layup.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:13.286Z"
+        },
+        "youtube": {
+          "id": "6b233b279cdc00899a6b5418",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T00:00:00.000Z",
+            "text": "A terrible shot becomes a brilliant layup with the right delivery.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_07D_Good_Layup.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "A terrible shot becomes a brilliant layup with the right delivery #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:15.203Z"
+        }
+      },
       "sha256": "7fcff6f517832ca2008a89f808ae8c50cdb7bb46e407c1f021b73de4dae24f1b",
       "content_test": false,
       "target_services": [
@@ -10187,7 +10489,89 @@
         "instagram": "2027-01-03T00:00:00.000Z",
         "youtube": "2027-01-03T00:00:00.000Z"
       },
-      "channels": {},
+      "channels": {
+        "facebook": {
+          "id": "6b233b299cdc00899a6b5555",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-03T00:00:00.000Z",
+            "text": "The real score and the clubhouse score are two very different conversations.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08E_Real_Score_Today.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:17.008Z"
+        },
+        "instagram": {
+          "id": "6b233b2aee13432a33a1623e",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-03T00:00:00.000Z",
+            "text": "The real score and the clubhouse score are two very different conversations.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08E_Real_Score_Today.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:18.564Z"
+        },
+        "youtube": {
+          "id": "6b233b2c9cdc00899a6b5702",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-03T00:00:00.000Z",
+            "text": "The real score and the clubhouse score are two very different conversations.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_08E_Real_Score_Today.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The real score and the clubhouse score are two very different conversations #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:30:20.177Z"
+        }
+      },
       "sha256": "f1603ee2816628c75aae5a49b5983a21691177589abe28260ff1e7d7f52430c1",
       "content_test": false,
       "target_services": [

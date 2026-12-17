@@ -1,4 +1,10 @@
 {
+ "../../cartoons/c003_one_good_shot.png": [
+  "2026-12-17"
+ ],
+ "../../cartoons/c004_buddy_gimme.png": [
+  "2026-12-17"
+ ],
  "ai2_c1.jpg": [
   "2026-12-12"
  ],
@@ -41,6 +47,12 @@
  "ai2_r_offtee.jpg": [
   "2026-12-15"
  ],
+ "ai2_r_peek.jpg": [
+  "2026-12-17"
+ ],
+ "ai2_r_penalty.jpg": [
+  "2026-12-17"
+ ],
  "ai2_r_twoballs.jpg": [
   "2026-12-11"
  ],
@@ -55,6 +67,9 @@
  ],
  "ai2_rule_search.jpg": [
   "2026-12-15"
+ ],
+ "ai2_rule_spike.jpg": [
+  "2026-12-17"
  ],
  "ai2_s2.jpg": [
   "2026-12-14"
@@ -130,6 +145,8 @@
  ],
  "cartoons": [
   "c001_new_driver_same_slice",
-  "c002_range_pro_first_tee"
+  "c002_range_pro_first_tee",
+  "c003_one_good_shot",
+  "c004_buddy_gimme"
  ]
 }

@@ -11642,7 +11642,8 @@
       "batch_file": "1600_golf_deals.mp4",
       "due": {
         "facebook": "2026-12-17T16:00:00-05:00",
-        "instagram": "2026-12-17T16:00:00-05:00"
+        "instagram": "2026-12-17T16:00:00-05:00",
+        "youtube": "2026-12-17T16:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -11688,6 +11689,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Distance+ works out to $1.67 a ball, which is about right for a guy still figuring out his driver. Prices checked Dec 16.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-17T16:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-17/1600_golf_deals.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Golf ball deals this week, by price per ball",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

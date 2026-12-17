@@ -8034,7 +8034,7 @@
         },
         "facebook": {
           "id": "6b21e57815fab30c3c48d4d7",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Recovery time: three days. Regrets: absolutely zero. Bank balance: let's not discuss it.\n\nWhat's your real recovery time after a golf trip?\n\n#GolfTrip #GolfBuddies #GolfMemes #GolfHumor #WeekendGolfer",
@@ -8057,7 +8057,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-16T01:11:52.964342+00:00"
+          "scheduled_at": "2026-12-16T01:11:52.964342+00:00",
+          "published_at": "2026-12-17T18:06:02.007Z",
+          "published_confirmed_at": "2026-12-17T19:23:08.576261+00:00"
         }
       },
       "content_test": true
@@ -11408,7 +11410,7 @@
       "channels": {
         "facebook": {
           "id": "6b234164a514303c4dca73ca",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, everyone's waiting on you, and somebody asks if you want the flag. What are you telling him?",
@@ -11428,7 +11430,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T18:04:09.266Z",
+          "published_confirmed_at": "2026-12-17T19:23:08.576347+00:00"
         }
       }
     },

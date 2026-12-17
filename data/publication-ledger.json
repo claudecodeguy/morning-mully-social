@@ -11574,7 +11574,7 @@
       "channels": {
         "facebook": {
           "id": "6b23441b7f34d5a51fcb5203",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who lives off one good shot.",
@@ -11593,11 +11593,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T16:31:37.623Z",
+          "published_confirmed_at": "2026-12-17T16:36:27.928882+00:00"
         },
         "instagram": {
           "id": "6b2344217f34d5a51fcb5210",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Tag the guy who lives off one good shot.",
@@ -11617,11 +11619,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T16:32:10.180Z",
+          "published_confirmed_at": "2026-12-17T16:36:27.928899+00:00"
         },
         "youtube": {
           "id": "6b234427c39baa1a1184d63a",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Tag the guy who lives off one good shot.",
@@ -11645,7 +11649,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T16:31:25.181Z",
+          "published_confirmed_at": "2026-12-17T16:36:27.928902+00:00"
         }
       }
     },

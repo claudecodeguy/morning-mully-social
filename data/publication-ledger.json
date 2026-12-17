@@ -2909,7 +2909,7 @@
         },
         "youtube": {
           "id": "6b1de8a84e5641fbcc9120d6",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Golf is full of advice. The trick is figuring out which advice actually belongs on the course.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -2935,7 +2935,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-13T00:36:45.225444+00:00"
+          "scheduled_at": "2026-12-13T00:36:45.225444+00:00",
+          "published_at": "2026-12-17T01:03:38.412Z",
+          "published_confirmed_at": "2026-12-17T01:07:54.275953+00:00"
         }
       },
       "sha256": "8f05d18586f24efcc2e172ad56473109dc4779cf5b4b5e7e657a6548b09f3b8f",
@@ -7469,7 +7471,7 @@
       "channels": {
         "instagram": {
           "id": "6b207c35f00666398b946ed6",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "There are two unforgivable things in golf: slow play and interrupting a perfectly good backswing with a beer.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -7491,11 +7493,13 @@
               }
             }
           },
-          "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
+          "scheduled_at": "2026-12-14T23:30:11.601694+00:00",
+          "published_at": "2026-12-17T00:07:47.175Z",
+          "published_confirmed_at": "2026-12-17T01:07:54.276053+00:00"
         },
         "facebook": {
           "id": "6b207c3bcc96372284389494",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "There are two unforgivable things in golf: slow play and interrupting a perfectly good backswing with a beer.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -7516,7 +7520,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-14T23:30:11.601694+00:00"
+          "scheduled_at": "2026-12-14T23:30:11.601694+00:00",
+          "published_at": "2026-12-17T00:02:45.432Z",
+          "published_confirmed_at": "2026-12-17T01:07:54.276057+00:00"
         },
         "youtube": {
           "id": "6b22e26ac1701d64949f8d4f",
@@ -8408,7 +8414,7 @@
       "channels": {
         "facebook": {
           "id": "6b21eee53bd148c2c9a00203",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "His worst round of the year was an 81. I shoot in the late 80s and early 90s, so I'd frame that one.",
@@ -8427,7 +8433,9 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-16T23:01:55.002Z",
+          "published_confirmed_at": "2026-12-17T01:07:54.276077+00:00"
         }
       }
     },
@@ -8443,7 +8451,7 @@
       "channels": {
         "facebook": {
           "id": "6b21eeea15fab30c3c4b506a",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Hot dog, beer, both. No judgment here.",
@@ -8462,11 +8470,13 @@
                 "type": "post"
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T01:02:19.950Z",
+          "published_confirmed_at": "2026-12-17T01:07:54.276080+00:00"
         },
         "instagram": {
           "id": "6b21eef03bd148c2c9a00377",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Hot dog, beer, both. No judgment here.",
@@ -8486,7 +8496,9 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-17T01:02:54.864Z",
+          "published_confirmed_at": "2026-12-17T01:07:54.276082+00:00"
         }
       }
     },

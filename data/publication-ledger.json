@@ -8924,6 +8924,36 @@
             "needsApproval": false
           },
           "scheduled_at": "2026-12-17T01:30:00Z"
+        },
+        "youtube": {
+          "id": "6b233ac99d055cc19db4cbe4",
+          "status": "scheduled",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-18T00:00:00.000Z",
+            "text": "Nothing like a bunker lesson delivered by someone still standing in the bunker.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
+            "assets": [
+              {
+                "video": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/videos/Dec_16_Batch/MM_02A_Bunker_Tutorial.mp4"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Nothing like a bunker lesson delivered from the bunker #Shorts",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
+              }
+            },
+            "needsApproval": false
+          },
+          "scheduled_at": "2026-12-17T01:32:00Z"
         }
       },
       "sha256": "9b655762f2cfdf72a7783d14344ced4e5a4363fb87059d4cfae9d92ba7fce5c9",

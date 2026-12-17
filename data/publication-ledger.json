@@ -8122,7 +8122,8 @@
           "scheduled_at": "2026-12-16T01:11:52.964342+00:00"
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b2335ee55ab2eb5f0316ccb",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "The driver was defective. The ground it hit was completely innocent.\n\nCheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=youtube&utm_medium=social&utm_campaign=shorts\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
@@ -8147,7 +8148,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-17T01:07:53.346136+00:00"
         }
       },
       "sha256": "1e7fceda1e759ca937ca01dbada1432e53a56ecb566333cf56694e9207a0ae8d",

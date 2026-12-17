@@ -1,0 +1,233 @@
+import csv
+import tempfile
+import unittest
+from datetime import date, datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+import batch_publisher as batch
+
+
+class BatchPublisherTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+        self.root_patch = patch.object(batch.plan, "ROOT", self.root)
+        self.root_patch.start()
+        self.day = date(2026, 12, 10)
+        # Preview intentionally ignores old slots. Keep fixtures independent of
+        # the runner's date without weakening that production safeguard.
+        self.clock_patch = patch.object(batch, "datetime", wraps=datetime)
+        self.clock = self.clock_patch.start()
+        self.addCleanup(self.clock_patch.stop)
+        self.clock.now.return_value = datetime(2026, 12, 10, 6, 0, tzinfo=batch.TZ)
+        self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
+        self.batch_dir.mkdir(parents=True)
+        (self.batch_dir / "tip.png").write_bytes(b"fixture image")
+        (self.batch_dir / "rule.mp4").write_bytes(b"fixture video")
+        self.write_rows([
+            {"time_et": "07:00", "platforms": "Facebook, Instagram", "file": "tip.png",
+             "caption": "Caption stays exactly as Claude wrote it.  ", "first_comment": "Read Morning Mully: https://example.com"},
+            {"time_et": "19:00", "platforms": "Facebook Reel, Instagram Reel, YouTube Short", "file": "rule.mp4",
+             "caption": "Golf rules are weirder than you think.", "first_comment": ""},
+            {"time_et": "11:30", "platforms": "Instagram", "file": "later.png", "caption": "Not uploaded yet", "first_comment": ""},
+            {"time_et": "13:00", "platforms": "Facebook", "file": "tip.png", "caption": "ADDED: fill later", "first_comment": ""},
+        ])
+
+    def tearDown(self):
+        self.root_patch.stop()
+        self.tmp.cleanup()
+
+    def write_rows(self, rows):
+        fields = ["time_et", "platforms", "file", "caption", "first_comment", "youtube_title"]
+        with (self.batch_dir / "schedule.csv").open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_preview_maps_posts_and_preserves_caption_first_comment_and_et_time(self):
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(len(planned), 5)
+        self.assertEqual([x["channel"] for x in planned[:2]], ["Facebook", "Instagram"])
+        self.assertEqual(planned[0]["caption"], "Caption stays exactly as Claude wrote it.  ")
+        self.assertEqual(planned[0]["first_comment"], "Read Morning Mully: https://example.com")
+        self.assertEqual(planned[0]["payload"]["metadata"]["facebook"]["firstComment"], planned[0]["first_comment"])
+        self.assertEqual(planned[1]["payload"]["metadata"]["instagram"]["firstComment"], planned[1]["first_comment"])
+        self.assertEqual(planned[0]["payload"]["dueAt"], "2026-12-10T07:00:00-05:00")
+        reels = planned[2:]
+        self.assertEqual([x["channel"] for x in reels], ["Facebook", "Instagram", "YouTube"])
+        self.assertEqual(reels[0]["payload"]["metadata"]["facebook"]["type"], "reel")
+        self.assertEqual(reels[1]["payload"]["metadata"]["instagram"]["type"], "reel")
+        self.assertEqual(reels[2]["payload"]["metadata"]["youtube"]["title"], reels[2]["caption"])
+        self.assertEqual(len(skipped), 2)
+        self.assertIn("missing file", skipped[0])
+        self.assertIn("ADDED placeholder", skipped[1])
+
+    def test_duplicate_channel_in_row_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "same channel more than once"):
+            batch.parse_platforms("Facebook, Facebook Reel")
+
+    def test_2100_rule_reel_maps_to_all_three_platforms(self):
+        self.day = date(2026, 12, 12)
+        self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
+        self.batch_dir.mkdir(parents=True)
+        name = "2100_rule_or_myth_reel.mp4"
+        (self.batch_dir / name).write_bytes(b"fixture video")
+        self.write_rows([{"time_et": "21:00",
+                          "platforms": "Facebook Reel, Instagram Reel, YouTube Short",
+                          "file": name, "caption": "Rule or myth?", "first_comment": ""}])
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(skipped, [])
+        self.assertEqual([item["channel"] for item in planned], ["Facebook", "Instagram", "YouTube"])
+        for item in planned:
+            self.assertEqual(item["file"], name)
+            self.assertEqual(item["payload"]["dueAt"], "2026-12-12T21:00:00-05:00")
+            due = datetime.fromisoformat(item["payload"]["dueAt"])
+            self.assertEqual(due.astimezone(timezone.utc).isoformat(), "2026-12-13T02:00:00+00:00")
+            self.assertTrue(item["payload"]["assets"][0]["video"]["url"].endswith(name))
+        self.assertEqual(planned[0]["payload"]["metadata"]["facebook"]["type"], "reel")
+        self.assertEqual(planned[1]["payload"]["metadata"]["instagram"]["type"], "reel")
+        self.assertEqual(planned[2]["payload"]["metadata"]["youtube"]["type"], "short")
+
+    def test_short_youtube_title_preserves_the_full_caption(self):
+        caption = "Rule or myth? " + "A detailed explanation for the video description. " * 4
+        self.write_rows([{"time_et": "21:00",
+                          "platforms": "Facebook Reel, Instagram Reel, YouTube Short",
+                          "file": "rule.mp4", "caption": caption,
+                          "first_comment": "", "youtube_title": "Rule or Myth? Golf rulings"}])
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(skipped, [])
+        self.assertEqual(len(planned), 3)
+        self.assertTrue(all(item["payload"]["text"] == caption for item in planned))
+        self.assertEqual(planned[2]["payload"]["metadata"]["youtube"]["title"], "Rule or Myth? Golf rulings")
+
+    def test_overlong_youtube_title_is_rejected_before_buffer_writes(self):
+        rows, _ = batch.batch_rows(self.batch_dir, self.day)
+        row = next(item for item in rows if item["file"] == "rule.mp4")
+        for explicit in (False, True):
+            with self.subTest(explicit=explicit):
+                row["caption"] = "Long description. " * 10 if not explicit else "Short description"
+                row["youtube_title"] = "x" * 101 if explicit else ""
+                with self.assertRaisesRegex(ValueError, "YouTube title exceeds 100"):
+                    batch.payload(row, "youtube", batch.publish.ALL_CHANNELS["youtube"])
+
+    def test_preview_keeps_recent_slots_but_skips_six_hour_old_slots(self):
+        self.write_rows([{"time_et": "07:00", "platforms": "Instagram", "file": "tip.png",
+                          "caption": "Ready caption", "first_comment": ""}])
+        self.clock.now.return_value = datetime(2026, 12, 10, 12, 59, tzinfo=batch.TZ)
+        planned, _ = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(len(planned), 1)
+        self.clock.now.return_value = datetime(2026, 12, 10, 13, 0, tzinfo=batch.TZ)
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(planned, [])
+        self.assertIn("passed more than 6 hours ago", skipped[0])
+
+    def test_first_comment_is_kept_on_facebook_instagram_and_skipped_on_youtube(self):
+        rows, _ = batch.batch_rows(self.batch_dir, self.day)
+        row = next(x for x in rows if x["file"] == "rule.mp4")
+        row["first_comment"] = "comment"
+        for service, channel in row["services"]:
+            body = batch.payload(row, service, channel)
+            if service == "youtube":
+                self.assertNotIn("firstComment", body["metadata"][service])
+            else:
+                self.assertEqual(body["metadata"][service]["firstComment"], "comment")
+
+    def test_missing_schedule_fails_without_buffer_access(self):
+        (self.batch_dir / "schedule.csv").unlink()
+        with self.assertRaisesRegex(FileNotFoundError, "Missing batch schedule"):
+            batch.batch_rows(self.batch_dir, self.day)
+
+    def test_ready_batch_image_replaces_evergreen_image_but_reel_does_not(self):
+        self.assertTrue(batch.publish.batch_has_image_post(self.day))
+        self.write_rows([{"time_et": "19:00", "platforms": "Facebook Reel, Instagram Reel, YouTube Short",
+                          "file": "rule.mp4", "caption": "Rule reel", "first_comment": ""}])
+        self.assertFalse(batch.publish.batch_has_image_post(self.day))
+
+    def test_placeholder_is_picked_up_after_caption_is_filled(self):
+        self.write_rows([{"time_et": "07:00", "platforms": "Instagram", "file": "tip.png",
+                          "caption": "ADDED: later today", "first_comment": ""}])
+        before, _ = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(before, [])
+        self.write_rows([{"time_et": "07:00", "platforms": "Instagram", "file": "tip.png",
+                          "caption": "Ready caption", "first_comment": ""}])
+        after, _ = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(len(after), 1)
+        self.assertEqual(after[0]["caption"], "Ready caption")
+
+    def test_pages_race_waits_for_media_to_return_200(self):
+        calls = []
+        class Response:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+        def fetch(request, timeout):
+            calls.append(request.full_url)
+            if len(calls) == 1:
+                raise OSError("Pages deployment still in progress")
+            return Response()
+        with patch.object(batch.clock, "sleep"):
+            self.assertTrue(batch.wait_for_media("https://pages.test/image.png", timeout=30, interval=1, opener=fetch))
+        self.assertEqual(len(calls), 2)
+
+    def test_pages_timeout_returns_pending_without_buffer_write(self):
+        with patch.object(batch.clock, "monotonic", side_effect=[0, 1]), patch.object(batch.clock, "sleep"):
+            self.assertFalse(batch.wait_for_media("https://pages.test/image.png", timeout=0, interval=1,
+                                                  opener=lambda *a, **k: (_ for _ in ()).throw(OSError())))
+
+
+    def test_video_first_day_and_news_placeholder(self):
+        self.day = date(2026, 12, 17)
+        self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()
+        self.batch_dir.mkdir(parents=True)
+        rows = []
+        for slot in ("07:00", "09:00", "11:30", "16:00", "18:00", "21:00"):
+            name = slot.replace(":", "") + "_news.mp4"
+            (self.batch_dir / name).write_bytes(name.encode())
+            rows.append(dict(time_et=slot, platforms="Facebook Reel, Instagram Reel, YouTube Short",
+                             file=name, caption="ADDED news" if slot == "09:00" else "Video " + slot,
+                             first_comment="Newsletter link", youtube_title="Golf " + slot))
+        for slot in ("13:00", "20:00"):
+            name = slot.replace(":", "") + ".png"
+            (self.batch_dir / name).write_bytes(name.encode())
+            rows.append(dict(time_et=slot, platforms="Facebook", file=name, caption="Image " + slot,
+                             first_comment="", youtube_title=""))
+        self.write_rows(rows)
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(len(planned), 17)
+        self.assertIn("ADDED placeholder", skipped[0])
+        rows[1]["caption"] = "Fresh morning news"
+        self.write_rows(rows)
+        planned, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(skipped, [])
+        self.assertEqual(len(planned), 20)
+        for row in rows:
+            posts = [p for p in planned if p["file"] == row["file"]]
+            self.assertEqual(len(posts), 1 if row["platforms"] == "Facebook" else 3)
+            self.assertTrue(all(p["payload"]["dueAt"] == "2026-12-17T" + row["time_et"] + ":00-05:00" for p in posts))
+
+    def test_live_publish_does_not_create_before_pages_is_ready(self):
+        from unittest.mock import MagicMock
+        rows, _ = batch.batch_rows(self.batch_dir, self.day)
+        row = rows[1]
+        body = batch.payload(row, "youtube", batch.publish.ALL_CHANNELS["youtube"])
+        item = dict(batch_id=row["batch_id"], time_et="2026-12-10 19:00", file=row["file"],
+                    channel="YouTube", payload=body)
+        ledger = MagicMock()
+        ledger.data = {"entries": []}
+        api = MagicMock()
+        api.posts.return_value = []
+        with patch.dict(batch.os.environ, PUBLISHING_ENABLED="true", GITHUB_REF="refs/heads/main"), \
+             patch.object(batch.publish, "Buffer", return_value=api), \
+             patch.object(batch.publish, "Ledger", return_value=ledger), \
+             patch.object(batch.publish, "validate_state"), \
+             patch.object(batch, "wait_for_media", return_value=False) as wait:
+            log = batch.live_publish([item])
+        wait.assert_called_once_with(body["assets"][0]["video"]["url"])
+        api.create.assert_not_called()
+        self.assertIn("Pages media not ready", log[0])
+        self.assertEqual(ledger.data["entries"][0]["channels"]["youtube"]["status"], "pending")
+
+
+if __name__ == "__main__":
+    unittest.main()

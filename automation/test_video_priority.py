@@ -59,7 +59,7 @@ class PriorityTests(unittest.TestCase):
         original=copy.deepcopy(api.items)
         create=api.create
         def checked_create(body):
-            self.assertLess(publish.occupied(api.items,body['channelId']),10)
+            self.assertLess(publish.occupied(api.items,body['channelId']),100)
             result=create(body)
             if body['mode']=='shareNow':result['status']='sent'
             return result
@@ -95,7 +95,7 @@ class PriorityTests(unittest.TestCase):
                         history=History()
                         cloud_newsletter.deliver(api,history,{})
                         for service in publish.CHANNELS:sent_newsletters.add((day,service))
-                    for cid in publish.ALL_CHANNELS.values():self.assertLessEqual(publish.occupied(api.items,cid),10)
+                    for cid in publish.ALL_CHANNELS.values():self.assertLessEqual(publish.occupied(api.items,cid),100)
                 advance(datetime.combine(day,time(23,59),tz))
                 for service,cid in publish.ALL_CHANNELS.items():
                     delivered=[p for p in api.items if p['channelId']==cid and p['status']=='sent'
@@ -128,12 +128,10 @@ class PriorityTests(unittest.TestCase):
             scheduled_images=[e for e in ledger.data['entries'] if e['kind']!='video']
             self.assertGreater(len(scheduled_images),7,'Images must keep replenishing alongside videos')
 
-    def test_tenth_slot_requires_release_before_newsletter(self):
+    def test_buffer_essentials_queue_ceiling_is_above_free_plan_limits(self):
         now=datetime.fromisoformat('2026-11-27T02:00:00+00:00')
-        with patch.object(rolling_queue,'newsletter_deadline',return_value=datetime.fromisoformat('2026-11-27T16:00:00+00:00')):
-            self.assertEqual(rolling_queue.capacity_limit('instagram','video',datetime.fromisoformat('2026-11-27T14:00:00+00:00'),[],now),10)
-            self.assertEqual(rolling_queue.capacity_limit('instagram','video',datetime.fromisoformat('2026-11-28T00:00:00+00:00'),[],now),9)
-            self.assertEqual(rolling_queue.capacity_limit('instagram','meme',now,[],now),9)
-
+        self.assertEqual(rolling_queue.capacity_limit('instagram','video',datetime.fromisoformat('2026-11-27T14:00:00+00:00'),[],now),100)
+        self.assertEqual(rolling_queue.capacity_limit('instagram','video',datetime.fromisoformat('2026-11-28T00:00:00+00:00'),[],now),100)
+        self.assertEqual(rolling_queue.capacity_limit('instagram','meme',now,[],now),100)
 
 if __name__=='__main__':unittest.main()

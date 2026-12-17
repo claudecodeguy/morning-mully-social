@@ -1,0 +1,5 @@
+{"items": [["You can't fix spike marks on the green.", "MYTH", "You can, as long as you don't hold up play. Rule 13.1c."],
+           ["You bump your ball on the green with your putter. That's a penalty.", "MYTH", "No penalty on the green. Just put it back. Rule 13.1d."],
+           ["You can putt with the flagstick left in.", "RULE", "Allowed since 2019. Hit it and you play it as it lies. Rule 13.2a."]],
+ "bgs": ["ai2_rule_spike.jpg", "ai2_r_nudge.jpg", "ai2_r_flagstick.jpg"],
+ "music": "mully_lofi.mp3", "music_start": 10}

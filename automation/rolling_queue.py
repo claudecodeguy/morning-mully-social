@@ -34,18 +34,8 @@ def newsletter_deadline(service, now):
 
 
 def capacity_limit(service, kind, due, posts, now):
-    import publish
-    if service == 'youtube':
-        return 10
-    if kind != 'video':
-        return 9
-    deadline = newsletter_deadline(service, now)
-    cid = publish.ALL_CHANNELS[service]
-    # The tenth slot is safe if a scheduled post releases it BEFORE the newsletter.
-    releases = [publish.instant(p['dueAt']) for p in posts if p['channelId'] == cid
-                and p['status'] == 'scheduled' and p.get('dueAt')]
-    return 10 if due < deadline or any(now < t < deadline for t in releases) else 9
-
+    # Buffer Essentials removed the Free-plan post cap. Keep a generous operational ceiling.
+    return 100
 
 def video_services(day, slot):
     """Choose channel targets while retaining the pre-rollout one-Short history."""
@@ -187,6 +177,25 @@ def refill(api, ledger, images, videos, now, live=False):
                                                 **{s:publish.ALL_CHANNELS[s] for s in entry['due']}}.items()
                 if service not in entry.get('excluded_services', [])}
 
+    def priority_predecessors(entry, service):
+        # A manually reserved batch must be delivered in its explicit per-channel order.
+        # Outside such a batch this is a no-op; published history remains untouched.
+        sequence = ledger.data.get('batch6_reorder_history', {}).get('sequence', [])
+        pid = entry['post_id']
+        preceding = sequence[:sequence.index(pid)] if pid in sequence else sequence
+        lookup = {e['post_id']: e for e in ledger.data['entries']}
+        times = []
+        for prior in preceding:
+            item = lookup.get(prior, {})
+            record = item.get('channels', {}).get(service, {})
+            if record.get('status') == 'sent':
+                continue
+            if record.get('status') != 'scheduled' or not item.get('due', {}).get(service):
+                return False, None
+            times.append(publish.instant(item['due'][service]))
+        return True, max(times, default=None)
+
+
     def send(entry, recovery=True):
         if entry['kind'] == 'video':
             entry.setdefault('schedule_day', min(publish.instant(t).astimezone(tz).date()
@@ -203,6 +212,13 @@ def refill(api, ledger, images, videos, now, live=False):
             retry_id = record['id'] if record and record['status'] == 'retryable' else None
             if record and not retry_id:
                 continue  # scheduled/sent/accepted IDs are NEVER recreated
+            order_floor = None
+            if entry['kind'] == 'video':
+                ready, order_floor = priority_predecessors(entry, service)
+                if not ready:
+                    log.append(f'WAITING: {entry["post_id"]}/{service}; earlier priority batch delivery')
+                    complete = False
+                    continue
             not_before = entry.get('retry_after', {}).get(service)
             if not_before and now < publish.instant(not_before):
                 log.append(f'WAITING: {entry["post_id"]}/{service}; Buffer limit cooldown')
@@ -235,7 +251,8 @@ def refill(api, ledger, images, videos, now, live=False):
             if entry['kind'] == 'video':
                 day = publish.instant(due).astimezone(tz).date()
                 candidates = [publish.instant(due)]
-                start = max(day, now.astimezone(tz).date())
+                start = max(day, now.astimezone(tz).date(),
+                            order_floor.astimezone(tz).date() if order_floor else day)
                 # Missing deliveries can move forward independently; successful
                 # channels and all existing scheduled posts remain untouched.
                 for offset in range(15 if recovery else 1):
@@ -243,6 +260,7 @@ def refill(api, ledger, images, videos, now, live=False):
                                           {service:cid}, slot=int(entry.get('slot',1)))
                     candidates.append(publish.instant(slots[service]))
                 chosen = next((t for t in candidates if safe_time(service,t,fresh,now,retry_id)
+                    and (order_floor is None or t > order_floor)
                     and (not retry_id or t > now + timedelta(hours=24))
                     and publish.occupied(fresh,cid) - bool(retry_id) <
                         capacity_limit(service,'video',t,fresh,now)), None)
@@ -327,6 +345,12 @@ def refill(api, ledger, images, videos, now, live=False):
     for entry in sorted(ledger.data['entries'], key=refill_priority):
         if set(entry['channels']) != set(services(entry)) or any(
                 r['status'] == 'retryable' for r in entry['channels'].values()):
+            row = rows.get(entry['post_id'])
+            approved = bool(row and (row['approval_status'] == 'APPROVED' if entry['kind'] == 'video'
+                                     else plan.eligible(row)))
+            if not approved:
+                log.append('BLOCKED PARTIAL ' + entry['post_id'] + ': content missing or approval revoked; existing channel posts preserved')
+                continue
             send(entry)
     daily_targets = plan.CONFIG.get('video_posts_per_day', {'instagram':1,'facebook':1,'youtube':1})
     default_slots = max(int(daily_targets.get(service,1)) for service in publish.ALL_CHANNELS)

@@ -57,50 +57,44 @@ def category(filename):
     return 'root' if parent == Path('.') else parent.name
 
 
+PUBLIC_COPY_FIELDS = ('instagram_caption', 'facebook_caption', 'youtube_title', 'youtube_description')
+INTERNAL_COPY = re.compile(r'\b(?:V\d{3,}|(?:0?[1-9]|\d{2})[A-Z]|MM[_-]\w+|batch\s*[-_]?[0-9]+)\b|\.mp4\b|\bGolf humour:\s*', re.I)
+
+def has_internal_copy(row):
+    return any(INTERNAL_COPY.search(row.get(field, '')) for field in PUBLIC_COPY_FIELDS)
+
+
 def generated_copy(row):
-    """Create conservative post copy from the filename/category; never invent a claim or scene."""
-    stem = Path(row['filename']).stem
-    stem = re.sub(r'^MM_B\d+_\d+_', '', stem, flags=re.I)
-    stem = re.sub(r'^(?:MM_)?(?:Nov\d+_)?\d+[_-]+', '', stem, flags=re.I)
-    stem = re.sub(r'^(?:myth|pov|rank|rules|tiger|trivia)[_-]*\d*[_-]*', '', stem, flags=re.I)
-    topic = re.sub(r'[_-]+', ' ', stem).strip()
-    topic = re.sub(r'\s+', ' ', topic).title() or 'Golf'
+    """Never derive public copy from a filename or internal ID."""
     group = category(row['filename'])
-    hashtags = '#Golf #GolfHumor #MorningMully'
-    if group == 'myth':
-        caption = f'Golf myth check: {topic}. What is your take?'
-        title = f'Golf Myth: {topic}'
-    elif group == 'pov':
-        caption = f'A golfer point of view: {topic}. Does this feel familiar?'
-        title = f'POV: {topic} | Golf'
-    elif group == 'rank':
-        caption = f'Golf ranking debate: {topic}. What would you put first?'
-        title = f'Golf Rankings: {topic}'
-    elif group == 'rules':
-        caption = f'A golf rules question about {topic}. What is your call?'
-        title = f'Golf Rules: {topic}'
-    elif group == 'tiger':
-        caption = 'A Tiger Woods golf moment for your feed. Which one stands out to you?'
-        title = f'Tiger Woods: {topic}'
-    elif group == 'trivia':
-        caption = f'Golf trivia: {topic}. What is your answer?'
-        title = f'Golf Trivia: {topic}'
-    else:
-        caption = f'Golf humour: {topic}. Tag the golfer this reminds you of.'
-        title = f'{topic} | Golf Humour'
+    captions = {
+        'myth': 'Golf advice sounds a lot better before you try it on the course.',
+        'rules': 'The rules of golf are easy until your score depends on the answer.',
+        'trivia': 'The clubhouse debate starts here. How well do you know golf?',
+        'tiger': 'Some golf moments are worth watching again and again.',
+        'rank': 'Every foursome has a different answer, and somehow everybody is right.',
+    }
+    evergreen = (
+        'The scorecard never mentions how good the practice swing looked.',
+        'A round of golf is a very expensive way to learn humility.',
+        'Golf: four hours of negotiating with yourself and calling it recreation.',
+        'The only thing more optimistic than a golfer is the golfer booking another round.',
+    )
+    digest = hashlib.sha256(row['filename'].encode()).digest()
+    caption = captions.get(group, evergreen[digest[0] % len(evergreen)])
     return {
         'instagram_caption': caption,
         'facebook_caption': caption,
-        'hashtags': hashtags,
-        'youtube_title': (title[:90] + ' #Shorts')[:100],
-        'youtube_description': caption + '\n\nMore golf from Morning Mully. #Shorts',
+        'hashtags': '#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer',
+        'youtube_title': caption[:85].rstrip('.,: ') + ' #Shorts',
+        'youtube_description': caption + '\n\nCheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=youtube&utm_medium=social&utm_campaign=shorts',
     }
 
 
 def fill_missing_copy(row):
     """Fill blanks only so supplied captions and titles remain unchanged."""
     for field, value in generated_copy(row).items():
-        if not row.get(field, '').strip():
+        if not row.get(field, '').strip() or (field in PUBLIC_COPY_FIELDS and INTERNAL_COPY.search(row.get(field, ''))):
             row[field] = value
 
 
@@ -143,7 +137,7 @@ def sync():
             row.update(post_id=f'V{number:03}', filename=name, category=category(name), sha256=digest,
                        public_url=public_url(name),
                        approval_status='APPROVED' if valid_mp4_header else 'BLOCKED',
-                       review_notes=('Auto-approved by repository owner instruction; copy generated conservatively from filename/category.'
+                       review_notes=('Auto-approved by repository owner instruction; filename-free fallback copy; replace with content-specific copy when available.'
                                      if valid_mp4_header else 'Blocked: file is not a valid MP4 container.'))
             row.update(generated_copy(row))
             records.append(row)
@@ -200,6 +194,8 @@ def write(records):
 
 
 def captions(row):
+    if has_internal_copy(row):
+        raise ValueError('Internal filename reference in public video copy: ' + row['post_id'])
     tags = row['hashtags'].strip()
     return {service: '\n\n'.join(s for s in [row[field].strip(), tags] if s)
             for service, field in [('instagram','instagram_caption'),('facebook','facebook_caption'),

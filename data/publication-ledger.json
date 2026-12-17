@@ -11678,7 +11678,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b234aa9b22d0a9fb2402691",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who gets generous once it's over.",

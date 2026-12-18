@@ -8777,7 +8777,7 @@
         },
         "facebook": {
           "id": "6b22e2865ee1b74468d1f210",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Three-putting is the only part of my game with reliable consistency.\n\nWhat's your most painful three-putt story?\n\n#ThreePutt #GolfPutting #GolfMemes #GolfHumor #WeekendGolfer",
@@ -8800,7 +8800,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-16T19:11:31.514326+00:00"
+          "scheduled_at": "2026-12-16T19:11:31.514326+00:00",
+          "published_at": "2026-12-18T18:05:24.591Z",
+          "published_confirmed_at": "2026-12-18T18:55:35.911298+00:00"
         }
       },
       "content_test": true
@@ -11962,7 +11964,7 @@
       "channels": {
         "facebook": {
           "id": "6b2490ca1944729d889fcb97",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, your drive is gone in the trees and there's a group waiting behind you. What's the move?",
@@ -11982,7 +11984,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
               }
             }
-          }
+          },
+          "published_at": "2026-12-18T18:03:51.896Z",
+          "published_confirmed_at": "2026-12-18T18:55:35.911383+00:00"
         }
       }
     },

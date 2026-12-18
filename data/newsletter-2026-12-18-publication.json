@@ -52,7 +52,7 @@
       "sent_at": "2026-12-18T18:57:09.342438+00:00"
     },
     "facebook": {
-      "status": "scheduled",
+      "status": "sent",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -97,7 +97,8 @@
           }
         }
       },
-      "buffer_id": "6b255cca818e37f1e72dbdde"
+      "buffer_id": "6b255cca818e37f1e72dbdde",
+      "sent_at": "2026-12-18T18:57:10.891551+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/rory-s-150-yard-putter",

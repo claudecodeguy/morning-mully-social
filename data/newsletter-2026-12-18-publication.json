@@ -49,6 +49,53 @@
         }
       },
       "buffer_id": "6b255cc5b0080467bdb66ddc"
+    },
+    "facebook": {
+      "status": "pending",
+      "payload": {
+        "channelId": "6af7463d62b70b94b01dd7b0",
+        "mode": "customScheduled",
+        "schedulingType": "automatic",
+        "dueAt": "2026-12-18T16:30:00Z",
+        "text": "Rory hit a putter 150 yards and finished about 5 feet away.\n\nTeam Scheffler won 8-2, Scottie talks patience, and Srixon Tour balls are $20 a dozen when buying 3.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Read the full issue and subscribe:\n\nHow far could you hit your putter?\n\nhttps://morningmully.beehiiv.com/p/rory-s-150-yard-putter\n\n#golf #rorymcilroy",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/a1279d8b04c62b9a93fb0cbf45134e287106d4e8/assets/newsletters/carousel-2026-12-18-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/aba267d0a7a1b61ad44f4d19de2b39345aa0d347/assets/newsletters/carousel-2026-12-18-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/b932764dbc09849ce23e6b97bcb0f91ef29dd5d0/assets/newsletters/carousel-2026-12-18-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/74a29d9dd706f7cd2be719b1ac11b358c75f8981/assets/newsletters/carousel-2026-12-18-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/e532c107d5df7bee90a3e3b5fa592a76a2a30ac2/assets/newsletters/carousel-2026-12-18-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/61f97158f5f9ddc66c5f3aa40557da12ed4cc272/assets/newsletters/carousel-2026-12-18-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "facebook": {
+            "type": "post"
+          }
+        }
+      }
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/rory-s-150-yard-putter",

@@ -11453,7 +11453,7 @@
       "channels": {
         "facebook": {
           "id": "6b23416ba514303c4dca73e9",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "My best cheap round was 9 holes on a cottage course in terrible shape, and I had a blast. Tell me if your expensive one was worth it.",
@@ -11473,7 +11473,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
               }
             }
-          }
+          },
+          "published_at": "2026-12-18T01:02:28.933Z",
+          "published_confirmed_at": "2026-12-18T02:47:35.266999+00:00"
         }
       }
     },
@@ -11866,7 +11868,7 @@
       "channels": {
         "facebook": {
           "id": "6b234abc7f34d5a51fcd90c6",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Rule or myth? Answer before it flips. Your whole group has done this one.",
@@ -11885,11 +11887,13 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-18T02:01:48.749Z",
+          "published_confirmed_at": "2026-12-18T02:47:35.267019+00:00"
         },
         "instagram": {
           "id": "6b234ac2b22d0a9fb2402aa6",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Answer before it flips. Your whole group has done this one.",
@@ -11909,11 +11913,13 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-18T02:03:01.105Z",
+          "published_confirmed_at": "2026-12-18T02:47:35.267022+00:00"
         },
         "youtube": {
           "id": "6b234ac8f2e4ce8c6e550c05",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Answer before it flips. Your whole group has done this one.",
@@ -11937,7 +11943,9 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-18T02:01:34.394Z",
+          "published_confirmed_at": "2026-12-18T02:47:35.267025+00:00"
         }
       }
     },

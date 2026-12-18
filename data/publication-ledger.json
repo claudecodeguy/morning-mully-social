@@ -8747,7 +8747,7 @@
       "channels": {
         "instagram": {
           "id": "6b22e27e3cd13139e9c74770",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Three-putting is the only part of my game with reliable consistency.\n\nWhat's your most painful three-putt story?\n\n#ThreePutt #GolfPutting #GolfMemes #GolfHumor #WeekendGolfer",
@@ -8771,7 +8771,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-16T19:11:31.514326+00:00"
+          "scheduled_at": "2026-12-16T19:11:31.514326+00:00",
+          "published_at": "2026-12-18T14:08:49.035Z",
+          "published_confirmed_at": "2026-12-18T16:00:38.126253+00:00"
         },
         "facebook": {
           "id": "6b22e2865ee1b74468d1f210",

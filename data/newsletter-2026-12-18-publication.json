@@ -1,0 +1,85 @@
+{
+  "issue_date": "2026-12-18",
+  "channels": {},
+  "issue_url": "https://morningmully.beehiiv.com/p/rory-s-150-yard-putter",
+  "issue_title": "Rory's 150-yard putter",
+  "carousel": {
+    "slides": {
+      "issue_url": "https://morningmully.beehiiv.com/p/rory-s-150-yard-putter",
+      "issue_date": "Dec. 18",
+      "issue_day": "Friday",
+      "hook": {
+        "label": "RORY'S PUTTER",
+        "setup": "At the Golf Channel Games, Rory hit a putter",
+        "big": "150",
+        "big_suffix": "yards",
+        "mike_line": null,
+        "teaser": "Rory, Scheffler and weekend golf deals"
+      },
+      "story": {
+        "label": "THE BIG STORY",
+        "headline": "Rory's putter trick wasn't enough",
+        "bullets": [
+          "**Rory** opened the putter face and aimed as far left as he could.",
+          "**Rory** finished about 5 feet away at Wednesday's Golf Channel Games.",
+          "**Team Scheffler** beat Team McIlroy 8-2."
+        ],
+        "mike_label": "MIKE",
+        "mike_line": null
+      },
+      "quote": {
+        "label": "PRO TALK",
+        "headline": "Scheffler on patience",
+        "quote": "I learned kind of a lot of patience, and that was more forced upon me,",
+        "context": "The world No. 1 said he played some good golf but no great golf.",
+        "mike_line": null
+      },
+      "deals": {
+        "headline": "Weekend golf deals",
+        "items": [
+          {
+            "badge": "3 FOR $60",
+            "name": "Srixon Trispeed Tour",
+            "detail": "Worldwide Golf Shops. $20 a dozen when buying 3.",
+            "price": "$20",
+            "was_price": "$29.99"
+          },
+          {
+            "badge": null,
+            "name": "Palladium putting mat",
+            "detail": "Golf Galaxy",
+            "price": "$99.99",
+            "was_price": "$119.99"
+          }
+        ],
+        "mike_line": null
+      },
+      "number": {
+        "big": "150",
+        "line": "Yards Rory hit a putter on Wednesday",
+        "context": "The ball stopped about 5 feet away.",
+        "source": "Golf Channel Games"
+      },
+      "caption": "Rory hit a putter 150 yards and finished about 5 feet away.\n\nTeam Scheffler won 8-2, Scottie talks patience, and Srixon Tour balls are $20 a dozen when buying 3.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nHow far could you hit your putter?",
+      "hashtags_instagram": [
+        "#golf",
+        "#rorymcilroy",
+        "#golfdeals",
+        "#pgatour",
+        "#golfhumor"
+      ],
+      "hashtags_facebook": [
+        "#golf",
+        "#rorymcilroy"
+      ]
+    },
+    "image_urls": [
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/a1279d8b04c62b9a93fb0cbf45134e287106d4e8/assets/newsletters/carousel-2026-12-18-slide1.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/aba267d0a7a1b61ad44f4d19de2b39345aa0d347/assets/newsletters/carousel-2026-12-18-slide2.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/b932764dbc09849ce23e6b97bcb0f91ef29dd5d0/assets/newsletters/carousel-2026-12-18-slide3.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/74a29d9dd706f7cd2be719b1ac11b358c75f8981/assets/newsletters/carousel-2026-12-18-slide4.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/e532c107d5df7bee90a3e3b5fa592a76a2a30ac2/assets/newsletters/carousel-2026-12-18-slide5.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/61f97158f5f9ddc66c5f3aa40557da12ed4cc272/assets/newsletters/carousel-2026-12-18-slide6.png"
+    ]
+  }
+}

@@ -12007,7 +12007,7 @@
       "channels": {
         "facebook": {
           "id": "6b2490d14487d8c96914ed5d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I never regret anything golf related, so I'm no help here. Your turn.",
@@ -12027,7 +12027,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
               }
             }
-          }
+          },
+          "published_at": "2026-12-19T01:02:19.389Z",
+          "published_confirmed_at": "2026-12-19T02:11:48.858739+00:00"
         }
       }
     },

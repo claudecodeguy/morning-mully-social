@@ -12030,6 +12030,40 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Bba8da0023b847cb1078fb419",
+      "kind": "batch",
+      "batch_date": "2026-12-19",
+      "batch_file": "1300_settle_this.png",
+      "due": {
+        "facebook": "2026-12-19T13:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Casual round, a twosome is on your heels every hole and your foursome is in no hurry. What's the call?",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-19T13:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-19/1300_settle_this.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

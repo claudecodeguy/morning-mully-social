@@ -12044,7 +12044,7 @@
       "channels": {
         "facebook": {
           "id": "6b25e20947b676a5064227b9",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Casual round, a twosome is on your heels every hole and your foursome is in no hurry. What's the call?",
@@ -12064,7 +12064,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
               }
             }
-          }
+          },
+          "published_at": "2026-12-19T18:02:14.611Z",
+          "published_confirmed_at": "2026-12-19T18:28:14.259016+00:00"
         }
       }
     },

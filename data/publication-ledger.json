@@ -12121,7 +12121,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b2733c7c7a6e541bd021e2d",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I think the range before a round is overrated. I've had better rounds when I skip it. Talk me out of it.",

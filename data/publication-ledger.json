@@ -9131,7 +9131,7 @@
         },
         "instagram": {
           "id": "6b233abb55ab2eb5f032fd9e",
-          "status": "sending",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "schedulingType": "automatic",
@@ -9153,7 +9153,9 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:30:00Z"
+          "scheduled_at": "2026-12-17T01:30:00Z",
+          "published_at": "2026-12-20T00:06:13.808Z",
+          "published_confirmed_at": "2026-12-20T00:59:22.720525+00:00"
         },
         "youtube": {
           "id": "6b233ad65124c03760f56539",

@@ -12124,7 +12124,7 @@
       "channels": {
         "facebook": {
           "id": "6b2733c7c7a6e541bd021e2d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "I think the range before a round is overrated. I've had better rounds when I skip it. Talk me out of it.",
@@ -12144,7 +12144,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
               }
             }
-          }
+          },
+          "published_at": "2026-12-20T18:02:11.807Z",
+          "published_confirmed_at": "2026-12-20T18:24:22.332406+00:00"
         }
       }
     },

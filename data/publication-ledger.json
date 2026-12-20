@@ -12087,7 +12087,7 @@
       "channels": {
         "facebook": {
           "id": "6b25e21047b676a506422cf2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Mine was a 3 hybrid over the trees onto an island green for my only eagle. Beat that.",
@@ -12107,7 +12107,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
               }
             }
-          }
+          },
+          "published_at": "2026-12-20T01:01:41.331Z",
+          "published_confirmed_at": "2026-12-20T05:42:53.690158+00:00"
         }
       }
     },

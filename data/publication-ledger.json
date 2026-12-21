@@ -9211,7 +9211,7 @@
       "channels": {
         "facebook": {
           "id": "6b233abeee13432a33a14526",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "schedulingType": "automatic",
@@ -9232,11 +9232,13 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:30:00Z"
+          "scheduled_at": "2026-12-17T01:30:00Z",
+          "published_at": "2026-12-21T00:02:54.691Z",
+          "published_confirmed_at": "2026-12-21T02:04:38.833174+00:00"
         },
         "instagram": {
           "id": "6b233abf5124c03760f5622f",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "schedulingType": "automatic",
@@ -9258,11 +9260,13 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:30:00Z"
+          "scheduled_at": "2026-12-17T01:30:00Z",
+          "published_at": "2026-12-21T00:07:01.533Z",
+          "published_confirmed_at": "2026-12-21T02:04:38.833194+00:00"
         },
         "youtube": {
           "id": "6b233ad8b6be098f59486034",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "schedulingType": "automatic",
@@ -9288,7 +9292,9 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:28:56.191Z"
+          "scheduled_at": "2026-12-17T01:28:56.191Z",
+          "published_at": "2026-12-21T00:02:45.266Z",
+          "published_confirmed_at": "2026-12-21T02:04:38.833197+00:00"
         }
       },
       "sha256": "5492a58e562160edbccc6451ee60f4d0519f316aa184bfb644ab219af5aefa16",
@@ -12161,7 +12167,7 @@
       "channels": {
         "facebook": {
           "id": "6b2733cdcdca2b4c2a5115e0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Cart path bounces count, but tell us if it had help.",
@@ -12181,7 +12187,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
               }
             }
-          }
+          },
+          "published_at": "2026-12-21T01:02:06.716Z",
+          "published_confirmed_at": "2026-12-21T02:04:38.833251+00:00"
         }
       }
     },

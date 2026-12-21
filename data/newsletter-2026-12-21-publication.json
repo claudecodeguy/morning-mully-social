@@ -51,7 +51,7 @@
       "buffer_id": "6b2951eb85150c57a8f95a5b"
     },
     "facebook": {
-      "status": "pending",
+      "status": "accepted",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -95,7 +95,8 @@
             "type": "post"
           }
         }
-      }
+      },
+      "buffer_id": "6b2951f1c1e8351610c6e35e"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/who-would-you-pick-for-a-two-man-scramble",

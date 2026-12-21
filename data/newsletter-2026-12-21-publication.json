@@ -52,7 +52,7 @@
       "sent_at": "2026-12-21T19:00:36.781774+00:00"
     },
     "facebook": {
-      "status": "scheduled",
+      "status": "sent",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -97,7 +97,8 @@
           }
         }
       },
-      "buffer_id": "6b2951f1c1e8351610c6e35e"
+      "buffer_id": "6b2951f1c1e8351610c6e35e",
+      "sent_at": "2026-12-21T19:00:37.947340+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/who-would-you-pick-for-a-two-man-scramble",

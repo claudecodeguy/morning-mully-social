@@ -12204,7 +12204,7 @@
       "channels": {
         "facebook": {
           "id": "6b2884ee69ca630ae265f3bc",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Your buddy already booked the tee time. Are you going, or did something suddenly come up?",
@@ -12224,7 +12224,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
               }
             }
-          }
+          },
+          "published_at": "2026-12-21T18:04:28.909Z",
+          "published_confirmed_at": "2026-12-21T18:58:50.641972+00:00"
         }
       }
     },

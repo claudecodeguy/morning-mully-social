@@ -2,7 +2,7 @@
   "issue_date": "2026-12-21",
   "channels": {
     "instagram": {
-      "status": "pending",
+      "status": "accepted",
       "payload": {
         "channelId": "6af61a2f62b70b94b00da2ab",
         "mode": "customScheduled",
@@ -47,7 +47,8 @@
             "shouldShareToFeed": true
           }
         }
-      }
+      },
+      "buffer_id": "6b2951eb85150c57a8f95a5b"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/who-would-you-pick-for-a-two-man-scramble",

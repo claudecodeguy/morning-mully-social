@@ -49,6 +49,53 @@
         }
       },
       "buffer_id": "6b2951eb85150c57a8f95a5b"
+    },
+    "facebook": {
+      "status": "pending",
+      "payload": {
+        "channelId": "6af7463d62b70b94b01dd7b0",
+        "mode": "customScheduled",
+        "schedulingType": "automatic",
+        "dueAt": "2026-12-21T16:30:00Z",
+        "text": "David and Brady Duval won the PNC at 27 under, ten years after Brady carried his dad's bag there.\n\nThe Duvals split $200,000, Tiger drew 387,000 viewers for his first round at the Hero, and Wilson Staff balls are about $33 a dozen with the deal.\n\nThis was Monday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Read the full issue and subscribe:\n\nWho's your dream scramble partner, and who's carrying who?\n\nhttps://morningmully.beehiiv.com/p/who-would-you-pick-for-a-two-man-scramble\n\n#golf #pncchampionship",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/787239dd8e22c20be5061a7d68cbc0602e3f5aeb/assets/newsletters/carousel-2026-12-21-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/d81d8d5352bcf50fd16b38d59971af398080c72b/assets/newsletters/carousel-2026-12-21-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/255f120c2593514ff484efaad5868611d5664248/assets/newsletters/carousel-2026-12-21-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/aeebfb144d228349355137548228a7dfe1a16075/assets/newsletters/carousel-2026-12-21-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/ac4f0b9345a9596c3ebd6dbc97e5a325d6793fdd/assets/newsletters/carousel-2026-12-21-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/fafbea80b46a50d9163de4e2e6a1d3c09abd0a47/assets/newsletters/carousel-2026-12-21-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "facebook": {
+            "type": "post"
+          }
+        }
+      }
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/who-would-you-pick-for-a-two-man-scramble",

@@ -12230,7 +12230,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b2884f41ade8fa540d9e2b2",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A dozen new balls is a perfectly good answer. How long they last me depends on the day.",

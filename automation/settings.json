@@ -24,7 +24,7 @@
     "Saturday": "video",
     "Sunday": "video"
   },
-  "video_time": "19:00",
+  "video_time": "17:00",
   "video_queue_days": 2,
   "video_posts_per_day": {
     "instagram": 2,
@@ -84,15 +84,15 @@
   "video_post_times": {
     "facebook": [
       "10:00",
-      "19:00"
+      "17:00"
     ],
     "instagram": [
       "12:00",
-      "19:00"
+      "17:00"
     ],
     "youtube": [
       "12:00",
-      "19:00"
+      "17:00"
     ]
   },
   "daily_image_time": "15:00",

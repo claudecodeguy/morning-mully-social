@@ -12318,7 +12318,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b29d6c8b3b57be55d0d80d0",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tiger for me. GOAT of the GOATs.",

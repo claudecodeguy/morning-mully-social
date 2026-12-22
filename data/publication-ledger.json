@@ -12307,6 +12307,40 @@
           }
         }
       }
+    },
+    {
+      "post_id": "B3f0d0a0d4aa41c99dc842e26",
+      "kind": "batch",
+      "batch_date": "2026-12-22",
+      "batch_file": "2000_question.png",
+      "due": {
+        "facebook": "2026-12-22T20:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Tiger for me. GOAT of the GOATs.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-22T20:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-22/2000_question.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

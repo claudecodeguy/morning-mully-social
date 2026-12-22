@@ -12284,7 +12284,7 @@
       "channels": {
         "facebook": {
           "id": "6b29d6c1b73269c5661250a7",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "The guy with the honor is still digging through his bag for a tee. Do you hit or wait?",
@@ -12304,7 +12304,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
               }
             }
-          }
+          },
+          "published_at": "2026-12-22T18:03:24.899Z",
+          "published_confirmed_at": "2026-12-22T19:42:40.959672+00:00"
         }
       }
     },

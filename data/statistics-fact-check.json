@@ -1,0 +1,872 @@
+{
+  "review_date": "2026-12-02",
+  "scope": "All 70 statistics.csv entries, associated graphic text, captions and alt text. VERIFIED means the complete substantive claim set was supported; other statuses are not verification. Queue state is intentionally preserved.",
+  "entries": {
+    "S001": {
+      "status": "VERIFIED",
+      "image_claims": "Phil Mickelson: oldest major champion, 50 years 11 months 7 days, 2021 PGA.",
+      "finding": "PGA TOUR final-round notes confirm event, age and oldest-winner distinction (men's professional majors).",
+      "sources": [
+        "https://pgatourmedia.pgatourhq.com/static-assets/page/files/tours/2021/pgatour/pgachampionship/roundInfo/R4Notes.pdf"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S001.jpg",
+      "image_sha256": "e7889d5130214be4fa372c01c1f61875d430a32f0b70c6a25591bcab6f8a3c95",
+      "content_sha256": "0b0842b4a82bafd4ea56d299db6148dc6086172cb8bf7ba760c924202ed35e07"
+    },
+    "S002": {
+      "status": "VERIFIED",
+      "image_claims": "Cameron Young: seven runner-up finishes before first win, 2025 Wyndham.",
+      "finding": "Official event report confirms seven runner-ups and six-stroke first TOUR victory.",
+      "sources": [
+        "https://www.pgatour.com/article/news/daily-wrapup/2025/08/03/cameron-young-matches-tournament-scoring-record-en-route-to-first-career-tour-victory-at-wyndham-championship-sedgefield"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S002.jpg",
+      "image_sha256": "5c32854f1251786402aeeadbc472973aeb37bf518a03d14fe86b22a7145a7d61",
+      "content_sha256": "49821fabfe3fc10245f4f4d041a4f6f911fff624a3a14ed97ebdde4dc16dc32d"
+    },
+    "S003": {
+      "status": "VERIFIED",
+      "image_claims": "Ludvig Aberg: turned professional June 2023; Ryder Cup September 2023 before a major; first ever.",
+      "finding": "PGA TOUR account confirms the unprecedented Ryder Cup-before-major route and 2023 professional transition.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2023/09/25/ludvig-aberg-leaps-from-pga-tour-u-to-ryder-cup-in-rome",
+        "https://www.rydercup.com/news-media/meet-team-europe",
+        "https://www.rydercup.com/news-media/a-closer-look-at-the-ryder-cup-rookies?webview=1"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S003.jpg",
+      "image_sha256": "e9a7c9c39945225c502f632a2cacdff82bd487a6b29027fdeaebdcb04153b379",
+      "content_sha256": "0420879c15d26a27234fd8964d671d32c66b1dbf4e222d9f156f77e4519db91b"
+    },
+    "S004": {
+      "status": "VERIFIED",
+      "image_claims": "Lydia Ko: youngest world No. 1 male or female, 17 years 9 months 9 days, February 2015.",
+      "finding": "LPGA Hall of Fame announcement gives the exact age and February 2, 2015 ranking date.",
+      "sources": [
+        "https://prod.lpga.com/news/2024/lydia-ko-qualifies-for-the-lpga-hall-of-fame"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S004.jpg",
+      "image_sha256": "7bee190a24721912ea87f3b0cfe6205b50911645f41e76d7d1bac90e9b122374",
+      "content_sha256": "465f4cc81bfe0a6c5aeb3628a6f306cdc04ab38c4890eae1ccb736c977353800"
+    },
+    "S005": {
+      "status": "VERIFIED",
+      "image_claims": "Nelly Korda: five consecutive starts and victories in 2024, LPGA record tied.",
+      "finding": "LPGA final-round recap confirms fifth win at Chevron, tying Lopez and Sorenstam. Consecutive starts, not five consecutive calendar events.",
+      "sources": [
+        "https://media.lpga.com/docs/librariesprovider3/chevron-championship/chevron-championship-final-round-recap-from-kpmg.pdf"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S005.jpg",
+      "image_sha256": "f5dbf7f8d12459d4e1ce96b127fb4de05f52487766f4b6e86f93fda6264637f0",
+      "content_sha256": "7806edfb55c7eda91bbaf4492edacf583872dd8f80d51d990814f8c0fe67d666"
+    },
+    "S006": {
+      "status": "CORRECTION_REQUIRED",
+      "image_claims": "Rory McIlroy: 11 years between 2014 and 2025 major wins, then career Grand Slam.",
+      "finding": "Grand Slam is confirmed, but graphic states 11 years without qualification. Actual gap was 3,900 days (about 10 years 8 months). Replace with nearly 11 years; caption also starts with an unqualified eleven years.",
+      "sources": [
+        "https://www.europeantour.com/dpworld-tour/news/articles/detail/with-this-win-rory-mcilroy-the-masters/"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S006.jpg",
+      "image_sha256": "a0f502da1fa6d18aeb8a3879688d98c2dab30d5896ffcdb5c3c23e3af1d75858",
+      "content_sha256": "bbc0bc10cb2cc1ae9ce86629a105fb0ec281ee8119634c7ba204a5422a5a2fdd"
+    },
+    "S007": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler 2024: 84% top-10 rate; 16 top-10s in 19 starts; no missed cuts.",
+      "finding": "TOUR season announcement confirms 16/19 and zero missed cuts; 16/19*100 = 84.21%, consistent with rounded graphic and 84.2% caption.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2024/12/10/2024-fedexcup-champion-scottie-scheffler-named-pga-tour-player-of-the-year-jack-nicklaus-award-third-straight-season"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S007.jpg",
+      "image_sha256": "100f27e32b3efd3bca9541a8830c910b49bd25c7436124d14baccedcbb9175c6",
+      "content_sha256": "5141dcd55e8446c402462d5e24db635dcf1310d9023b6435dd7d26fc92c2923f"
+    },
+    "S008": {
+      "status": "VERIFIED",
+      "image_claims": "Tiger Woods: PGA TOUR record 142 consecutive cuts, 1998-2005.",
+      "finding": "Official TOUR cuts record confirms 142, starting at 1998 Buick and ending with missed cut at 2005 Byron Nelson. This is the TOUR-defined streak, including no-cut events.",
+      "sources": [
+        "https://www.pgatour.com/stats/detail/2-51-95"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S008.jpg",
+      "image_sha256": "ce756f7a083de924a43a252bd0eaa9cc39622940d142420846f7627e2ec640d7",
+      "content_sha256": "9c35e489f0c817643e9f30c854020d1a050d9d9b71d09ef6515b4b50f46419de"
+    },
+    "S009": {
+      "status": "VERIFIED",
+      "image_claims": "Fleetwood: first TOUR win in 164th start, after 30 top-fives, 2025 TOUR Championship.",
+      "finding": "TOUR payout report confirms first win in 164 starts; event report confirms 30 prior top-fives and FedExCup title.",
+      "sources": [
+        "https://www.pgatour.com/pt/article/news/betting-dfs/2025/08/24/points-payouts-prize-money-fedexcup-east-lake-atlanta-10-million-fleetwood-scheffler",
+        "https://www.pgatour.com/article/news/latest/2025/08/24/tommy-fleetwood-breaks-through-wins-tour-championship-fedexcup-atlanta-east-lake"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S009.jpg",
+      "image_sha256": "2028782b229aa7df7004a7bfe4f392349b43a1e45caf4b39891382376ab026e1",
+      "content_sha256": "0533d74fd9a4fa48108bc60fc9d3ce2100f814bb85e6a218ba1d3e06dcb4f8f5"
+    },
+    "S010": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Xander Schauffele: 72 consecutive cuts, 1,391 days, April 2022-January 2026; longest since Tiger.",
+      "finding": "72 is confirmed, but official Farmers round-two notes state 1,393 days since 2022 Masters; graphic/caption say 1,391. Resolve date endpoints and longest-since comparison before release. No full-claim verification.",
+      "sources": [
+        "https://pgatourmedia.pgatourhq.com/static-assets/page/files/tours/2026/pgatour/farmersinsuranceopen/roundInfo/R2_Notes.pdf"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S010.jpg",
+      "image_sha256": "a9d5f6737148657bfd40f9da2fe5bd496249e852a7f86ccd3eb529d4e96f464b",
+      "content_sha256": "88232162e753db3ea591aadde25e0b5d05fe3ea932fc341fd3fec9d440c02137"
+    },
+    "S011": {
+      "status": "VERIFIED",
+      "image_claims": "Tiger Woods: 683 weeks world No. 1, 13.1 years; Greg Norman next with 331.",
+      "finding": "OWGR confirms 683 and Norman 331; 683/52 = 13.13 years, rounded to 13.1.",
+      "sources": [
+        "https://www.owgr.com/news/official-world-golf-ranking-2000th-edition",
+        "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S011.jpg",
+      "image_sha256": "0eef312460efb3a427f098a686bb50dc9e6af5c159fdd47934ced23c4d5cb7b1",
+      "content_sha256": "a7f61b5978363ebb83496e0c19f0dd9c91cadb07c5b7e6f53ad66b919f6e0d5c"
+    },
+    "S012": {
+      "status": "VERIFIED",
+      "image_claims": "Tiger Woods: 281 consecutive weeks No. 1, June 12 2005-October 30 2010.",
+      "finding": "Official TOUR ranking-streak table matches exact dates and 281-week total.",
+      "sources": [
+        "https://www.pgatour.com/stats/detail/2-46-857"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S012.jpg",
+      "image_sha256": "59acb7511ebfa240854dd36b2e649c060ca4827ac40892456c5166f13e9c8a45",
+      "content_sha256": "08f9ebb8a2881f81baa2c99da76599e77099a30cbd7f21a718e964c10b479cd9"
+    },
+    "S013": {
+      "status": "VERIFIED",
+      "image_claims": "Tiger Woods: 15-stroke win at 2000 U.S. Open, largest men's major margin.",
+      "finding": "USGA records confirm largest margin; TOUR recap gives -12 versus runners-up +3.",
+      "sources": [
+        "https://www.usga.org/content/dam/usga/images/media/2015-usga-media-guide.pdf#page=51",
+        "https://www.pgatour.com/article/news/latest/2020/07/13/ranking-tiger-woods-nine-wins-2000-season"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S013.jpg",
+      "image_sha256": "3a8c01d424ae1fa0fc0c6de2ca1c54a4075bdf2e5264953b1c4ea23ee7e1ab0e",
+      "content_sha256": "827a0d988a784e14b940c0aaeb09c908bb71c10afcf4a4d583947d35c6f61361"
+    },
+    "S014": {
+      "status": "VERIFIED",
+      "image_claims": "Tiger Woods: 55 of 59 shared/outright 54-hole TOUR leads converted, 93.2%.",
+      "finding": "USGA account confirms 55/59; calculation is 93.2203%, rounding to 93.2%.",
+      "sources": [
+        "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S014.jpg",
+      "image_sha256": "57a8c3bfe86102d39fbeec009c140e0275d25828380ffa5fffa77ffcb2b633a5",
+      "content_sha256": "6df68bf7051172bde2278a350072a91166a92db06658a6c81ef1b63ccf4db70a"
+    },
+    "S015": {
+      "status": "VERIFIED",
+      "image_claims": "Tiger Woods: three U.S. Junior Amateurs, three U.S. Amateurs, three U.S. Opens.",
+      "finding": "USGA announcement lists juniors 1991-93, amateurs 1994-96 and Opens 2000/2002/2008.",
+      "sources": [
+        "https://www.usga.org/content/usga/home-page/articles/2026/02/us-amateur-medal-junior-am-trophy-tiger-woods.html"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S015.jpg",
+      "image_sha256": "dc1bdd5d289f10b9f82256032a0a7270e7ddb906cb87f13503a1dad752d2c268",
+      "content_sha256": "67bd1c9012fcaf13a5483fc7f147bf2553bbe7658520fc1c8a602f24a82ae78a"
+    },
+    "S016": {
+      "status": "CORRECTION_REQUIRED",
+      "image_claims": "Tiger Slam: final three majors of 2000 plus 2001 Masters; only golfer ever to hold all four professional majors at once.",
+      "finding": "Men's Tiger Slam is correct, but only golfer ever is too broad: LPGA identifies Mickey Wright's four consecutive professional majors in 1961-62. Qualify graphic and caption to men.",
+      "sources": [
+        "https://www.lpga.com/news/2013/ricoh-preview-inbee-park",
+        "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S016.jpg",
+      "image_sha256": "2a75ca142184f5207f6aea185c4a91d6fc3b51088f2bc04fde4a73df88d32084",
+      "content_sha256": "4261d3d1b2b1847df07427f5a0301bad5bd5be99656f698a79a8ec1e21be71bb"
+    },
+    "S017": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: seven PGA TOUR wins in 2024, most since Woods seven in 2007.",
+      "finding": "Official 2024 Player of Year release confirms season wins and comparison.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2024/12/10/2024-fedexcup-champion-scottie-scheffler-named-pga-tour-player-of-the-year-jack-nicklaus-award-third-straight-season"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S017.jpg",
+      "image_sha256": "699625024d793098a1e8723a6ea1e9aaea2b6a8a93d1675f43ef14c048fa900b",
+      "content_sha256": "4434f69abdbdf455bdbc458d15caa048b4f249dca6472cfdc250fbdf268be8ce"
+    },
+    "S018": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: six TOUR wins before July 1 in 2024, first since Palmer 1962.",
+      "finding": "TOUR season documentary script explicitly confirms six before July 1 and Palmer 1962.",
+      "sources": [
+        "https://internationalmedia.pgatour.com/uploads/special_programs/12_scottie_24/24genschef-master-script-int-l-version.pdf#page=14"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S018.jpg",
+      "image_sha256": "2b99844fc156cc724701a5217f625b6233219557f01591227b6debbe8a5d5440",
+      "content_sha256": "4b2d2c7a1bc7e73dfebd35e4e315763b365399362006a12ed4d5d34cab430b91"
+    },
+    "S019": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: first successful PLAYERS defense; 2023/2024 wins; first 49 editions no repeat.",
+      "finding": "TOUR recap and 2024 preview confirm first defense at 50th edition.",
+      "sources": [
+        "https://www.pgatour.com/article/news/betting-dfs/2024/03/17/golfbet-recap-scottie-scheffler-makes-history-the-players-championship-title-defense",
+        "https://www.pgatour.com/article/news/latest/2024/03/11/the-players-tee-times-groupings-announced-for-rounds-1-2-scheffler-mcilroy-hovland-thomas-spieth-fowler"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S019.jpg",
+      "image_sha256": "b9c5e6b0eaab324968cf9bf7b9c27921f6e7db6edc1a4004203aef29a1fa299e",
+      "content_sha256": "ac8623e3fafac72d0c0a88ff78f8c9b2517e496937cad094c41d3a72c4b16f40"
+    },
+    "S020": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: first to win PLAYERS, Masters and TOUR Championship in same year, 2024.",
+      "finding": "Official season announcement confirms first PLAYERS/major/FedExCup sweep; identifies Masters and TOUR Championship victories.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2024/12/10/2024-fedexcup-champion-scottie-scheffler-named-pga-tour-player-of-the-year-jack-nicklaus-award-third-straight-season"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S020.jpg",
+      "image_sha256": "b673ddc42828fb228bd01395d4866eac537aa1e6236874668d991831750bb63f",
+      "content_sha256": "10e68b05ca86d9fbd0b2880f7279848e4e2c73e1ecf8c78deebf3decb822123b"
+    },
+    "S021": {
+      "status": "CORRECTION_REQUIRED",
+      "image_claims": "Scheffler: 68.01 actual average in 2024 versus TOUR 70.29; 67.99 in 2025; caption says sequel one-hundredth better.",
+      "finding": "2024 figures confirmed; 68.01 minus 67.99 is 0.02, not one-hundredth. Need caption correction and primary 2025 confirmation before whole record is checked.",
+      "sources": [
+        "https://www.pgatour.com/article/news/needtoknow/2024/12/10/five-statistics-that-explain-scottie-schefflers-dominance-fedexcup-championship-masters-the-players"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S021.jpg",
+      "image_sha256": "f233d56bc88d8a846c08c6a6f4b8a43875c24644512cb123f7c0e1b4b4cc60c5",
+      "content_sha256": "93cd663fc9e38999bf84c386ec59df51b016a231b980d3612e818d15420fa703"
+    },
+    "S022": {
+      "status": "VERIFIED",
+      "image_claims": "McIlroy: only three-time FedExCup winner, 2016/2019/2022; others at most two.",
+      "finding": "Current TOUR overview lists those three titles and other winners, including Scheffler 2024/2026.",
+      "sources": [
+        "https://beta.pgatour.com/fedexcup/overview"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S022.jpg",
+      "image_sha256": "fe6679f74a3a20dcc7807e2fa6dc872bffbbba2cebb3f4e9292a0028202ae67e",
+      "content_sha256": "de871a2c5e8ad03093127fe9802ed50e2af1bcb2ae60e367ce55212fac203cf9"
+    },
+    "S023": {
+      "status": "VERIFIED",
+      "image_claims": "McIlroy: three consecutive starts won in 2014: Open, WGC Bridgestone, PGA.",
+      "finding": "Official 2013-14 season review confirms the sequence and three consecutive starts.",
+      "sources": [
+        "https://www.pgatour.com/article/news/tour-insider/2014/09/17/2013-14-season-in-review"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S023.jpg",
+      "image_sha256": "91cd606a17bfac6d37af534a4ea25e6e9330058857df81a56399360406d22c05",
+      "content_sha256": "22fd090e67bf46178c3ad0403c68589e342c91e37043ebdb7ba3c830538f03ef"
+    },
+    "S024": {
+      "status": "VERIFIED",
+      "image_claims": "McIlroy: eight-shot 2012 PGA at Kiawah beat Nicklaus seven-shot record; second major.",
+      "finding": "PGA Championship history and TOUR media guide confirm margin, prior record and major win.",
+      "sources": [
+        "https://pgatourmedia.pgatourhq.com/static-assets/page/files/tours/2019/pgatour/pgachampionship/eventMediaGuide/Media_Guide.pdf#page=7",
+        "https://www.pgachampionship.com/history"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S024.jpg",
+      "image_sha256": "ba6fc26d250d8ef9727fb105abbf1e9b6dff20717c27c798b49709262e72fcb7",
+      "content_sha256": "bed05972c204315d9b0d41e59537354213f21dc5f6c8c17b79b7b401c01a8d2e"
+    },
+    "S025": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "McIlroy: 2011 U.S. Open -16, 268, reached -17, 12 records set/tied.",
+      "finding": "USGA records confirm 268; supplied record-count claim was not independently established from an accessible official record in this review. Retain hold pending full 12-record and -17 comparison.",
+      "sources": [
+        "https://www.usga.org/content/usga/home-page/media/online-media-center/usga-records/u-s--open-records.html",
+        "https://www.asapsports.com/show_interview.php?id=72129"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S025.jpg",
+      "image_sha256": "5310b8db08c724c907f57f6f3daa0a46fa03b125c580b6c7a6dd82f71751bc04",
+      "content_sha256": "cb1441ab9ea9ea84276f87af9149933e1db124846d4ac0702768a96c055deb00"
+    },
+    "S026": {
+      "status": "VERIFIED",
+      "image_claims": "Nicklaus: record 18 major wins, 19 major runner-ups.",
+      "finding": "Official TOUR statistics feature confirms both totals and records; sum is 37 top-two finishes.",
+      "sources": [
+        "https://www.pgatour.com/article/news/stats-report/2022/05/30/jack-nicklaus-numbers-the-memorial-tournament-muirfield-village-the-golden-bear"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S026.jpg",
+      "image_sha256": "fa1c5b3f250fddf763ad4748a254d8d9a8b9596b5981bb085f78983bba8b0515",
+      "content_sha256": "ec46380f51da94280d61866d858f3e64d21a83d19123bac8ed8166fd71ef0d66"
+    },
+    "S027": {
+      "status": "VERIFIED",
+      "image_claims": "Nelson: 11 consecutive wins and 18 total in 1945; Woods best nine wins.",
+      "finding": "TOUR media guide confirms Nelson totals; Woods wins-by-numbers confirms personal season maximum nine.",
+      "sources": [
+        "https://pgatourmedia.pgatourhq.com/static-assets/page/header/files/1971_pgatour.pdf#page=131",
+        "https://www.pgatour.com/article/news/latest/2018/09/23/tiger-woods-wins-record-stats-golf-all-time"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S027.jpg",
+      "image_sha256": "dcd148e6c84d8147552438d28cb92d3c290967e1b191c1ae27e73bd353e54af8",
+      "content_sha256": "b51420474a80e6531139b8e89f4dec312155aa581f93638ce8c14110a2b7013d"
+    },
+    "S028": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Whitworth: 88 LPGA wins; no professional golfer has more on a single major tour.",
+      "finding": "LPGA confirms 88 and compares with men, but graphic uses undefined single major tour scope. Verify/explain which tours are included before attesting the global superlative. The 88 LPGA total alone is supported.",
+      "sources": [
+        "https://www.lpga.com/lpga-hall-of-fame/kathy-whitworth"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S028.jpg",
+      "image_sha256": "d4ce643ee5d1db549f8c9f5a53e54f7b074f5806f9f34b7615df129435945de8",
+      "content_sha256": "36d5d97b8da146587fbbd7e54b4a9f4f5b2804f583a670b63704adc7d050c536"
+    },
+    "S029": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Sorenstam: only official LPGA sub-60, 59 (28 out/31 in), 13 under at Moon Valley 2001.",
+      "finding": "LPGA archived records confirm score, halves, venue and year. Only/remaining-only claim needs a current authoritative all-time check; 2012/2016 sources alone do not establish December 2026 exclusivity.",
+      "sources": [
+        "https://www.lpga.com/-/media/files/statistical-archives/alltimerecords.pdf",
+        "https://www.lpga.com/news/2016/2016-sorenstam-recieves-lifetime-achievement-award"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S029.jpg",
+      "image_sha256": "556e8c32c1a4c238f5c1addad8cc86c24bf0e12340bcf51bbf600de09c699dbd",
+      "content_sha256": "288622abcb3196465e0afe928c2c03a24e64c80bbae334f59055960f4c9c5b92"
+    },
+    "S030": {
+      "status": "VERIFIED",
+      "image_claims": "Furyk: only PGA TOUR 58; 27 out/31 in; 12 under, 14 fairways, 18 greens, eagle and ten birdies.",
+      "finding": "TOUR round retrospective confirms round details; current sub-60 inventory identifies Furyk as the 58 scorer. 2016 Travelers event, distinct from other tours.",
+      "sources": [
+        "https://www.pgatour.com/article/news/long-form/2017/06/20/one-year-later-jim-furyk-record-58-travelers",
+        "https://www.pgatour.com/article/news/latest/2018/08/16/shoot-score-59-58-pga-tour-history"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/S030.jpg",
+      "image_sha256": "41970f9f9ef5af93cb35f2df2e1753597c77bf7bb1a6e16608a741e723fc4887",
+      "content_sha256": "dd34dac8cb3421d319c1a8086a281c0caee41756125d4253b7681951bf6cb6dc"
+    },
+    "S031": {
+      "status": "VERIFIED",
+      "image_claims": "Woods: seven straight TOUR starts won, 2006 Open through 2007 Buick Invitational.",
+      "finding": "Official TOUR media-guide streak table confirms seven and endpoints.",
+      "sources": [
+        "https://pgatourmedia.pgatourhq.com/static-assets/page/header/files/2010_pgatour.pdf#page=408"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/01_tiger_7_straight_wins_morning_mully.png",
+      "image_sha256": "0074811f75d1c480ecac5b15e8b3f6aabea643f5a5a4c4e971f7a8cb8b6ad3b7",
+      "content_sha256": "e7d0faef854e7670c683a08974d52ca975b7f6406f727a9aea4d75382e472c38"
+    },
+    "S032": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Woods: eight Arnold Palmer Invitational wins at Bay Hill; nobody else more than five.",
+      "finding": "Official most-wins-by-course record confirms eight wins and years. Runner-up maximum of five at this event not independently established; full graphic remains unverified.",
+      "sources": [
+        "https://www.pgatour.com/stats/detail/2-14-162"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/02_tiger_8_bay_hill_wins_morning_mully.png",
+      "image_sha256": "58a00e868455aac23677e0786603ccab493b9bd67951a77751bfef22243f6cae",
+      "content_sha256": "335cc9a97798ebaac1bf9e6a3e3b25022a608aee7e6291453be97a7762be60fa"
+    },
+    "S033": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Woods: nine wins including three majors in 2000; only Nelson18/1945, Hogan13/1946, Snead11/1950 and Hogan10/1948 higher.",
+      "finding": "Official TOUR retrospective confirms nine and three majors. Exhaustive historical higher-season list needs independent table comparison; not enough to verify main numeral only.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2020/07/13/ranking-tiger-woods-nine-wins-2000-season"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/03_tiger_9_wins_2000_morning_mully.png",
+      "image_sha256": "ef771f74744bfbc31766adb8cd1d617c50adf86244802d9c437722e30fd84e2c",
+      "content_sha256": "efd9b05a0fd3b50ffe606f03c306eebd1b8a0908f7f57e772febc775b234f986"
+    },
+    "S034": {
+      "status": "VERIFIED",
+      "image_claims": "Woods: 1997 Masters won by record 12; set 18-under 270 scoring record.",
+      "finding": "TOUR historical account confirms margin and then-record 270; scoring record is historical, not a claim it remains current.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2017/04/03/tiger-woods-witnesses-to-history-1997-masters-augusta-national"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/04_tiger_1997_masters_12_shot_win_morning_mully.png",
+      "image_sha256": "e1b4cef24d44d04e7e4807529a894fd2bcbd25d9693e5d4462e4aa1f6d9db69f",
+      "content_sha256": "15d50d7df1e52f53b68a4c7d9c473390fca28600efec9f5ce09a5ea9ea0066e5"
+    },
+    "S035": {
+      "status": "VERIFIED",
+      "image_claims": "Woods: only player five consecutive seasons of at least five TOUR wins, 1999-2003.",
+      "finding": "Official 50-record feature explicitly confirms uniqueness, five consecutive seasons and dates.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2025/12/30/tiger-woods-50th-birthday-records-he-currently-holds-milestones-achievements-fifty"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/05_tiger_5_seasons_5_wins_morning_mully.png",
+      "image_sha256": "9c5c3488aa74acf8f9fe646f221fa2eaa670b399eb0dbaa29a04d84e1747996a",
+      "content_sha256": "6b8dc2588d95f4f060c1165ee75ac143b162b5c4fc3ad0f2ac2f977d355cc0a0"
+    },
+    "S036": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: four wins in five starts 2024: Arnold Palmer, PLAYERS, Houston second, Masters, Heritage.",
+      "finding": "TOUR run analysis confirms four wins/one runner-up; season recap identifies the five-event run.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/latest/2024/04/22/by-the-numbers-scottie-schefflers-historical-dominance-rbc-heritage-masters-the-players-championship-arnold-palmer-invitational",
+        "https://www.pgatour.com/article/news/latest/2024/09/01/scottie-scheffler-wins-tour-championship-fedexcup-playoffs-east-lake"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/06_scottie_4_wins_5_starts_morning_mully.png",
+      "image_sha256": "551858bdbc3d609af4808a18df697b04339e8fe300d1013d69e3aa1c122ea69c",
+      "content_sha256": "2b204ab960d7a9d9c8c55feb97d0cbf9895c447e460bdd81abdb1c4e8337ad38"
+    },
+    "S037": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: five straight top-two finishes 2024, first since Woods 2007-08.",
+      "finding": "Official TOUR April 22 analysis confirms five consecutive top-twos and Woods comparison.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/latest/2024/04/22/by-the-numbers-scottie-schefflers-historical-dominance-rbc-heritage-masters-the-players-championship-arnold-palmer-invitational"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/07_scottie_5_straight_top_two_morning_mully.png",
+      "image_sha256": "66278b5e11cedc5f03e81cd7ce3b5db9a4ef23edbdbf57d336bcf3d58f2294e9",
+      "content_sha256": "282b3f0de5dddfcebeb920447a80a4da2f1289d0709a4c41d2b26fe6240c92c2"
+    },
+    "S038": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: 40 straight par-or-better TOUR rounds starting final round 2023 TOUR Championship; Woods record52.",
+      "finding": "Official April 22, 2024 analysis confirms 40, starting round and 52-round record. Historical snapshot as of Heritage, not season-end streak.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/latest/2024/04/22/by-the-numbers-scottie-schefflers-historical-dominance-rbc-heritage-masters-the-players-championship-arnold-palmer-invitational"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/08_scottie_40_rounds_par_or_better_morning_mully.png",
+      "image_sha256": "ef4c9364d1080a7d237e846b1dd6f7c9ac36dc7b0af043567faa2034c008d398",
+      "content_sha256": "3ae5717b237ebe04bd5dd47457841df6679df6629ffded39558c0d2c3b65915f"
+    },
+    "S039": {
+      "status": "VERIFIED",
+      "image_claims": "Scheffler: nine worldwide wins 2024, seven TOUR, Olympic gold and unofficial Hero.",
+      "finding": "TOUR year-end analysis confirms nine including Hero and Olympics; graphic explicitly distinguishes unofficial Hero.",
+      "sources": [
+        "https://www.pgatour.com/article/news/needtoknow/2024/12/10/five-statistics-that-explain-scottie-schefflers-dominance-fedexcup-championship-masters-the-players"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/09_scottie_9_worldwide_wins_2024_morning_mully.png",
+      "image_sha256": "281b887ccc78629c15fc4ac6d1d0b154c01f81aeb7385e13aae69a7fae5d931b",
+      "content_sha256": "68a723c20789910f6a6a661a571b4b9049b78e23fb22e1887fcec8322f4083d2"
+    },
+    "S040": {
+      "status": "VERIFIED",
+      "image_claims": "McIlroy: four majors before 26; only Nicklaus, Woods and Rory had done so when fourth won in2014.",
+      "finding": "Official 2014 retrospective confirms the three-player comparison.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2024/05/13/for-rory-mcilroy-a-decade-of-glory-and-anguish-pga-championship-valhalla-2014"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/10_rory_4_majors_before_26_morning_mully.png",
+      "image_sha256": "402bf8113570dc1d7c32a2854cd1dc6c28a30502d276149546ba5b4f43dc259b",
+      "content_sha256": "c93f9691074a6e2f5bb70e7949b956c1f40478f6d77b2880aa07fe6154e186df"
+    },
+    "S041": {
+      "status": "CORRECTION_REQUIRED",
+      "image_claims": "Gary Player: 23 straight Masters cuts 1959-1982; tied record with Couples.",
+      "finding": "23 is a historical total, but record claim is obsolete: Woods made his 24th consecutive Masters cut in April 2024. Artwork must remove/qualify record claim.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2024/04/12/masters-tiger-woods-updates-round-2-friday-how-to-watch-augusta-national"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/11_gary_player_23_masters_cuts_morning_mully.png",
+      "image_sha256": "f2e50d8f6a81500ba7de0dd3a6ec13f9b5045b3a36a1311c3908150500ddf148",
+      "content_sha256": "b6da0767390fed6948c4ff8d8a7aa32d0c3e0238a93d54507d328bc01ca208c6"
+    },
+    "S042": {
+      "status": "VERIFIED",
+      "image_claims": "Nicklaus: played 154 consecutive majors for which eligible.",
+      "finding": "Official Nicklaus birthday feature confirms 154 eligible consecutive starts, 1957 U.S. Open-1998 U.S. Open.",
+      "sources": [
+        "https://www.pgatour.com/article/news/long-form/2020/01/21/80-things-for-jack-nicklaus-80th-birthday-our-tribute-to-the-golden-bear"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/12_jack_154_consecutive_majors_morning_mully.png",
+      "image_sha256": "a006183b1659ffaf9c065b26f9bbb8d5b6e770ff0286b068d9dfb76041a192df",
+      "content_sha256": "e82c6f5687af2caa7917e412340590cc317394790dba11ad08814b426e6d8274"
+    },
+    "S043": {
+      "status": "CORRECTION_REQUIRED",
+      "image_claims": "Bobby Jones: four majors in 1930, retired28; numbered diagram lists U.S. Amateur, British Amateur, U.S. Open, British Open.",
+      "finding": "Four titles and retirement age confirmed, but numbered diagram implies wrong chronology. U.S. Amateur completed the Slam, not the first leg. Reorder or remove numbering.",
+      "sources": [
+        "https://www.usga.org/content/usga/home-page/championships/2020/u-s--amateur/articles/top-9-u-s--amateur-artifacts-in-usga-museum.html"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/13_bobby_jones_1930_grand_slam_morning_mully.png",
+      "image_sha256": "246a53d3b932d6e81312263a72a1c639227d6319f60a3225f3d0a30badf7951d",
+      "content_sha256": "c915567de6087a932920db93027135539000e431987835ea2105cacaa02981a5"
+    },
+    "S044": {
+      "status": "VERIFIED",
+      "image_claims": "Hogan: eight majors in eleven starts, 1948 PGA through 1953 Open; only man to do it.",
+      "finding": "Official TOUR statistical profile explicitly confirms endpoints, eight in eleven and only-man distinction.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/stats-report/2023/05/22/numbers-that-defined-ben-hogan-s-greatness"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/14_ben_hogan_8_majors_11_starts_morning_mully.png",
+      "image_sha256": "0446ba062fb395284eaeeaa70a964f2aba2e8d18b01cd0b41999edd813a7df49",
+      "content_sha256": "6f69757ee7afee3ad2abdfe331c262d9cfbc02c5b88f054bb2199d4899386b99"
+    },
+    "S045": {
+      "status": "VERIFIED",
+      "image_claims": "Daly: ninth alternate, drove overnight, won 1991 PGA by three.",
+      "finding": "PGA Championship history confirms ninth alternate and three-shot win; official unexpected-champions feature confirms overnight drive.",
+      "sources": [
+        "https://www.pgachampionship.com/history",
+        "https://www.pgachampionship.com/news-media/the-10-most-unexpected-pga-championship-champions"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/15_john_daly_9th_alternate_pga_morning_mully.png",
+      "image_sha256": "a78349f88eddf78b9d890fe29e10e269f16b5517f7b71ed912fc6bef9d91376b",
+      "content_sha256": "fb86acbbb006cdc1f20f135093eb3e63ab749fa6d4570d2c32bdcfdbe220dec5"
+    },
+    "S046": {
+      "status": "VERIFIED",
+      "image_claims": "Duval: 59 (-13) Sunday to win 1999 Bob Hope Chrysler Classic, first Sunday TOUR59.",
+      "finding": "Official TOUR retrospective confirms event, first Sunday59 and victory; sub-60 table gives par72.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2024/01/17/remembering-david-duval-famous-59-at-the-american-express",
+        "https://www.pgatour.com/article/news/latest/2018/08/16/shoot-score-59-58-pga-tour-history"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/16_david_duval_59_sunday_win_morning_mully.png",
+      "image_sha256": "540412f7037857cce768b7ed121e744aa312c850ad32392cc2d07e43ea36b1d4",
+      "content_sha256": "0ce3699c6243cb2cabec76f8dea61c80ea585c76645b1266be86819da5094bf1"
+    },
+    "S047": {
+      "status": "CORRECTION_REQUIRED",
+      "image_claims": "Geiberger: first TOUR59 in1977; front30/back29; 30-yard pitch-in, nine putts outside10 feet.",
+      "finding": "TOUR sub-60 table gives front29/back30, opposite graphic labels. He started on10, explaining chronological sides30 then29 in contemporary account. Correct labels; extra putting details also need verification.",
+      "sources": [
+        "https://www.pgatour.com/article/news/latest/2018/08/16/shoot-score-59-58-pga-tour-history",
+        "https://pgatourmedia.pgatourhq.com/static-assets/page/header/files/1978_pgatour.pdf#page=181"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/17_al_geiberger_first_59_morning_mully.png",
+      "image_sha256": "74f934d83c23ff9c4d6c50d7a4c288b4f6cf29d7ae415dcd1091ef3e500cb986",
+      "content_sha256": "2ae4b39e74a59d549d44f9dae1e9f4c8843dcf7d070071875867d31156644387"
+    },
+    "S048": {
+      "status": "VERIFIED",
+      "image_claims": "Webb: first LPGA player to win five different majors available in career, Super Grand Slam.",
+      "finding": "LPGA biography and 2025 retrospective confirm five different majors and achievement at 2002 Women's British Open; phrase refers to the five-major set completed then, not every later major introduced.",
+      "sources": [
+        "https://www.lpga.com/athletes/karrie-webb/82313/bio",
+        "https://www.lpga.com/news/2025/australias-karrie-webb-reflects-on-super-slam-moment-at-2002-aig-womens-open"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/18_karrie_webb_super_grand_slam_morning_mully.png",
+      "image_sha256": "392c412507cf33aa790169317d0bd5beeeadbe9f76dde915b8f0ea9ce4ebd2d9",
+      "content_sha256": "9f7b89cea1d00f991691e16c6113c42fa08e5fee54dc96f955b7f2203ac1ad06"
+    },
+    "S049": {
+      "status": "VERIFIED",
+      "image_claims": "Inbee Park: first three majors 2013, Kraft Nabisco April, LPGA Championship June, U.S. Open June; first modern-era LPGA player.",
+      "finding": "LPGA 2013 Grand Slam preview confirms first three and modern-era qualifier; official second-major recap dates June9. Women's PGA label is modern name of 2013 LPGA Championship.",
+      "sources": [
+        "https://www.lpga.com/news/2013/ricoh-preview-inbee-park",
+        "https://www.lpga.com/news/2013/wegmans-winners-circle"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/19_inbee_park_3_majors_2013_morning_mully.png",
+      "image_sha256": "ef56a2451b7a3d3f93c9afea095727e245c8c2cfa97d666644e79fd3bf5841c1",
+      "content_sha256": "3d436b8cbeed520e69c0e9d8335c66871cc4b053619f7de2e37b98ff4ab99edc"
+    },
+    "S050": {
+      "status": "VERIFIED",
+      "image_claims": "Nancy Lopez: five consecutive LPGA starts1978, including LPGA Championship.",
+      "finding": "LPGA biography confirms five in a row in rookie1978; official Chevron recap identifies matching five-start record.",
+      "sources": [
+        "https://prod.lpga.com/athletes/nancy-lopez/81218/bio",
+        "https://media.lpga.com/docs/librariesprovider3/chevron-championship/chevron-championship-final-round-recap-from-kpmg.pdf",
+        "https://www.lpga.com/news/2012/stats-and-stuff-vare-trophy"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/20_nancy_lopez_5_starts_5_wins_morning_mully.png",
+      "image_sha256": "04f2083eba3e001099954617dcf2172fe53783a63cf5e1c68bbfb5b72f29451f",
+      "content_sha256": "da37136ad38fbb8aedcd5a13c70a2374bfc7ac2b37461e66ae51c36b4ed56ff6"
+    },
+    "S051": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Babe Zaharias: two 1932 Olympic golds, made cut at1945 Los Angeles Open; only woman to make TOUR cut.",
+      "finding": "TOUR confirms Olympic medals and only-woman cut distinction, but identifies1945 made cuts at Phoenix and Tucson, not Los Angeles. Resolve Los Angeles playoff/cut distinction before release.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/latest/2023/10/04/lexi-thompson-to-play-lpga-shriners-childrens-open-on-groundbreaking-exemption",
+        "https://beta.pgatour.com/article/news/needtoknow/2022/05/15/nine-things-to-know-southern-hills-country-club-pga-championship-course"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_01_babe.png",
+      "image_sha256": "e5b94ddfc5c4c7fbbca64ce6234883de312d2462ba282433e77030e01950bd2a",
+      "content_sha256": "bd579581e57e0d752d178a27d1fed374b0764e99a4f2396e3eaa3bc1354f28b4"
+    },
+    "S052": {
+      "status": "VERIFIED",
+      "image_claims": "Ben Hogan: played Open once, won1953 at Carnoustie.",
+      "finding": "TOUR statistical profile explicitly confirms sole appearance at Carnoustie1953 and win.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/stats-report/2023/05/22/numbers-that-defined-ben-hogan-s-greatness"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_02_hogan.png",
+      "image_sha256": "c8aea73e2b6f4a1ec9d78f5afebe039b9dd7c8baac7a67cf80836086857eaae9",
+      "content_sha256": "6b7ef24920af55284e51c1e5cb0e5006903754f5405f293b14a24d79ed48fb14"
+    },
+    "S053": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Young Tom Morris:17 years old,1868 Open, youngest major champion ever.",
+      "finding": "The Open confirms17 years156 days and youngest Open champion. Broader all-major superlative was not established from that record; retain hold pending full scope comparison, rather than asserting the broader claim is false.",
+      "sources": [
+        "https://www.theopen.com/records-and-statistics"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_03_youngtom.png",
+      "image_sha256": "5bc11f2dcb76047443cda0a2d0cad0563477aff263bb85d10dbc7f2cd1115059",
+      "content_sha256": "29daf9c98c086cbfcec833a5b414829117d58b2b4fb7be9a172407c1145344a5"
+    },
+    "S054": {
+      "status": "VERIFIED",
+      "image_claims": "Woods:91 holes, one good leg, torn ACL, double stress fracture, won2008 U.S. Open playoff.",
+      "finding": "USGA account confirms91 holes, tornACL, tibial stress fractures and playoff over Mediate. One good leg is figurative.",
+      "sources": [
+        "https://www.usga.org/content/usga/home-page/members/tiger-woods-the-player-of-record-usga-golf.html/1000",
+        "https://news.tigerwoods.com/about-tiger/"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_04_tiger91.png",
+      "image_sha256": "b007889c8510d77046fc7fffb73d04c15751f8ded8c434f227fe2d049becfc7c",
+      "content_sha256": "f9cc7b2a3a371cd590474f9624f8988c128961b1692ccb54098480e1c22fc63a"
+    },
+    "S055": {
+      "status": "VERIFIED",
+      "image_claims": "De Vicenzo: shot65 signed66,1968 Masters, missed playoff byone.",
+      "finding": "TOUR Goalby obituary confirms birdie3 at17 recorded as4, signed66 instead of65 and one-stroke final gap.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/latest/2022/01/20/bob-goalby-passes-away-at-92"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_05_devicenzo.png",
+      "image_sha256": "86a3fb2834b64f41b8077b8f08f1d77cedb4235eaf8ca2292c9fd5572fcf792c",
+      "content_sha256": "6e36b97801ef27bf4fdea94f92a6752e2c1bd53502cac15eeb20e8bdf82b8025"
+    },
+    "S056": {
+      "status": "VERIFIED",
+      "image_claims": "Mickelson:six U.S. Open runner-ups,1999/2002/2004/2006/2009/2013, most ever.",
+      "finding": "Current USGA U.S. Open records match six, all six years and championship record.",
+      "sources": [
+        "https://www.usga.org/content/usga/home-page/media/online-media-center/usga-records/u-s--open-records.html"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_06_phil.png",
+      "image_sha256": "4906b3d089bc6d457e98ca92e5b817412c276c5475d89417ddea8d6575c08f10",
+      "content_sha256": "1da7eb629a5398095699547b5494931556e1ff1909d2664f983c50f28f1938f5"
+    },
+    "S057": {
+      "status": "VERIFIED",
+      "image_claims": "Ouimet20,caddie Eddie Lowery10,1913 U.S. Open,first amateur winner.",
+      "finding": "USGA history identifies10-year-old Lowery; official 2013 notebook confirms20-year-old Ouimet first amateur Open winner.",
+      "sources": [
+        "https://www.usga.org/content/usga/home-page/articles/2021/12/from-moment-to-movement.html",
+        "https://www.usga.org/articles/2013/08/notebook-fitzpatrick-reunited-with-trusty-wedge-21474859278.html"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_07_ouimet.png",
+      "image_sha256": "5eb63705903c0ff610d245d29b8ecfc582d4bea3a6a6c86f99a5e4bd8b1bf8ee",
+      "content_sha256": "58a0640fe15a62b671934047a12c9be0d423bddb69ccf5ae448ac206e6aae2b0"
+    },
+    "S058": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "1975 Western Open:one storm,three pros Trevino/Heard/Nichols; Trevino quote not even God can hit a1-iron.",
+      "finding": "TOUR supports attribution of one-iron remark but this review did not establish exact storm victim count from an authoritative event record. Do not infer all claims from a familiar quote.",
+      "sources": [
+        "https://www.pgatour.com/article/news/long-form/2018/05/08/justin-leonard-len-mattiace-1998-players-championship"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_08_trevino.png",
+      "image_sha256": "1ecb318744658a46266802b20a7cd57e62e5ae2772557c0eb306e0497db7d3e8",
+      "content_sha256": "11c88a80576ff2b8d6d0f4ffb4ff7567f7b45ca8c320439c7a731a6211eae613"
+    },
+    "S059": {
+      "status": "VERIFIED",
+      "image_claims": "Sarazen:1935 Masters shot heard round world,235 yards,4-wood,double eagle.",
+      "finding": "TOUR 2026 hole-by-hole history confirms date,4-wood,235 yards and albatross.",
+      "sources": [
+        "https://www.pgatour.com/es/article/news/latest/2026/04/02/the-masters-2026-augusta-national-hole-by-hole-look-golf-course"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_09_sarazen.png",
+      "image_sha256": "1b6cae06896c16d9ebf8242e1e3ba1dfc2ea01c1e35fceb4e38216fddc48c49e",
+      "content_sha256": "233ddc3d7600fdf1dde59a2d288b6de9dee3baea74d0e7a9cbbacd498dcc0036"
+    },
+    "S060": {
+      "status": "VERIFIED",
+      "image_claims": "Inbee Park2013:first three majors,Kraft Nabisco/LPGA Championship/U.S. Women's Open; only Babe1950 before.",
+      "finding": "LPGA2013 account confirms three consecutive season-opening majors and Babe1950 as only previous case.",
+      "sources": [
+        "https://www.lpga.com/news/2013/ricoh-preview-inbee-park"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_10_inbee.png",
+      "image_sha256": "5ba3b2801f15324b6b8b835426c89f68fc5392753ba423d7b12bc47ec8d570bb",
+      "content_sha256": "e4519ca6bdcbf1f3f1f5a51fe93371af3bef157f78676d3e6a407a2452c17a0b"
+    },
+    "S061": {
+      "status": "VERIFIED",
+      "image_claims": "Nick Taylor:72-foot eagle playoff putt,2023 Canadian Open,first Canadian since1954.",
+      "finding": "Golf Canada confirms72 feet,fourth playoff hole and Pat Fletcher1954.",
+      "sources": [
+        "https://www.golfcanada.ca/articles/all-eyes-on-nick-taylor-at-rbc-canadian-open/"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_11_taylor.png",
+      "image_sha256": "d9b2048678a32947a824ace042e07294a3b8d9d7677ccdfd8a45dd815fcca152",
+      "content_sha256": "c9fb392d3cbca7f0fac89af0175bc1f524a6349349461163d88664eaee400642"
+    },
+    "S062": {
+      "status": "VERIFIED",
+      "image_claims": "Rose Zhang:won first professional start2023,first professional-debut LPGA winner since1951.",
+      "finding": "LPGA biography distinguishes true professional debut (Hanson1951) from first LPGA start as a pro (Shibuno2019). Graphic says first pro start and is supported.",
+      "sources": [
+        "https://prod.lpga.com/athletes/rose-zhang/99390/bio"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_12_zhang.png",
+      "image_sha256": "fa22e63be86b2098b2e47c553db3c6c622d88a3234c3b6a494b333c725c47756",
+      "content_sha256": "72a7721a18782fba9badfc07ad5e5c8c854dc31c78f40a8e4d29c7523ba7e5ab"
+    },
+    "S063": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Morikawa:two major debuts,two wins,2020PGA/2021Open,first player ever.",
+      "finding": "The Open confirms first male golfer to win two different majors on debut. Graphic says first player ever; comparison with women was not established. Qualify to first man or provide broader evidence.",
+      "sources": [
+        "https://www.theopen.com/latest/collin-morikawa-wins-open-royal-st-georges"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_13_morikawa.png",
+      "image_sha256": "bcd13a51b887da8d33204f46a66078f3c93d0b0271f28fba855701401f34383c",
+      "content_sha256": "b9703c935d80114d2469542a16061fd5271aec56df343a0a95d4a4409a85cddc"
+    },
+    "S064": {
+      "status": "VERIFIED",
+      "image_claims": "Koepka:back-to-back U.S. Opens2017/2018 and PGAs2018/2019,first simultaneous double defense.",
+      "finding": "Official PGA history and TOUR victory report confirm both back-to-back major titles held simultaneously.",
+      "sources": [
+        "https://www.pgachampionship.com/history",
+        "https://www.pgatour.com/article/news/daily-wrapup/2019/05/19/brooks-koepka-wins-2019-pga-championship-bethpage-black"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_14_koepka.png",
+      "image_sha256": "8299b2f6affbb27e7d224cdb553d85bfcd772dc09b665bc81e4dbb6ab8a4e873",
+      "content_sha256": "4b1cd55c5294a0de4ae8b82b5f49922dc9dea8937e40ad1e42f4a7dfcd2cf43b"
+    },
+    "S065": {
+      "status": "UNVERIFIABLE",
+      "image_claims": "Three aces,one hole,one day:Lowry/Love/Oosthuizen,16th,2016 Masters final round,first in Masters history.",
+      "finding": "TOUR media guide confirms three aces in a round; contemporary AP/ABC reports support same-hole first. Full official hole-by-hole comparison not obtained; retain hold rather than verify from partial official evidence.",
+      "sources": [
+        "https://pgatourmedia.pgatourhq.com/static-assets/page/header/files/2017-18-pga-tour-media-guide.pdf#page=404",
+        "https://abcnews.com/amp/Sports/golfers-hit-holes-masters-16th/story?id=38295107"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_15_aces.png",
+      "image_sha256": "47bbbb2a487de1f86d8e6f754ec50dfe2751fa862ff7aab9be51073570374b6e",
+      "content_sha256": "dd72f482bf4d280cb42b62161f8f265f75b8e726e747693704411a5f55ac461a"
+    },
+    "S066": {
+      "status": "VERIFIED",
+      "image_claims": "Spieth:28 birdies,2015 Masters,age21,Masters record.",
+      "finding": "TOUR victory report confirms28 birdies,record and21-year-old champion.",
+      "sources": [
+        "https://www.pgatour.com/article/news/daily-wrapup/2015/04/12/jordan-spieth-wins-masters-tournament"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_16_spieth.png",
+      "image_sha256": "b41772bc284bd704d06744c9068c8068cd317a1d6609c93b0df7be4585f818d5",
+      "content_sha256": "bc6f314145fbd70338724087e0ff5f2e355f97aa0b2a038df4a99e8acaf37403"
+    },
+    "S067": {
+      "status": "VERIFIED",
+      "image_claims": "Matsuyama:2021 Masters,Japan's first men's major champion.",
+      "finding": "TOUR player biography explicitly confirms first Japanese men's major winner at2021 Masters.",
+      "sources": [
+        "https://www.pgatour.com/player/32839/Hideki-Matsuyama/bio"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_17_matsuyama.png",
+      "image_sha256": "3c53bd58b86fb501a66daa39f20112cd19d819294d20df7d5aa9cd573923a85b",
+      "content_sha256": "279b54ce35a22a3e39df8acc6d2a9fe6acd50e2734159f096c4b5e88c29d9f3c"
+    },
+    "S068": {
+      "status": "VERIFIED",
+      "image_claims": "Europe15-USA13,2025 Ryder Cup Bethpage,first away win since2012.",
+      "finding": "Official Ryder Cup victory report confirms score,venue and first away victory in13 years.",
+      "sources": [
+        "https://origin.rydercup.com/news-media/europe-win-2025-ryder-cup-bethpage-black"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_18_rydercup.png",
+      "image_sha256": "309cce530f1005bce91cfeef51332ca9bbab20444526cf8ae01f0119c455ed61",
+      "content_sha256": "6b59ae0f27de73a9393663e6a9a9c3e022439808b91a9994644732ee04c68b97"
+    },
+    "S069": {
+      "status": "VERIFIED",
+      "image_claims": "Cameron Smith:-20,150th Open St Andrews,back-nine30 Sunday,lowest Open score atSt Andrews.",
+      "finding": "The Open official2022 recap confirms20-under,final-nine30 and St Andrews low score to par.",
+      "sources": [
+        "https://www.theopen.com/previous-opens/st-andrews-150th-open"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_19_camsmith.png",
+      "image_sha256": "fd3441ada9cb4a802cb8b5c5fc9db1f0c6cb005dd3f3b78744ee5fcb091a3127",
+      "content_sha256": "5f11b816fd361198ae5e0cfe9919e2990c29036d75a9b638ae840c5e30655af5"
+    },
+    "S070": {
+      "status": "VERIFIED",
+      "image_claims": "Lowry:2019 Open Royal Portrush,first Northern Ireland Open since1951,68 years,won bysix.",
+      "finding": "Official Open2019 recap confirms venue,1951 prior visit,68-year gap and six-shot victory.",
+      "sources": [
+        "https://www.theopen.com/previous-opens/148th-open-royal-portrush-2019",
+        "https://www.theopen.com/latest/2019/08/stat-attack-the-key-numbers-from-the-148th-open"
+      ],
+      "review_date": "2026-12-02",
+      "image_path": "images/statistics/stat_20_lowry.png",
+      "image_sha256": "b464bcb0cd573c7c500381b51b14b6f32dd562ec4fd362f686597afa315f47a1",
+      "content_sha256": "de8485f31b527fb9aa320a12c43d79275e84e5939ce7888fffdcf5befcc4c5e2"
+    }
+  }
+}

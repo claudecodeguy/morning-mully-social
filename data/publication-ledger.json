@@ -9318,7 +9318,7 @@
       "channels": {
         "facebook": {
           "id": "6b233ad9b6be098f59486038",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "schedulingType": "automatic",
@@ -9339,11 +9339,13 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:28:57.939Z"
+          "scheduled_at": "2026-12-17T01:28:57.939Z",
+          "published_at": "2026-12-22T00:03:46.722Z",
+          "published_confirmed_at": "2026-12-22T01:26:34.281299+00:00"
         },
         "instagram": {
           "id": "6b233adb5124c03760f56555",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "schedulingType": "automatic",
@@ -9365,11 +9367,13 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:28:59.531Z"
+          "scheduled_at": "2026-12-17T01:28:59.531Z",
+          "published_at": "2026-12-22T00:08:39.189Z",
+          "published_confirmed_at": "2026-12-22T01:26:34.281324+00:00"
         },
         "youtube": {
           "id": "6b233adc9d055cc19db4d0f6",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "schedulingType": "automatic",
@@ -9395,7 +9399,9 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:29:00.963Z"
+          "scheduled_at": "2026-12-17T01:29:00.963Z",
+          "published_at": "2026-12-22T00:03:32.908Z",
+          "published_confirmed_at": "2026-12-22T01:26:34.281327+00:00"
         }
       },
       "sha256": "a42b83d4e014c96ac1c6bcb4f2af6c484eb19025449dfae883c1d68e4c2fcd57",
@@ -12241,7 +12247,7 @@
       "channels": {
         "facebook": {
           "id": "6b2884f41ade8fa540d9e2b2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "A dozen new balls is a perfectly good answer. How long they last me depends on the day.",
@@ -12261,7 +12267,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
               }
             }
-          }
+          },
+          "published_at": "2026-12-22T01:02:47.898Z",
+          "published_confirmed_at": "2026-12-22T01:26:34.281379+00:00"
         }
       }
     }

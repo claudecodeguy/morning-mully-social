@@ -12272,6 +12272,40 @@
           "published_confirmed_at": "2026-12-22T01:26:34.281379+00:00"
         }
       }
+    },
+    {
+      "post_id": "Bd989050e61dada81f241f5e9",
+      "kind": "batch",
+      "batch_date": "2026-12-22",
+      "batch_file": "1300_settle_this.png",
+      "due": {
+        "facebook": "2026-12-22T13:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "The guy with the honor is still digging through his bag for a tee. Do you hit or wait?",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-22T13:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-22/1300_settle_this.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

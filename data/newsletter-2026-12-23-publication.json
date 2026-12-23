@@ -2,7 +2,7 @@
   "issue_date": "2026-12-23",
   "channels": {
     "instagram": {
-      "status": "accepted",
+      "status": "sent",
       "payload": {
         "channelId": "6af61a2f62b70b94b00da2ab",
         "mode": "shareNow",
@@ -47,7 +47,8 @@
           }
         }
       },
-      "buffer_id": "6b2c2ca9c060091c4486e395"
+      "buffer_id": "6b2c2ca9c060091c4486e395",
+      "sent_at": "2026-12-23T20:19:28.548047+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-s-back-on-tv-sunday-indoors",

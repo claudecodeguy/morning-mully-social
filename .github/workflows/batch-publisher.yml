@@ -20,6 +20,11 @@ on:
         type: string
         required: false
         default: ''
+      music_check_only:
+        description: 'Test private music and Buffer upload only; create no posts'
+        type: boolean
+        required: false
+        default: false
 concurrency:
   group: morning-mully-buffer-writer
   cancel-in-progress: false
@@ -112,6 +117,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF: ${{ github.ref }}
           PUBLISHING_ENABLED: ${{ vars.PUBLISHING_ENABLED }}
+          MUSIC_CHECK_ONLY: ${{ inputs.music_check_only }}
           MM_MUSIC_DIR: ${{ runner.temp }}/morning-mully-private/music
           MUSIC_DEPLOY_KEY: ${{ secrets.MUSIC_DEPLOY_KEY }}
         run: |
@@ -128,6 +134,10 @@ jobs:
             rm -f "$key_file"
           fi
           python3 -m pip install -r automation/requirements.txt
+          if [ "$MUSIC_CHECK_ONLY" = true ]; then
+            python3 automation/music_preflight.py >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           # Recompute dates after checkout in this job so both jobs use the same trigger rules.
           if [ "${{ github.event_name }}" = push ]; then
             git diff --name-only "${{ github.event.before }}" "$GITHUB_SHA" | sed -nE 's#^content/batches/([0-9]{4}-[0-9]{2}-[0-9]{2})/.*#\1#p' | sort -u > "$BATCH_DATES_FILE"

@@ -9425,7 +9425,7 @@
       "channels": {
         "facebook": {
           "id": "6b233ade9d055cc19db4d0fb",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "schedulingType": "automatic",
@@ -9446,11 +9446,13 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:29:02.619Z"
+          "scheduled_at": "2026-12-17T01:29:02.619Z",
+          "published_at": "2026-12-23T00:03:29.534Z",
+          "published_confirmed_at": "2026-12-23T20:16:27.875998+00:00"
         },
         "instagram": {
           "id": "6b233ae09cdc00899a6b3fc1",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "schedulingType": "automatic",
@@ -9472,11 +9474,13 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:29:04.102Z"
+          "scheduled_at": "2026-12-17T01:29:04.102Z",
+          "published_at": "2026-12-23T00:10:42.259Z",
+          "published_confirmed_at": "2026-12-23T20:16:27.876019+00:00"
         },
         "youtube": {
           "id": "6b233ae19cdc00899a6b3fc5",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "schedulingType": "automatic",
@@ -9502,7 +9506,9 @@
             },
             "needsApproval": false
           },
-          "scheduled_at": "2026-12-17T01:29:05.641Z"
+          "scheduled_at": "2026-12-17T01:29:05.641Z",
+          "published_at": "2026-12-23T00:03:15.491Z",
+          "published_confirmed_at": "2026-12-23T20:16:27.876023+00:00"
         }
       },
       "sha256": "8fd0b0c71c9086250760c09fcc1378cc0486d790d832b45100b33b0a335d8c47",
@@ -12321,7 +12327,7 @@
       "channels": {
         "facebook": {
           "id": "6b29d6c8b3b57be55d0d80d0",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tiger for me. GOAT of the GOATs.",
@@ -12341,7 +12347,9 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
               }
             }
-          }
+          },
+          "published_at": "2026-12-23T01:02:07.924Z",
+          "published_confirmed_at": "2026-12-23T20:16:27.876101+00:00"
         }
       }
     }

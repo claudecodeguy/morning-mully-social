@@ -18,7 +18,7 @@ STATE_PATH = 'data/publication-ledger.json'
 ORG = '6af5e859fc6295e47dd61383'
 CHANNELS = {s: plan.CONFIG[s + '_channel_id'] for s in ('instagram', 'facebook')}
 ALL_CHANNELS = {**CHANNELS, 'youtube': plan.CONFIG['youtube_channel_id']}
-POST_FIELDS = 'id channelId status text dueAt sentAt error { message } assets { __typename ... on ImageAsset { source } ... on VideoAsset { source } }'
+POST_FIELDS = 'id channelId status text dueAt sentAt error { message } assets { id __typename ... on ImageAsset { source } ... on VideoAsset { source } }'
 POSTS = '''query($input: PostsInput!, $after: String) {
  posts(input: $input, first: 100, after: $after) {
  edges { node { %s } } pageInfo { endCursor hasNextPage }

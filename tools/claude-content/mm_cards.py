@@ -421,3 +421,7 @@ def news_paper(key, kicker, headline, points, source, stat=None, stat_label=None
         y = draw_lines(d, l2, f2, h2, 134, y + 4, INK, width=W - 200) + 40
     d.text((60, H - 48), 'Source: ' + source, font=font('reg', 24), fill=SOFT, anchor='lm')
     save(img, key, dark=False)
+
+
+# Comparison posts (Dec 23)
+from mm_compare import compare_h2h, pick_one  # noqa: E402

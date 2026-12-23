@@ -1,0 +1,411 @@
+[
+ {
+  "id": "h2h_nicklaus_woods",
+  "kind": "h2h",
+  "used": null,
+  "template": "compare_h2h",
+  "args": {
+   "title": "WHO HAD THE BETTER CAREER?",
+   "left": {
+    "name": "JACK NICKLAUS",
+    "sub": "Majors won 1962 to 1986",
+    "vote": "JACK",
+    "fact": "Majors in 3 different decades",
+    "stats": [
+     [
+      "Major titles",
+      "18"
+     ],
+     [
+      "Masters",
+      "6"
+     ],
+     [
+      "PGA Championship",
+      "5"
+     ],
+     [
+      "U.S. Open",
+      "4"
+     ],
+     [
+      "The Open",
+      "3"
+     ],
+     [
+      "PGA Tour wins",
+      "73"
+     ]
+    ]
+   },
+   "right": {
+    "name": "TIGER WOODS",
+    "sub": "Majors won 1997 to 2019",
+    "vote": "TIGER",
+    "fact": "683 weeks at world No. 1",
+    "stats": [
+     [
+      "Major titles",
+      "15"
+     ],
+     [
+      "Masters",
+      "5"
+     ],
+     [
+      "PGA Championship",
+      "4"
+     ],
+     [
+      "U.S. Open",
+      "3"
+     ],
+     [
+      "The Open",
+      "3"
+     ],
+     [
+      "PGA Tour wins",
+      "82"
+     ]
+    ]
+   },
+   "bg": "ai4_t_trophy.jpg",
+   "source": "PGA Tour and major championship records, Dec 2026"
+  },
+  "caption_fb": "18 majors or 82 PGA Tour wins. Like for Jack, heart for Tiger.",
+  "caption_ig": "18 majors or 82 PGA Tour wins. Who had the better career? Comment JACK or TIGER.",
+  "youtube_title": "Jack Nicklaus vs Tiger Woods: who had the better career?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jack_Nicklaus",
+   "https://en.wikipedia.org/wiki/Tiger_Woods"
+  ]
+ },
+ {
+  "id": "pick_mulligan_gimme",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "Pick one. Forever.",
+   "options": [
+    "A mulligan on every hole",
+    "Everything inside 4 feet is a gimme"
+   ],
+   "bg": "ai2_s2.jpg"
+  },
+  "caption_fb": "You only get one of these for the rest of your golf life. Like for the mulligan, heart for the gimmes.",
+  "caption_ig": "You only get one of these for the rest of your golf life. Comment 1 or 2.",
+  "youtube_title": "Mulligan every hole or gimmes inside 4 feet?",
+  "sources": []
+ },
+ {
+  "id": "h2h_faldo_ballesteros",
+  "kind": "h2h",
+  "used": null,
+  "template": "compare_h2h",
+  "args": {
+   "title": "WHO HAD THE BETTER CAREER?",
+   "left": {
+    "name": "NICK FALDO",
+    "sub": "England  |  Majors 1987 to 1996",
+    "vote": "FALDO",
+    "fact": "Record 11 Ryder Cup appearances",
+    "stats": [
+     [
+      "Major titles",
+      "6"
+     ],
+     [
+      "Masters",
+      "3"
+     ],
+     [
+      "The Open",
+      "3"
+     ],
+     [
+      "PGA Tour wins",
+      "9"
+     ],
+     [
+      "European Tour wins",
+      "30"
+     ],
+     [
+      "Weeks at world No. 1",
+      "97"
+     ]
+    ]
+   },
+   "right": {
+    "name": "SEVE BALLESTEROS",
+    "sub": "Spain  |  Majors 1979 to 1988",
+    "vote": "SEVE",
+    "fact": "Record 50 European Tour wins",
+    "stats": [
+     [
+      "Major titles",
+      "5"
+     ],
+     [
+      "Masters",
+      "2"
+     ],
+     [
+      "The Open",
+      "3"
+     ],
+     [
+      "PGA Tour wins",
+      "9"
+     ],
+     [
+      "European Tour wins",
+      "50"
+     ],
+     [
+      "Weeks at world No. 1",
+      "61"
+     ]
+    ]
+   },
+   "bg": "ai2_q_links.jpg",
+   "source": "PGA Tour, European Tour and world ranking records, Dec 2026"
+  },
+  "caption_fb": "Six majors or a record 50 European Tour wins. Like for Faldo, heart for Seve.",
+  "caption_ig": "Six majors or a record 50 European Tour wins. Who had the better career? Comment FALDO or SEVE.",
+  "youtube_title": "Nick Faldo vs Seve Ballesteros: who had the better career?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nick_Faldo",
+   "https://en.wikipedia.org/wiki/Seve_Ballesteros"
+  ]
+ },
+ {
+  "id": "pick_putt_distance_ball",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "You can only pick one for the rest of your golf life",
+   "options": [
+    "Never three-putt again",
+    "30 more yards off the tee",
+    "Never lose another ball"
+   ],
+   "bg": "ai4_t_fairway.jpg"
+  },
+  "caption_fb": "One for the rest of your golf life. Like, heart, or comment if you're taking the golf balls.",
+  "caption_ig": "One for the rest of your golf life. Comment 1, 2 or 3.",
+  "youtube_title": "Never three-putt, 30 more yards, or never lose a ball?",
+  "sources": []
+ },
+ {
+  "id": "h2h_palmer_player",
+  "kind": "h2h",
+  "used": null,
+  "template": "compare_h2h",
+  "args": {
+   "title": "WHO HAD THE BETTER CAREER?",
+   "left": {
+    "name": "ARNOLD PALMER",
+    "sub": "USA  |  Majors 1958 to 1964",
+    "vote": "ARNIE",
+    "fact": "Won on Tour 17 straight years (1955 to 1971)",
+    "stats": [
+     [
+      "Major titles",
+      "7"
+     ],
+     [
+      "Masters",
+      "4"
+     ],
+     [
+      "U.S. Open",
+      "1"
+     ],
+     [
+      "The Open",
+      "2"
+     ],
+     [
+      "PGA Championship",
+      "0"
+     ],
+     [
+      "PGA Tour wins",
+      "62"
+     ]
+    ]
+   },
+   "right": {
+    "name": "GARY PLAYER",
+    "sub": "South Africa  |  Majors 1959 to 1978",
+    "vote": "PLAYER",
+    "fact": "First non-American career Grand Slam",
+    "stats": [
+     [
+      "Major titles",
+      "9"
+     ],
+     [
+      "Masters",
+      "3"
+     ],
+     [
+      "U.S. Open",
+      "1"
+     ],
+     [
+      "The Open",
+      "3"
+     ],
+     [
+      "PGA Championship",
+      "2"
+     ],
+     [
+      "PGA Tour wins",
+      "24"
+     ]
+    ]
+   },
+   "bg": "ai2_q_azalea.jpg",
+   "source": "PGA Tour and major championship records, Dec 2026"
+  },
+  "caption_fb": "62 PGA Tour wins or 9 majors and the career Grand Slam. Like for Arnie, heart for Gary Player.",
+  "caption_ig": "62 PGA Tour wins or 9 majors and the career Grand Slam. Comment ARNIE or PLAYER.",
+  "youtube_title": "Arnold Palmer vs Gary Player: who had the better career?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Arnold_Palmer",
+   "https://en.wikipedia.org/wiki/Gary_Player"
+  ]
+ },
+ {
+  "id": "pick_match_watch",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "Which match would you watch live?",
+   "options": [
+    "Rory vs Tiger",
+    "Bryson vs John Daly"
+   ],
+   "bg": "ai3_pov_drive.jpg"
+  },
+  "caption_fb": "18 holes, one match, you get a front-row seat. Like for Rory vs Tiger, heart for Bryson vs Daly.",
+  "caption_ig": "18 holes, one match, front-row seat. Comment 1 or 2.",
+  "youtube_title": "Rory vs Tiger or Bryson vs Daly: which match would you watch?",
+  "sources": []
+ },
+ {
+  "id": "h2h_mickelson_els",
+  "kind": "h2h",
+  "used": null,
+  "template": "compare_h2h",
+  "args": {
+   "title": "WHO HAD THE BETTER CAREER?",
+   "left": {
+    "name": "PHIL MICKELSON",
+    "sub": "USA  |  Majors 2004 to 2021",
+    "vote": "PHIL",
+    "fact": "Runner-up at 6 U.S. Opens",
+    "stats": [
+     [
+      "Major titles",
+      "6"
+     ],
+     [
+      "Masters",
+      "3"
+     ],
+     [
+      "PGA Championship",
+      "2"
+     ],
+     [
+      "U.S. Open",
+      "0"
+     ],
+     [
+      "The Open",
+      "1"
+     ],
+     [
+      "PGA Tour wins",
+      "45"
+     ],
+     [
+      "Weeks at world No. 1",
+      "0"
+     ]
+    ]
+   },
+   "right": {
+    "name": "ERNIE ELS",
+    "sub": "South Africa  |  Majors 1994 to 2012",
+    "vote": "ERNIE",
+    "fact": "Nicknamed The Big Easy",
+    "stats": [
+     [
+      "Major titles",
+      "4"
+     ],
+     [
+      "Masters",
+      "0"
+     ],
+     [
+      "PGA Championship",
+      "0"
+     ],
+     [
+      "U.S. Open",
+      "2"
+     ],
+     [
+      "The Open",
+      "2"
+     ],
+     [
+      "PGA Tour wins",
+      "19"
+     ],
+     [
+      "Weeks at world No. 1",
+      "9"
+     ]
+    ]
+   },
+   "bg": "ai4_t_links.jpg",
+   "source": "PGA Tour, major championship and world ranking records, Dec 2026"
+  },
+  "caption_fb": "Phil has more majors. Ernie made it to world No. 1. Like for Phil, heart for Ernie.",
+  "caption_ig": "Phil has more majors. Ernie made it to world No. 1. Comment PHIL or ERNIE.",
+  "youtube_title": "Phil Mickelson vs Ernie Els: who had the better career?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phil_Mickelson",
+   "https://en.wikipedia.org/wiki/Ernie_Els"
+  ]
+ },
+ {
+  "id": "pick_augusta_home",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "Which would you take?",
+   "options": [
+    "Play Augusta National once",
+    "Free golf at your home course for life"
+   ],
+   "bg": "ai2_q_azalea.jpg"
+  },
+  "caption_fb": "One round at Augusta or free golf at your course forever. Like or heart.",
+  "caption_ig": "One round at Augusta or free golf at your course forever. Comment 1 or 2.",
+  "youtube_title": "One round at Augusta or free golf for life?",
+  "sources": []
+ }
+]

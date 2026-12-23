@@ -1,0 +1,68 @@
+[
+ {
+  "file": "mm_soft_rock_a.mp3",
+  "feel": "soft rock, upbeat",
+  "start": 4,
+  "end": 120
+ },
+ {
+  "file": "mm_soft_rock_b.mp3",
+  "feel": "soft rock, steady",
+  "start": 30,
+  "end": 120
+ },
+ {
+  "file": "mm_lite_rock.mp3",
+  "feel": "lite rock, upbeat",
+  "start": 12,
+  "end": 66
+ },
+ {
+  "file": "mm_study_rock.mp3",
+  "feel": "rock, driving",
+  "start": 10,
+  "end": 128
+ },
+ {
+  "file": "mm_soft_metal.mp3",
+  "feel": "heavy guitar, big energy",
+  "start": 81,
+  "end": 225
+ },
+ {
+  "file": "mm_beats.mp3",
+  "feel": "upbeat beat",
+  "start": 16,
+  "end": 82
+ },
+ {
+  "file": "mm_country_folk.mp3",
+  "feel": "country folk rock, easygoing",
+  "start": 4,
+  "end": 180
+ },
+ {
+  "file": "mm_country_moody.mp3",
+  "feel": "country rock, moody (bad rounds, pain)",
+  "start": 4,
+  "end": 190
+ },
+ {
+  "file": "mully_funk.mp3",
+  "feel": "funk, upbeat",
+  "start": 9,
+  "end": 86
+ },
+ {
+  "file": "mully_lofi.mp3",
+  "feel": "lofi jazz, relaxed",
+  "start": 23,
+  "end": 160
+ },
+ {
+  "file": "mully_acoustic.mp3",
+  "feel": "acoustic guitar, light",
+  "start": 2,
+  "end": 138
+ }
+]

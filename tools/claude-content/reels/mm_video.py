@@ -30,8 +30,18 @@ INK = R.INK
 MUSIC_DIR = os.environ.get('MM_MUSIC_DIR') or os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'morning-mully-private', 'music'))
 
 
+# Copy of the private repo's music/tracks.json (names, feel and usable seconds only, no audio), so the
+# music choice can be made and recorded even when the private repo isn't reachable.
+TRACKS_FALLBACK = os.path.join(HERE, 'tracks.json')
+
+
+def music_available():
+    return os.path.exists(os.path.join(MUSIC_DIR, 'tracks.json'))
+
+
 def tracks():
-    return json.load(open(os.path.join(MUSIC_DIR, 'tracks.json')))
+    p = os.path.join(MUSIC_DIR, 'tracks.json')
+    return json.load(open(p if os.path.exists(p) else TRACKS_FALLBACK))
 
 
 def pick_music(seed=None):
@@ -52,13 +62,17 @@ def _audio(total, music, start, cues, out_wav, gain=0.7):
     if not music:
         music, start = pick_music()
     path = music if os.path.isabs(music) else os.path.join(MUSIC_DIR, music)
-    if not os.path.exists(path):
-        raise SystemExit(f'music not found: {path} (clone claudecodeguy/morning-mully-private next to this repo)')
-    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(start), '-i', path, '-t', str(total + 1),
-                                   '-ac', '2', '-ar', str(SR), '-af', 'loudnorm=I=-16:TP=-2', '-f', 'f32le', '-'])
-    m = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
     N = int(total * SR)
-    seg = np.tile(m, (N // max(1, len(m)) + 2, 1))[:N].copy() * gain
+    if os.path.exists(path):
+        raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(start), '-i', path, '-t', str(total + 1),
+                                       '-ac', '2', '-ar', str(SR), '-af', 'loudnorm=I=-16:TP=-2', '-f', 'f32le', '-'])
+        m = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+        seg = np.tile(m, (N // max(1, len(m)) + 2, 1))[:N].copy() * gain
+    else:
+        # Private music repo not reachable: sound effects only. build_batch records the intended track in
+        # music.json so the publisher can mix the music in from the private repo before posting.
+        print(f'note: {music} not found, video gets sound effects only', file=sys.stderr)
+        seg = np.zeros((N, 2), np.float32)
     fi, fo = int(0.05 * SR), int(0.8 * SR)
     seg[:fi] *= np.linspace(0, 1, fi)[:, None]
     seg[-fo:] *= np.linspace(1, 0, fo)[:, None]

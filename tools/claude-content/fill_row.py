@@ -45,8 +45,12 @@ def main(path):
         t = [x for x in V.tracks() if x['file'] != r.get('avoid_music')]
         x = random.Random(r['date'] + r['time']).choice(t)
         music = r.get('music') or x['file']
-        V.card_video(out + key + '.png', out + row[2], float(r.get('dur', 10)), music,
-                     x['start'] + random.random() * max(0, x['end'] - x['start'] - 15))
+        st = x['start'] + random.random() * max(0, x['end'] - x['start'] - 15)
+        V.card_video(out + key + '.png', out + row[2], float(r.get('dur', 10)), music, st)
+        mp = out + 'music.json'
+        log = json.load(open(mp)) if os.path.exists(mp) else {}
+        log[row[2]] = {'track': music, 'start': round(st, 2), 'mixed_in': V.music_available()}
+        json.dump(log, open(mp, 'w'), indent=1)
         os.remove(out + key + '.png')
     row[3] = r['caption']
     row[4] = r.get('first_comment', '')

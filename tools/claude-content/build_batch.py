@@ -45,6 +45,9 @@ def check_text(label, text):
         raise SystemExit(f'{label}: banned text {hits}')
 
 
+MUSIC_LOG = {}
+
+
 def _music_rotation(date):
     import random
     sys.path.insert(0, os.path.join(HERE, 'reels'))
@@ -65,6 +68,7 @@ def make_video(V, rot, i, r, out, key, args):
         start = x['start'] + (hash(key) % 1000) / 1000 * max(0, x['end'] - x['start'] - 15)
     dest = out + r['file']
     tpl = r['template']
+    MUSIC_LOG[r['file']] = {'track': music, 'start': round(start, 2), 'mixed_in': V.music_available()}
     if tpl == 'meme_video':
         V.meme_video(dest, args['caption'], args['image'], music, start, args.get('dur', 8.0))
     elif tpl == 'myth_short':
@@ -114,6 +118,8 @@ def main(spec_path):
         w.writerow(['time_et', 'platforms', 'file', 'caption', 'first_comment', 'youtube_title'])
         w.writerows(rows)
     json.dump(used, open(used_path, 'w'), indent=1, sort_keys=True)
+    if MUSIC_LOG:
+        json.dump(MUSIC_LOG, open(out + 'music.json', 'w'), indent=1)
     missing = [r[2] for r in rows if not r[3].startswith('ADDED') and not os.path.exists(out + r[2])]
     if missing:
         raise SystemExit(f'missing files: {missing}')

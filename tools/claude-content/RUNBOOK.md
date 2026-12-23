@@ -15,22 +15,37 @@ Buffer data Dec 7 to 16: short videos reached thousands of people on Facebook, i
 | 07:00 | Facebook Reel, Instagram Reel, YouTube Short | 0700_quick_tip.mp4 | tip_steps, `"video": {"dur": 12}` |
 | 09:00 | Facebook Reel, Instagram Reel, YouTube Short | 0900_news.mp4 | news_split as a video (morning run) |
 | 11:30 | Facebook Reel, Instagram Reel, YouTube Short | 1130_meme.mp4 | meme_video |
-| 13:00 | Facebook | 1300_settle_this.png | settle_this |
+| 13:00 | Facebook | 1300_comparison.png | comparison, `cta: reactions` (see below) |
+| 13:00 | Instagram Reel, YouTube Short | 1301_comparison_video.mp4 | same comparison, `cta: comment`, `"video": {"dur": 10}` |
 | 16:00 | Facebook Reel, Instagram Reel, YouTube Short | 1600_golf_deals.mp4 | ball_deals, `"video": {"dur": 10}` |
 | 18:00 | Facebook Reel, Instagram Reel, YouTube Short | 1800_meme.mp4 | meme_video |
 | 20:00 | Facebook | 2000_question.png | question_card |
 | 21:00 | Facebook Reel, Instagram Reel, YouTube Short | 2100_rule_or_myth.mp4 | myth_short |
 
-Every video row needs a `youtube_title` (under 70 characters, plain words, no hashtags). Codex's own videos keep their slots (10:00, 12:00, 15:00, 19:00); don't schedule anything of ours at those times. The talk of golf card is retired.
+Every video row needs a `youtube_title` (under 70 characters, plain words, no hashtags). Codex's own posts keep their slots (10:00, 12:00, 15:00, 17:00); don't schedule anything of ours at those times. The talk of golf card is retired. The settle this card was retired Dec 23 (lowest reach of every slot, 8 to 25 people) and replaced by the comparison post.
 
-Newsletter link as the first comment on 4 posts: the tip (07:00), settle this (13:00), the deals (16:00) and the question (20:00). Use the post's template name as utm_campaign, for example: `Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=settle_this`. `automation/batch_publisher.py` keeps first comments on Facebook and Instagram and leaves them off YouTube Shorts, so video rows can carry one too.
+Newsletter link as the first comment on 4 posts: the tip (07:00), the comparison (13:00, both rows), the deals (16:00) and the question (20:00). Use the post's template name as utm_campaign, for example: `Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison`. `automation/batch_publisher.py` keeps first comments on Facebook and Instagram and leaves them off YouTube Shorts, so video rows can carry one too.
 
 ## Setup for videos (both runs)
 
-- Clone the private music repo next to this one: add_repo owner `claudecodeguy`, repo `morning-mully-private`, access `read`, then clone it into the same parent folder. Tracks and their usable start/end seconds are in its `music/tracks.json`. Never copy tracks into this repo (`tools/claude-content/.gitignore` blocks audio files; don't work around it). If the private repo can't be cloned, still build the image rows, leave the video rows out and say why in the summary.
+- Clone the private music repo next to this one: add_repo owner `claudecodeguy`, repo `morning-mully-private`, access `read`, then clone it into the same parent folder. Tracks and their usable start/end seconds are in its `music/tracks.json`. Never copy tracks into this repo (`tools/claude-content/.gitignore` blocks audio files; don't work around it). If the private repo can't be attached or cloned, still build every video row: the videos get sound effects only and `build_batch.py` writes `music.json` in the batch folder with the track each video should have, so the publisher can mix the music in. Say in the summary that music wasn't available. Never leave video rows out because of music (that's what happened Dec 18 to 23: only the 2 image posts went out each day).
 - `pip install --break-system-packages opencv-python-headless pillow numpy` and make sure `ffmpeg` exists (`apt-get install -y ffmpeg` if not).
 - `build_batch.py` turns any row whose file ends in `.mp4` into a video and rotates music so no track repeats within a day. It takes about 20 seconds per video.
 - Check every video: `python3 -c "import sys; sys.path.insert(0,'tools/claude-content/reels'); import mm_video as V; V.stills('FILE.mp4',[0.2, DUR-0.5],'/tmp/x')"` (for myth shorts use `[0.2, 2.5, 4.8, 8.5]`), then open the stills and check that nothing overflows, gets cut off or is hard to read. Fix and rebuild if needed. Never commit stills.
+
+## Comparison post (13:00, every day, from Dec 24)
+
+Mike, Dec 23: "be very thoughtful about making good comparisons and ensuring the stats are accurate." Modeled on the big pages' "like for X, heart for Y" posts, but with no player photos (we never use real people's photos or AI likenesses of them).
+- Take the first entry in `comparisons/bank.json` whose `used` is null. Build it twice: row 1300_comparison.png for Facebook with `cta: "reactions"` and `caption_fb`, and row 1301_comparison_video.mp4 for Instagram Reel and YouTube Short with `cta: "comment"`, `caption_ig`, `youtube_title` and `"video": {"dur": 10}`. Template and args come from the entry (`compare_h2h` or `pick_one`); add `cta`. Then set that entry's `used` to the batch date and commit `comparisons/bank.json`.
+- Keep the bank stocked: when fewer than 4 unused entries are left, add 4 new ones to the end (alternate `h2h` and `pick`), same fields as the existing entries.
+- Head-to-head (`h2h`) rules:
+  - Pick matchups people will actually argue about: famous rivals, the same era, or a close call (Watson vs Trevino, Norman vs Price, Koepka vs Spieth). Not lopsided ones.
+  - Use career stats that won't change (retired players), or active players with "as of <Mon YYYY>" in `source`.
+  - Every number must be confirmed in this run on two pages: the player's official profile (pgatour.com, europeantour.com, lpga.com, owgr.com, or the majors' own sites) plus their Wikipedia page. If the two disagree or a page doesn't clearly state it, drop that stat row; if that leaves fewer than 4 rows, pick another matchup.
+  - Both sides list the same 4 to 7 stat rows in the same order. Use "European Tour wins" (not DP World Tour) for players before 2022. `fact` is one verified line per player that isn't already in the table, 40 characters or fewer.
+  - List the pages you read in the entry's `sources`.
+- Pick-one (`pick`) rules: 2 or 3 genuinely tough choices every amateur has an opinion on, each under 40 characters. No facts needed. Never claim anything about Mike.
+- Captions: plain and short, the two sides plus the vote ("Like for Jack, heart for Tiger." on Facebook, "Comment JACK or TIGER." on Instagram and YouTube). No hype words, no em dashes.
 
 ## Meme videos (11:30 and 18:00)
 
@@ -69,11 +84,11 @@ One rule in 9 seconds: the question and RULE/MYTH buttons are on screen from the
 ## Evening run steps
 1. Work out tomorrow's date in America/Toronto. If `content/batches/<tomorrow>/` already exists, stop.
 2. Setup for videos (above).
-3. Research and write the tip, two meme captions (or cartoon jokes), settle this, deals, question and the rule or myth short. Pick the photos and cartoons.
-4. Write a spec JSON (format in `build_batch.py`) with the 8 rows in the table. Put the 09:00 row in as `"template": null`, file `0900_news.mp4`, platforms `Facebook Reel, Instagram Reel, YouTube Short`, caption `ADDED IN THE MORNING FROM THAT DAY'S NEWS`.
+3. Research and write the tip, two meme captions (or cartoon jokes), deals, question and the rule or myth short, and take the next comparison from the bank. Pick the photos and cartoons.
+4. Write a spec JSON (format in `build_batch.py`) with the 9 rows in the table. Put the 09:00 row in as `"template": null`, file `0900_news.mp4`, platforms `Facebook Reel, Instagram Reel, YouTube Short`, caption `ADDED IN THE MORNING FROM THAT DAY'S NEWS`.
 5. Run `python3 tools/claude-content/build_batch.py spec.json`. Check every PNG and every video's stills, and fix anything that overflows or is hard to read.
 6. Run `python3 automation/batch_publisher.py --date <tomorrow>`. Expect the news row to be skipped.
-7. Commit only `content/batches/<tomorrow>/`, `tools/claude-content/used.json`, `tools/claude-content/reels/rules_used.json` and any new cartoon queue entries, then push to `main`.
+7. Commit only `content/batches/<tomorrow>/`, `tools/claude-content/used.json`, `tools/claude-content/reels/rules_used.json`, `tools/claude-content/comparisons/bank.json` and any new cartoon queue entries, then push to `main`.
 8. Send Mike a short summary listing the posts and their captions, plus anything skipped and why.
 
 ## Morning run steps

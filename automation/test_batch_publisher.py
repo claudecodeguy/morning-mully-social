@@ -90,6 +90,43 @@ class BatchPublisherTests(unittest.TestCase):
         post['assets'][0]['id'] = 'other'
         self.assertFalse(batch.matches(post, body))
 
+    def test_music_upload_is_reused_for_platforms_and_pending_retry_is_reconciled(self):
+        from copy import deepcopy
+        from unittest.mock import MagicMock
+        rows, _ = batch.batch_rows(self.batch_dir, self.day)
+        row = rows[1]
+        items = [dict(batch_id=row['batch_id'], time_et='2026-12-10 19:00', file=row['file'],
+                      channel=batch.DISPLAY_NAMES[service], payload=batch.payload(row, service, channel),
+                      media_path=row['media_path'], music=dict(track='song.mp3', start=41.3, mixed_in=False))
+                 for service, channel in row['services']]
+        ledger, api = MagicMock(), MagicMock()
+        ledger.data = {'entries': []}
+        saved = []
+        api.posts.side_effect = lambda: saved[:]
+        def create(body):
+            post = deepcopy(body)
+            post.update(id=str(len(saved)), status='scheduled', assets=[{'id': 'mixed-asset'}])
+            saved.append(post)
+            return post
+        api.create.side_effect = create
+        with patch.dict(batch.os.environ, PUBLISHING_ENABLED='true', GITHUB_REF='refs/heads/main'), \
+             patch.object(batch.publish, 'Buffer', return_value=api), \
+             patch.object(batch.publish, 'Ledger', return_value=ledger), \
+             patch.object(batch.publish, 'validate_state'), \
+             patch.object(batch.batch_music, 'prepare', return_value='mixed-asset') as prepare, \
+             patch.object(batch, 'wait_for_media') as wait:
+            batch.live_publish(items)
+            self.assertEqual(api.create.call_count, 3)
+            prepare.assert_called_once()
+            wait.assert_not_called()
+            entry = ledger.data['entries'][0]
+            entry['channels']['instagram']['status'] = 'pending'
+            entry['channels']['instagram'].pop('id')
+            log = batch.live_publish(items)
+            self.assertTrue(any('RECONCILED' in line for line in log))
+            self.assertEqual(api.create.call_count, 3)
+            prepare.assert_called_once()
+
     def test_2100_rule_reel_maps_to_all_three_platforms(self):
         self.day = date(2026, 12, 12)
         self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()

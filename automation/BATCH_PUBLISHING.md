@@ -15,3 +15,13 @@ The batch workflow runs on pushes under `content/batches/**` and hourly. Its pub
 Keep Claude's generator source in `tools/claude-content/`. No media-intake, video-library, or batch-publisher workflow watches that directory. The batch publisher consumes only `content/batches/YYYY-MM-DD/`; generating code there does not run automatically and cannot register media in the evergreen libraries. Commit finished batch media and its schedule under the dated `content/batches/` path to trigger preview and, on `main`, scheduling.
 
 Queue capacity guards are raised to 100 so existing and batch scheduling is not blocked by the former Free-plan caps. The evergreen refill target stays at 9, preserving its existing cadence. No existing Buffer posts are moved or deleted.
+
+## Private music at publishing time
+
+Both 13:00 comparison rows are supported: `1300_comparison.png` targets Facebook and `1301_comparison_video.mp4` targets Instagram Reel and YouTube Short. The publisher keeps both rows' 13:00 ET time.
+
+A batch may include `music.json`, keyed by video filename, with `track`, `start` (seconds), and `mixed_in`. For an entry with `mixed_in: false`, the publisher reads the named track from the private music repository, trims it to the video duration starting at the specified offset, normalizes the music to approximately -16 LUFS, applies a 0.05-second fade in and 0.8-second fade out, and lowers the bed to 70% while retaining the video's audio. A video without an audio stream is also supported.
+
+Finished videos exist only in temporary runner storage and are uploaded directly to Buffer. The ledger stores the resulting asset ID for reuse across platforms and retries. Source videos and music.json are never modified. Tracks and mixed media are never committed or uploaded as workflow artifacts. Missing tracks, invalid manifest entries, and upload failures stop the affected publishing run before it can schedule an unmixed video.
+
+Setup: add a read-only deploy key to `claudecodeguy/morning-mully-private` and save the private key as the public repository's Actions secret `MUSIC_DEPLOY_KEY`. The publishing job clones the private repository into runner temporary storage and removes it and the key in an always-run cleanup step. Buffer's `BUFFER_API_KEY` must include `assets:write` as well as its existing post scopes. Buffer documents direct uploads at https://developers.buffer.com/guides/hosting-media.html . No private credentials are exposed to pull-request preview jobs.

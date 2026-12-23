@@ -1,6 +1,54 @@
 {
   "issue_date": "2026-12-23",
-  "channels": {},
+  "channels": {
+    "instagram": {
+      "status": "pending",
+      "payload": {
+        "channelId": "6af61a2f62b70b94b00da2ab",
+        "mode": "shareNow",
+        "schedulingType": "automatic",
+        "text": "Tiger is back on TV Sunday, indoors.\n\nTGL returns, Rory eyes three straight Masters, Srixon balls go for $20 a dozen when buying three, and Gary Player closes out his final PNC.\n\nThis was Wednesday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nIs TGL real golf to you, or a video game?\n\n#golf #tigerwoods #golfdeals #pgatour #golfhumor",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/8115c9a04e2d79701628a89edf49d4bafa736411/assets/newsletters/carousel-2026-12-23-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/8a7bb706f66c7b179a6f794ae471e337ece6c0e4/assets/newsletters/carousel-2026-12-23-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/39631a76240199c111bedbd506fa75058fa19819/assets/newsletters/carousel-2026-12-23-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/4e64c78cef43d939950685fbfa1301324411104d/assets/newsletters/carousel-2026-12-23-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/ba3269753315b635b54d6e9db7c52af764be3916/assets/newsletters/carousel-2026-12-23-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/7fab1298584634ace0906b5929b4ce3e955a8856/assets/newsletters/carousel-2026-12-23-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "post",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    }
+  },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-s-back-on-tv-sunday-indoors",
   "issue_title": "Tiger's back on TV Sunday, indoors",
   "carousel": {

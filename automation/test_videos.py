@@ -254,6 +254,19 @@ class VideoTests(unittest.TestCase):
         self.assertEqual(secondary,{'instagram':'2026-12-03T00:00:00+00:00',
                                     'facebook':'2026-12-03T00:00:00+00:00'})
 
+    def test_evening_reel_change_is_effective_december_twenty_three(self):
+        now = datetime(2026,12,21,12,tzinfo=timezone.utc)
+        for service,cid in publish.ALL_CHANNELS.items():
+            with self.subTest(service=service):
+                before,_ = rolling_queue.video_slots(date(2026,12,22),now,[],{service:cid},slot=2)
+                after,_ = rolling_queue.video_slots(date(2026,12,23),now,[],{service:cid},slot=2)
+                self.assertEqual(before[service], '2026-12-23T00:00:00+00:00')
+                self.assertEqual(after[service], '2026-12-23T22:00:00+00:00')
+                self.assertEqual(plan.video_clocks(date(2026,12,22),service)[-1], '19:00')
+                self.assertEqual(plan.video_clocks(date(2026,12,23),service)[-1], '17:00')
+                self.assertEqual(plan.video_clocks(date(2026,12,22),service)[0],
+                                 plan.video_clocks(date(2026,12,23),service)[0])
+
     def test_toronto_dst(self):
         self.now=datetime(2027,3,13,12,tzinfo=timezone.utc)
         self.run_queue()
@@ -362,6 +375,21 @@ class VideoTests(unittest.TestCase):
         from zoneinfo import ZoneInfo
         self.assertTrue(all(abs(publish.instant(p['dueAt']).astimezone(ZoneInfo('America/Toronto')).hour-19)>=2
                             for p in self.api.writes))
+
+    def test_images_respect_earlier_evening_reservation_even_without_approved_reels(self):
+        self.now = datetime(2026,12,23,12,tzinfo=timezone.utc)
+        for row in self.videos:
+            row['approval_status']='NEEDS_REVIEW'
+        with patch.object(plan, 'eligible', return_value=True):
+            self.run_queue()
+        self.assertTrue(self.api.writes)
+        tz = ZoneInfo('America/Toronto')
+        for body in self.api.writes:
+            due = publish.instant(body['dueAt']).astimezone(tz)
+            service = next(s for s,cid in publish.CHANNELS.items() if cid==body['channelId'])
+            for clock in plan.video_clocks(due.date(),service):
+                reserved = datetime.fromisoformat(due.date().isoformat()+'T'+clock).replace(tzinfo=tz)
+                self.assertGreaterEqual(abs(due-reserved),timedelta(hours=2))
 
     def test_recent_sent_post_blocks_close_video_slot(self):
         self.api.items=[{'id':'recent','channelId':publish.CHANNELS['instagram'],

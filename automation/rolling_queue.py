@@ -93,7 +93,7 @@ def video_slots(day, now, posts, services, slot=1):
     def clock_times(service):
         if not new_schedule:
             return legacy
-        configured = plan.CONFIG['video_post_times'][service]
+        configured = plan.video_clocks(day, service)
         index = min(slot - 1, len(configured) - 1)
         return list(dict.fromkeys([configured[index]] +
                     alternatives[service][index + 1]))
@@ -391,9 +391,7 @@ def refill(api, ledger, images, videos, now, live=False):
                     if reduced:
                         log.append(f'{day} VIDEO PRIORITY: two-hour spacing unavailable; existing posts preserved')
                     if any(publish.instant(t).astimezone(tz).strftime('%H:%M') !=
-                           (plan.CONFIG['video_post_times'][service][min(slot-1,len(plan.CONFIG['video_post_times'][service])-1)]
-                            if day.isoformat() >= plan.CONFIG.get('posting_times_effective_from','9999-12-31')
-                            else plan.CONFIG['video_time'])
+                           plan.video_clocks(day, service)[min(slot-1,len(plan.video_clocks(day, service))-1)]
                            for service,t in due_map.items()):
                         log.append(f'{day} VIDEO PRIORITY: using alternate times to preserve daily coverage')
                     if not banks['video']:
@@ -442,10 +440,7 @@ def refill(api, ledger, images, videos, now, live=False):
                               for t in clocks]
                 busy = [publish.instant(p.get('sentAt') or p['dueAt']) for p in posts
                     if p['channelId'] == cid and (p.get('sentAt') or p.get('dueAt'))]
-                if day.isoformat() >= plan.CONFIG.get('posting_times_effective_from','9999-12-31'):
-                    reserved_times = plan.CONFIG['video_post_times'][service]
-                else:
-                    reserved_times = [plan.CONFIG['video_time']]
+                reserved_times = plan.video_clocks(day, service)
                 video_slots_to_avoid = [datetime.combine(day,time.fromisoformat(v),ZoneInfo(c['timezone']))
                                        for v in reserved_times]
                 chosen = [t for t in candidates if t > now + timedelta(minutes=15)

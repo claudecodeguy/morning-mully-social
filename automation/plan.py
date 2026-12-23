@@ -17,6 +17,23 @@ CONFIG = json.loads((Path(__file__).parent / "settings.json").read_text())
 APPROVED = {"APPROVED", "READY_AS_SUPPLIED"}
 
 
+def evening_video_time(day):
+    """Main evening reel clock in Toronto, preserving historical dates."""
+    if day.isoformat() >= CONFIG.get("evening_video_time_effective_from", "9999-12-31"):
+        return CONFIG.get("evening_video_time", CONFIG["video_time"])
+    return CONFIG["video_time"]
+
+
+def video_clocks(day, service):
+    """Preferred local clocks for a platform on a particular calendar date."""
+    if day.isoformat() < CONFIG.get("posting_times_effective_from", "9999-12-31"):
+        return [CONFIG["video_time"]]
+    clocks = list(CONFIG.get("video_post_times", {}).get(service, [CONFIG["video_time"]]))
+    if len(clocks) > 1 and day.isoformat() >= CONFIG.get("evening_video_time_effective_from", "9999-12-31"):
+        clocks[1] = evening_video_time(day)
+    return clocks
+
+
 def rows(filename):
     with (ROOT / "data" / filename).open(encoding="utf-8-sig", newline="") as f:
         return sorted(list(csv.DictReader(f)), key=lambda row: row["post_id"])
@@ -208,7 +225,7 @@ def create_video_plan(start, days, feed=None, feed_error=None):
         else:
             items.append({'date':day.isoformat(),'type':kind,'status':'BLOCKED_EMPTY'})
         row = available.pop(0) if available else None
-        item = {'date':day.isoformat(),'type':'video','local_time':CONFIG['video_time'],
+        item = {'date':day.isoformat(),'type':'video','local_time':evening_video_time(day),
                 'timezone':CONFIG['timezone'], 'platforms':['instagram','facebook','youtube']}
         if row:
             item.update(post_id=row['post_id'], title=row['youtube_title'],

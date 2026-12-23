@@ -61,7 +61,7 @@ def inspect(posts, channels, ledger, videos, now):
                 issues.append(f'POST: {entry["post_id"]}/{service} is missing, failed or unscheduled in Buffer.')
     for offset in (0, 1):
         day = local.date() + timedelta(days=offset)
-        preferred = datetime.combine(day, datetime.strptime(plan.CONFIG['video_time'], '%H:%M').time(), tz)
+        preferred = datetime.combine(day, datetime.strptime(plan.evening_video_time(day), '%H:%M').time(), tz)
         daily = [e for e in entries if any(publish.instant(t).astimezone(tz).date() == day
                                          for t in e['due'].values())]
         for service, cid in publish.ALL_CHANNELS.items():
@@ -83,7 +83,6 @@ def inspect(posts, channels, ledger, videos, now):
                     issues.append(f'SCHEDULE GAP: {day} {service} daily video is not queued; check capacity and existing post conflicts.')
     # One confirmed YouTube Short must not mask a missing second daily Short.
     rollout = plan.CONFIG.get('youtube_second_short_from','9999-12-31')
-    second_clock = plan.CONFIG.get('video_post_times',{}).get('youtube',['12:00','19:00'])[-1]
     for offset in (0,1):
         day=local.date()+timedelta(days=offset)
         if day.isoformat()<rollout or int(plan.CONFIG.get('video_posts_per_day',{}).get('youtube',1))<2:
@@ -94,7 +93,7 @@ def inspect(posts, channels, ledger, videos, now):
                                for t in e['due'].values())),None)
         due = (publish.instant(second['due']['youtube'])
                if second and second['due'].get('youtube')
-               else datetime.combine(day, datetime.strptime(second_clock,'%H:%M').time(),tz))
+               else datetime.combine(day, datetime.strptime(plan.video_clocks(day, 'youtube')[-1],'%H:%M').time(),tz))
         record = second['channels'].get('youtube') if second else None
         confirmed = record and (record['status']=='sent'
                     or by_id.get(record.get('id'),{}).get('status')=='sent')

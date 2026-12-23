@@ -1,0 +1,69 @@
+{
+  "issue_url": "https://morningmully.beehiiv.com/",
+  "issue_date": "Dec. 23",
+  "issue_day": "Wednesday",
+  "hook": {
+    "label": "TIGER RETURNS",
+    "setup": "Tiger's next competitive shots come in a simulator on",
+    "big": "Sunday",
+    "big_suffix": null,
+    "mike_line": null,
+    "teaser": "Tiger, Rory, Srixon deals and Gary Player"
+  },
+  "story": {
+    "label": "TGL RETURNS",
+    "headline": "Tiger is back on TV",
+    "bullets": [
+      "**Dec. 27:** TGL Season 3 opens with a doubleheader.",
+      "**Rory's Boston Common** plays Koepka's Motor City at 1pm ET on ESPN.",
+      "**Tiger's Jupiter Links** faces defending champ Los Angeles at 3pm ET on ABC."
+    ],
+    "mike_label": "MIKE'S TAKE",
+    "mike_line": "It's always great to watch Tiger swing a club."
+  },
+  "quote": {
+    "label": "MIKE'S TAKE",
+    "headline": "Real golf or video game?",
+    "quote": "But TGL is more a video game than it is pro golf.",
+    "context": "Tiger hit nine TGL shots last season, four of them putts.",
+    "mike_line": null
+  },
+  "deals": {
+    "headline": "Stock up on golf balls",
+    "items": [
+      {
+        "badge": "3 FOR $60",
+        "name": "Srixon Trispeed Tour",
+        "detail": "Worldwide Golf Shops, per dozen when buying three",
+        "price": "$20",
+        "was_price": "$29.99"
+      },
+      {
+        "badge": null,
+        "name": "Bridgestone e12 Straight",
+        "detail": "Worldwide Golf Shops, per dozen",
+        "price": "$29.99",
+        "was_price": "$34.99"
+      }
+    ],
+    "mike_line": null
+  },
+  "number": {
+    "big": "91",
+    "line": "Gary Player's age at his final PNC",
+    "context": "His grandson Alexander Hall eagled the 36th hole to close it out.",
+    "source": "Morning Mully"
+  },
+  "caption": "Tiger is back on TV Sunday, indoors.\n\nTGL returns, Rory eyes three straight Masters, Srixon balls go for $20 a dozen when buying three, and Gary Player closes out his final PNC.\n\nThis was Wednesday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nIs TGL real golf to you, or a video game?",
+  "hashtags_instagram": [
+    "#golf",
+    "#tigerwoods",
+    "#golfdeals",
+    "#pgatour",
+    "#golfhumor"
+  ],
+  "hashtags_facebook": [
+    "#golf",
+    "#tigerwoods"
+  ]
+}

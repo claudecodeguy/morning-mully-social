@@ -139,13 +139,24 @@ class WatchdogTests(unittest.TestCase):
                            'sentAt':f'2026-11-27T{hour:02}:00:00Z'} for i,hour in enumerate((0,1,2)))
         self.assertFalse(any('YOUTUBE LIMIT:' in issue for issue in self.check()['issues']))
 
+    def test_legacy_and_new_evening_delivery_grace(self):
+        self.ledger['entries']=[];self.posts=[]
+        self.now=datetime.fromisoformat('2026-12-22T23:30:00+00:00')
+        self.assertFalse(any('MISSING DELIVERY: 2026-12-22' in i for i in self.check()['issues']))
+        self.now=datetime.fromisoformat('2026-12-23T01:30:00+00:00')
+        self.assertTrue(any('MISSING DELIVERY: 2026-12-22' in i for i in self.check()['issues']))
+        self.now=datetime.fromisoformat('2026-12-23T23:29:00+00:00')
+        self.assertFalse(any('MISSING DELIVERY: 2026-12-23' in i for i in self.check()['issues']))
+        self.now=datetime.fromisoformat('2026-12-23T23:30:00+00:00')
+        self.assertTrue(any('MISSING DELIVERY: 2026-12-23' in i for i in self.check()['issues']))
+
     def test_toronto_summer_time_and_delivery_grace(self):
-        self.now=datetime.fromisoformat('2027-03-15T00:00:00+00:00')  # 20:00 EDT
+        self.now=datetime.fromisoformat('2027-03-14T22:29:00+00:00')  # 18:29 EDT
         self.ledger['entries']=[];self.posts=[]
         issues=self.check()['issues']
         self.assertFalse(any('MISSING DELIVERY' in i for i in issues))
         self.assertTrue(all('2027-03-15' in i for i in issues))
-        self.now=datetime.fromisoformat('2027-03-15T00:30:00+00:00')
+        self.now=datetime.fromisoformat('2027-03-14T22:30:00+00:00')
         self.assertTrue(any('MISSING DELIVERY: 2027-03-14' in i for i in self.check()['issues']))
 
 

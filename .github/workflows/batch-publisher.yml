@@ -9,6 +9,8 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'content/batches/**'
+      - 'automation/**'
+      - '.github/workflows/batch-publisher.yml'
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:

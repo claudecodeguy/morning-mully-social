@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import plan
 import publish
+import batch_music
 
 TZ = ZoneInfo("America/Toronto")
 CHANNELS = {
@@ -26,6 +27,15 @@ CHANNELS = {
 }
 DISPLAY_NAMES = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube"}
 FIELDS = {"time_et", "platforms", "file", "caption", "first_comment"}
+
+
+def matches(post, body):
+    if publish.matching(post, body):
+        return True
+    expected = {value['id'] for asset in body.get('assets', []) for value in asset.values()
+                if isinstance(value, dict) and value.get('id')}
+    return (post['channelId'] == body['channelId'] and post['text'] == body['text']
+            and bool(expected.intersection(a.get('id') for a in post.get('assets', []))))
 
 
 def parse_platforms(value):
@@ -79,6 +89,7 @@ def batch_rows(batch_dir, batch_date):
                 raise ValueError(f"row {line}: time_et must be a local HH:MM time")
             row.update(line=line, media_path=media, due_at=datetime.combine(batch_date, post_time, TZ),
                        services=parse_platforms(row["platforms"]))
+            row['music'] = batch_music.music_entry(media) if media.suffix.lower() in {'.mp4', '.mov', '.m4v'} else None
             identity = row["media_path"].read_bytes() + b"\0" + row["caption"].encode("utf-8")
             row["batch_id"] = "B" + hashlib.sha256(identity).hexdigest()[:24]
             rows.append(row)
@@ -154,7 +165,8 @@ def preview(batch_date, batch_dir):
             body = payload(row, service, channel_id)
             planned.append({"time_et": row["due_at"].strftime("%Y-%m-%d %H:%M"), "channel": DISPLAY_NAMES[service],
                             "caption": row["caption"], "first_comment": row["first_comment"],
-                            "file": row["file"], "payload": body, "batch_id": row["batch_id"]})
+                            "file": row["file"], "payload": body, "batch_id": row["batch_id"],
+                            "media_path": row['media_path'], "music": row['music']})
     return planned, skipped
 
 
@@ -187,13 +199,14 @@ def live_publish(planned):
                     continue
                 continue
             # A prior timed-out mutation may have succeeded. Adopt it before retrying.
-            prior = next((post for post in posts if publish.matching(post, record.get("payload", item["payload"]))), None)
+            body = record.get('payload', body)
+            prior = next((post for post in posts if matches(post, body)), None)
             if prior and prior.get("id") and prior.get("status") in {"scheduled", "sent"}:
                 record.update({"id": prior["id"], "status": prior.get("status", "scheduled")})
                 ledger.save()
                 log.append(f"RECONCILED {item['batch_id']} {service} {prior['id']}")
                 continue
-        duplicate = next((post for post in posts if publish.matching(post, body)), None)
+        duplicate = next((post for post in posts if matches(post, body)), None)
         if duplicate:
             raise RuntimeError(f"Matching Buffer post already exists without a ledger record: {item['batch_id']}/{service}")
         due = datetime.fromisoformat(body["dueAt"])
@@ -210,18 +223,25 @@ def live_publish(planned):
                 due += timedelta(minutes=30)
             body["dueAt"] = due.isoformat()
             log.append(f"RESCHEDULED {item['batch_id']} {service} to {body['dueAt']}")
-        media_url = body["assets"][0]["image"]["url"] if "image" in body["assets"][0] else body["assets"][0]["video"]["url"]
+        if item.get('music'):
+            if not entry.get('mixed_asset_id'):
+                entry['mixed_asset_id'] = batch_music.prepare(
+                    item['media_path'], item['music'], api.token, publish.ORG)
+                ledger.save()
+            body['assets'] = [{'video': {'id': entry['mixed_asset_id']}}]
+        asset = body['assets'][0]
+        media_url = next(iter(asset.values())).get('url')
         entry["due"][service] = body["dueAt"]
         entry["channels"][service] = {"status": "pending", "payload": body}
         ledger.save()
-        if not wait_for_media(media_url):
+        if media_url and not wait_for_media(media_url):
             log.append(f"PENDING {item['batch_id']} {service}: Pages media not ready after 10 minutes; retry next run")
             continue
         created = api.create(body)
         entry["channels"][service] = {"id": created["id"], "status": "accepted", "payload": body}
         ledger.save()
         check = next((post for post in api.posts() if post["id"] == created["id"]), None)
-        if (not check or check.get("status") != "scheduled" or not publish.matching(check, body)
+        if (not check or check.get("status") != "scheduled" or not matches(check, body)
                 or publish.instant(check["dueAt"]) != publish.instant(body["dueAt"])):
             raise RuntimeError("Batch Buffer scheduling readback failed; recorded ID retained")
         entry["channels"][service]["status"] = "scheduled"

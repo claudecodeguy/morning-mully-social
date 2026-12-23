@@ -67,6 +67,29 @@ class BatchPublisherTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same channel more than once"):
             batch.parse_platforms("Facebook, Facebook Reel")
 
+    def test_both_comparison_rows_schedule_at_1300(self):
+        for name in ('1300_comparison.png', '1301_comparison_video.mp4'):
+            (self.batch_dir / name).write_bytes(b'fixture')
+        self.write_rows([
+            dict(time_et='13:00', platforms='Facebook', file='1300_comparison.png',
+                 caption='Like for Jack', first_comment='Newsletter'),
+            dict(time_et='13:00', platforms='Instagram Reel, YouTube Short',
+                 file='1301_comparison_video.mp4', caption='Comment JACK or TIGER',
+                 first_comment='Newsletter', youtube_title='Jack vs Tiger')])
+        posts, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(skipped, [])
+        self.assertEqual([p['channel'] for p in posts], ['Facebook', 'Instagram', 'YouTube'])
+        self.assertTrue(all(p['payload']['dueAt'] == '2026-12-10T13:00:00-05:00' for p in posts))
+        self.assertEqual(posts[1]['payload']['metadata']['instagram']['type'], 'reel')
+        self.assertEqual(posts[2]['payload']['metadata']['youtube']['type'], 'short')
+
+    def test_uploaded_asset_matches_by_id(self):
+        body = dict(channelId='ig', text='Caption', assets=[{'video': {'id': 'asset1'}}])
+        post = dict(channelId='ig', text='Caption', assets=[{'id': 'asset1', 'source': 'https://buffer/clip'}])
+        self.assertTrue(batch.matches(post, body))
+        post['assets'][0]['id'] = 'other'
+        self.assertFalse(batch.matches(post, body))
+
     def test_2100_rule_reel_maps_to_all_three_platforms(self):
         self.day = date(2026, 12, 12)
         self.batch_dir = self.root / "content" / "batches" / self.day.isoformat()

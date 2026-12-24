@@ -12661,8 +12661,34 @@
       "kind": "batch",
       "batch_date": "2026-12-24",
       "batch_file": "1600_golf_deals.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-24T18:29:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Three dozen Srixon Trispeed Tour for $60 works out to $1.67 a ball, good news if you're still figuring out your driver like me. The Callaway deal ends Dec 31. Prices checked Dec 23.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T18:29:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2d95a505ee39ca3ea6ecc7"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=ball_deals"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b2d95a505ee39ca3ea6ecc7"
     }
   ],

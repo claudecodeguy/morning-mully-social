@@ -12596,7 +12596,8 @@
       "batch_date": "2026-12-24",
       "batch_file": "1301_comparison_video.mp4",
       "due": {
-        "instagram": "2026-12-24T17:28:00-05:00"
+        "instagram": "2026-12-24T17:28:00-05:00",
+        "youtube": "2026-12-24T17:28:00-05:00"
       },
       "channels": {
         "instagram": {
@@ -12620,6 +12621,33 @@
                 "type": "reel",
                 "shouldShareToFeed": true,
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "18 majors or 82 PGA Tour wins. Who had the better career? Comment JACK or TIGER.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T17:28:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2d959505ee39ca3ea6ecb7"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Jack Nicklaus vs Tiger Woods: who had the better career?",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

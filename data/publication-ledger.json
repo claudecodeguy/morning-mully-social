@@ -12473,7 +12473,8 @@
       "batch_file": "1130_meme.mp4",
       "due": {
         "facebook": "2026-12-24T17:28:00-05:00",
-        "instagram": "2026-12-24T17:28:00-05:00"
+        "instagram": "2026-12-24T17:28:00-05:00",
+        "youtube": "2026-12-24T17:28:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -12519,6 +12520,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Tag the guy whose practice swing is his best swing of the day.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T17:28:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2d9577046e2402d3482e5d"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Two perfect practice swings, then the real one",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

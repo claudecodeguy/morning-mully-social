@@ -12476,7 +12476,8 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "id": "6b2d957b9b795f9a8dca87a1",
+          "status": "accepted",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy whose practice swing is his best swing of the day.",

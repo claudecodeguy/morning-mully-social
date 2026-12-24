@@ -12465,6 +12465,15 @@
         }
       },
       "mixed_asset_id": "6b2c7d0ea8521f015f9aa88e"
+    },
+    {
+      "post_id": "B3ce22272646d32c3786ff145",
+      "kind": "batch",
+      "batch_date": "2026-12-24",
+      "batch_file": "1130_meme.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b2d9577046e2402d3482e5d"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

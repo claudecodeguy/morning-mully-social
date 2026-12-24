@@ -12436,8 +12436,34 @@
       "kind": "batch",
       "batch_date": "2026-12-24",
       "batch_file": "0700_quick_tip.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-24T07:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "With the ball below your feet it likes to leak right and come up short. Save this for the next time you're standing above one.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T07:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2c7d0ea8521f015f9aa88e"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b2c7d0ea8521f015f9aa88e"
     }
   ],

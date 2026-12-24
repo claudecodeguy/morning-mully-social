@@ -12471,8 +12471,33 @@
       "kind": "batch",
       "batch_date": "2026-12-24",
       "batch_file": "1130_meme.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-24T17:28:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Tag the guy whose practice swing is his best swing of the day.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T17:28:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2d9577046e2402d3482e5d"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b2d9577046e2402d3482e5d"
     }
   ],

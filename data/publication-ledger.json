@@ -12554,6 +12554,40 @@
         }
       },
       "mixed_asset_id": "6b2d9577046e2402d3482e5d"
+    },
+    {
+      "post_id": "Bc1faab93e4f1372c5aab53fe",
+      "kind": "batch",
+      "batch_date": "2026-12-24",
+      "batch_file": "1300_comparison.png",
+      "due": {
+        "facebook": "2026-12-24T17:28:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "18 majors or 82 PGA Tour wins. Like for Jack, heart for Tiger.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-24T17:28:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-24/1300_comparison.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

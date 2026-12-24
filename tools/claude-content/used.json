@@ -5,6 +5,12 @@
  "../../cartoons/c004_buddy_gimme.png": [
   "2026-12-17"
  ],
+ "../../cartoons/c005_practice_swings.png": [
+  "2026-12-24"
+ ],
+ "../../cartoons/c006_ball_retriever.png": [
+  "2026-12-24"
+ ],
  "ai2_c1.jpg": [
   "2026-12-12"
  ],
@@ -13,6 +19,10 @@
  ],
  "ai2_c3.jpg": [
   "2026-12-19"
+ ],
+ "ai2_k_bar.jpg": [
+  "2026-12-24",
+  "2026-12-24"
  ],
  "ai2_k_excuse.jpg": [
   "2026-12-19"
@@ -49,6 +59,9 @@
  ],
  "ai2_r_gur.jpg": [
   "2026-12-17"
+ ],
+ "ai2_r_leaf.jpg": [
+  "2026-12-24"
  ],
  "ai2_r_lip.jpg": [
   "2026-12-14"
@@ -167,11 +180,20 @@
  "ai_rule_search.jpg": [
   "2026-12-18"
  ],
+ "ai_rule_spike.jpg": [
+  "2026-12-24"
+ ],
+ "ai_type_gear.jpg": [
+  "2026-12-24"
+ ],
  "ai_type_gimme.jpg": [
   "2026-12-17"
  ],
  "ai_type_range.jpg": [
   "2026-12-14"
+ ],
+ "ai_type_rules.jpg": [
+  "2026-12-24"
  ],
  "ai_wyr_drive.jpg": [
   "2026-12-11"
@@ -183,6 +205,8 @@
   "c001_new_driver_same_slice",
   "c002_range_pro_first_tee",
   "c003_one_good_shot",
-  "c004_buddy_gimme"
+  "c004_buddy_gimme",
+  "c005_practice_swings",
+  "c006_ball_retriever"
  ]
 }

@@ -2,7 +2,7 @@
  {
   "id": "h2h_nicklaus_woods",
   "kind": "h2h",
-  "used": null,
+  "used": "2026-12-24",
   "template": "compare_h2h",
   "args": {
    "title": "WHO HAD THE BETTER CAREER?",
@@ -78,7 +78,14 @@
   "youtube_title": "Jack Nicklaus vs Tiger Woods: who had the better career?",
   "sources": [
    "https://en.wikipedia.org/wiki/Jack_Nicklaus",
-   "https://en.wikipedia.org/wiki/Tiger_Woods"
+   "https://en.wikipedia.org/wiki/Tiger_Woods",
+   "https://www.pgatour.com/article/news/stats-report/2022/05/30/jack-nicklaus-numbers-the-memorial-tournament-muirfield-village-the-golden-bear",
+   "https://www.thememorialtournament.com/nicklaus/career-highlights/",
+   "https://www.pgachampionship.com/historical-records/wins",
+   "https://www.pgatour.com/article/news/latest/2025/12/30/tiger-woods-50th-birthday-records-he-currently-holds-milestones-achievements-fifty",
+   "https://www.pgatour.com/article/news/latest/2022/12/30/celebrating-tiger-woods-47th-birthday-with-47-facts",
+   "https://www.usopen.com/2024/articles/woods-accepts-special-exemption-into-124th-u-s--open.html",
+   "https://www.theopen.com/latest/tiger-woods-open-wins"
   ]
  },
  {

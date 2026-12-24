@@ -12589,6 +12589,15 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Bd3b57c1804666da69c679755",
+      "kind": "batch",
+      "batch_date": "2026-12-24",
+      "batch_file": "1301_comparison_video.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b2d959505ee39ca3ea6ecb7"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

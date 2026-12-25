@@ -12697,7 +12697,7 @@
       "batch_date": "2026-12-25",
       "batch_file": "0700_quick_tip.mp4",
       "due": {
-        "facebook": "2026-12-25T07:00:00-05:00"
+        "facebook": "2026-12-25T08:01:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -12707,7 +12707,7 @@
             "text": "Fight a downhill lie and you'll catch it fat. Go with the slope instead. Save this for the next time your ball is sitting downhill.",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-25T07:00:00-05:00",
+            "dueAt": "2026-12-25T08:01:00-05:00",
             "assets": [
               {
                 "video": {

@@ -28,5 +28,10 @@
   "track": "mm_soft_metal.mp3",
   "start": 105.38,
   "mixed_in": false
+ },
+ "0900_news.mp4": {
+  "track": "mm_study_rock.mp3",
+  "start": 49.74,
+  "mixed_in": false
  }
 }

@@ -12690,6 +12690,15 @@
         }
       },
       "mixed_asset_id": "6b2d95a505ee39ca3ea6ecc7"
+    },
+    {
+      "post_id": "Bc13cff3d0e715ff8af8fecc2",
+      "kind": "batch",
+      "batch_date": "2026-12-25",
+      "batch_file": "0700_quick_tip.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b2e42d2ba3fcb910bbbb283"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

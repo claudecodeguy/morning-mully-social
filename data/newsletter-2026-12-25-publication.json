@@ -51,7 +51,7 @@
       "sent_at": "2026-12-25T17:20:18.836134+00:00"
     },
     "facebook": {
-      "status": "accepted",
+      "status": "sent",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "shareNow",
@@ -95,7 +95,8 @@
           }
         }
       },
-      "buffer_id": "6b2ea5d56a8dfd2bf7dc78b6"
+      "buffer_id": "6b2ea5d56a8dfd2bf7dc78b6",
+      "sent_at": "2026-12-25T17:20:40.792693+00:00"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/tiger-needs-15-starts-in-2027",

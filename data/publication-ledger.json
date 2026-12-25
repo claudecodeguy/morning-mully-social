@@ -12832,8 +12832,34 @@
       "kind": "batch",
       "batch_date": "2026-12-25",
       "batch_file": "1600_golf_deals.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-25T19:16:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Srixon's buy 2, get 1 free makes Soft Feel Brite $1.39 a ball, and it ends Dec 31. Decent use for a golf gift card. Prices checked Dec 24.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-25T19:16:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2ef25a6744d51de745b329"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=ball_deals"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b2ef25a6744d51de745b329"
     }
   ],

@@ -12696,8 +12696,34 @@
       "kind": "batch",
       "batch_date": "2026-12-25",
       "batch_file": "0700_quick_tip.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-25T07:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Fight a downhill lie and you'll catch it fat. Go with the slope instead. Save this for the next time your ball is sitting downhill.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-25T07:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2e42d2ba3fcb910bbbb283"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b2e42d2ba3fcb910bbbb283"
     }
   ],

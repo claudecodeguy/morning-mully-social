@@ -12771,7 +12771,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b2ef24e3b7750b7eabc5789",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "You only get one of these for the rest of your golf life. Comment 1 or 2.",

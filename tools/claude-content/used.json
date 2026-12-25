@@ -11,6 +11,12 @@
  "../../cartoons/c006_ball_retriever.png": [
   "2026-12-24"
  ],
+ "../../cartoons/c007_youtube_swing.png": [
+  "2026-12-25"
+ ],
+ "../../cartoons/c008_scorecard_accountant.png": [
+  "2026-12-25"
+ ],
  "ai2_c1.jpg": [
   "2026-12-12"
  ],
@@ -19,6 +25,9 @@
  ],
  "ai2_c3.jpg": [
   "2026-12-19"
+ ],
+ "ai2_c4.jpg": [
+  "2026-12-25"
  ],
  "ai2_k_bar.jpg": [
   "2026-12-24",
@@ -81,6 +90,9 @@
  "ai2_r_provisional.jpg": [
   "2026-12-20"
  ],
+ "ai2_r_snapped.jpg": [
+  "2026-12-25"
+ ],
  "ai2_r_twoballs.jpg": [
   "2026-12-11"
  ],
@@ -102,6 +114,10 @@
  "ai2_rule_spike.jpg": [
   "2026-12-17"
  ],
+ "ai2_s1.jpg": [
+  "2026-12-25",
+  "2026-12-25"
+ ],
  "ai2_s2.jpg": [
   "2026-12-14"
  ],
@@ -119,6 +135,9 @@
  ],
  "ai2_w2.jpg": [
   "2026-12-23"
+ ],
+ "ai2_w3.jpg": [
+  "2026-12-25"
  ],
  "ai2_w4.jpg": [
   "2026-12-12"
@@ -148,7 +167,8 @@
   "2026-12-11"
  ],
  "ai4_t_fairway.jpg": [
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-25"
  ],
  "ai4_t_links.jpg": [
   "2026-12-13"
@@ -207,6 +227,8 @@
   "c003_one_good_shot",
   "c004_buddy_gimme",
   "c005_practice_swings",
-  "c006_ball_retriever"
+  "c006_ball_retriever",
+  "c007_youtube_swing",
+  "c008_scorecard_accountant"
  ]
 }

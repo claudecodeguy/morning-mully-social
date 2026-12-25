@@ -1,0 +1,32 @@
+{
+ "0700_quick_tip.mp4": {
+  "track": "mm_soft_rock_a.mp3",
+  "start": 60.36,
+  "mixed_in": false
+ },
+ "1130_meme.mp4": {
+  "track": "mm_soft_rock_b.mp3",
+  "start": 30.9,
+  "mixed_in": false
+ },
+ "1301_comparison_video.mp4": {
+  "track": "mm_beats.mp3",
+  "start": 37.73,
+  "mixed_in": false
+ },
+ "1600_golf_deals.mp4": {
+  "track": "mm_country_moody.mp3",
+  "start": 171.24,
+  "mixed_in": false
+ },
+ "1800_meme.mp4": {
+  "track": "mully_lofi.mp3",
+  "start": 137.07,
+  "mixed_in": false
+ },
+ "2100_rule_or_myth.mp4": {
+  "track": "mm_soft_metal.mp3",
+  "start": 105.38,
+  "mixed_in": false
+ }
+}

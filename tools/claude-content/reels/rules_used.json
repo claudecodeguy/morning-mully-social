@@ -136,5 +136,11 @@
   "statement": "Grounding your club in a penalty area is a penalty.",
   "verdict": "MYTH",
   "rule": "17.1b"
+ },
+ {
+  "reel": "2026-12-25",
+  "statement": "Hit your buddy's ball by mistake in stroke play? Two-shot penalty.",
+  "verdict": "RULE",
+  "rule": "6.3c"
  }
 ]

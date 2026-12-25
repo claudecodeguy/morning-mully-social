@@ -91,7 +91,7 @@
  {
   "id": "pick_mulligan_gimme",
   "kind": "pick",
-  "used": null,
+  "used": "2026-12-25",
   "template": "pick_one",
   "args": {
    "title": "Pick one. Forever.",
@@ -99,7 +99,7 @@
     "A mulligan on every hole",
     "Everything inside 4 feet is a gimme"
    ],
-   "bg": "ai2_s2.jpg"
+   "bg": "ai2_s1.jpg"
   },
   "caption_fb": "You only get one of these for the rest of your golf life. Like for the mulligan, heart for the gimmes.",
   "caption_ig": "You only get one of these for the rest of your golf life. Comment 1 or 2.",

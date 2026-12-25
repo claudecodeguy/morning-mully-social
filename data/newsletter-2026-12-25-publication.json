@@ -1,0 +1,85 @@
+{
+  "issue_date": "2026-12-25",
+  "channels": {},
+  "issue_url": "https://morningmully.beehiiv.com/p/tiger-needs-15-starts-in-2027",
+  "issue_title": "Tiger needs 15 starts in 2027",
+  "carousel": {
+    "slides": {
+      "issue_url": "https://morningmully.beehiiv.com/p/tiger-needs-15-starts-in-2027",
+      "issue_date": "Dec. 25",
+      "issue_day": "Friday",
+      "hook": {
+        "label": "TIGER WATCH",
+        "setup": "To carry his exemption into the 2028 Championship Series, Tiger needs",
+        "big": "15",
+        "big_suffix": "starts",
+        "mike_line": null,
+        "teaser": "Tiger's TGL return, TP5 deals and Scheffler's lead"
+      },
+      "story": {
+        "label": "TIGER'S SCHEDULE",
+        "headline": "Tiger needs 15 starts in 2027",
+        "bullets": [
+          "**Tiger** is using his one-time career money exemption for full status in 2027.",
+          "He needs 15 starts to carry it into the **2028 Championship Series**.",
+          "He hasn't made 15 starts in a season since **2018**."
+        ],
+        "mike_label": "MIKE'S TAKE",
+        "mike_line": null
+      },
+      "quote": {
+        "label": "TIGER TALK",
+        "headline": "Tiger on how he's feeling",
+        "quote": "I've won tournaments feeling worse,",
+        "context": "The @ziregolf clip has 1.5M views. Tiger plays for Jupiter Links on Dec. 27.",
+        "mike_line": null
+      },
+      "deals": {
+        "headline": "Christmas ball deals",
+        "items": [
+          {
+            "badge": "MISPRINT DOZENS",
+            "name": "TaylorMade TP5 / TP5x",
+            "detail": "MySymbol misprints at GolfWorks",
+            "price": "$39.99",
+            "was_price": null
+          },
+          {
+            "badge": "BALL DEAL",
+            "name": "Titleist Pro V1",
+            "detail": "Dozen at Worldwide Golf Shops",
+            "price": "$52.99",
+            "was_price": "$57.99"
+          }
+        ],
+        "mike_line": null
+      },
+      "number": {
+        "big": "7.65",
+        "line": "Scheffler's projected points lead over Rory McIlroy",
+        "context": "Up from 7.21 in the final 2026 world ranking, despite a year with no major.",
+        "source": "Morning Mully"
+      },
+      "caption": "Tiger needs 15 starts in 2027 to carry his exemption into 2028.\n\nTiger's TGL return, TP5 misprints for $39.99 and Scheffler's projected 7.65-point lead over Rory.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nHow many starts do you think Tiger makes in 2027?",
+      "hashtags_instagram": [
+        "#golf",
+        "#tigerwoods",
+        "#golfdeals",
+        "#pgatour",
+        "#golfhumor"
+      ],
+      "hashtags_facebook": [
+        "#golf",
+        "#tigerwoods"
+      ]
+    },
+    "image_urls": [
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/db7d1ac42c52b78f9333380bf3ea243c4dd49b52/assets/newsletters/carousel-2026-12-25-slide1.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/a2321425585ff098297de2be881b7bfe1ab40d56/assets/newsletters/carousel-2026-12-25-slide2.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/1b2b32de022ed595dda5fe3bb233387b2815bdf8/assets/newsletters/carousel-2026-12-25-slide3.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/13f80e1fe1723e087973e2a7bbcc0f6e38075166/assets/newsletters/carousel-2026-12-25-slide4.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/fb0af1c29ec4a333619f6c4c1bed344161c53389/assets/newsletters/carousel-2026-12-25-slide5.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/8e954a1a4f9d6e19b74030a0422fa8ea5c28d3de/assets/newsletters/carousel-2026-12-25-slide6.png"
+    ]
+  }
+}

@@ -12797,7 +12797,8 @@
           }
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b2ef2549150bd720a6e904f",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "You only get one of these for the rest of your golf life. Comment 1 or 2.",

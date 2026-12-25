@@ -12767,7 +12767,8 @@
       "batch_date": "2026-12-25",
       "batch_file": "1301_comparison_video.mp4",
       "due": {
-        "instagram": "2026-12-25T18:16:00-05:00"
+        "instagram": "2026-12-25T18:16:00-05:00",
+        "youtube": "2026-12-25T18:16:00-05:00"
       },
       "channels": {
         "instagram": {
@@ -12791,6 +12792,33 @@
                 "type": "reel",
                 "shouldShareToFeed": true,
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "You only get one of these for the rest of your golf life. Comment 1 or 2.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-25T18:16:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b2ef24a7a06cb8c39809931"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Mulligan every hole or gimmes inside 4 feet?",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

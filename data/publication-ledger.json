@@ -12868,7 +12868,7 @@
       "batch_date": "2026-12-26",
       "batch_file": "0700_quick_tip.mp4",
       "due": {
-        "facebook": "2026-12-26T07:00:00-05:00"
+        "facebook": "2026-12-26T11:46:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -12878,7 +12878,7 @@
             "text": "With the ball above your feet it wants to go left, so set up for it. Save this for your next hilly round.",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-26T07:00:00-05:00",
+            "dueAt": "2026-12-26T11:46:00-05:00",
             "assets": [
               {
                 "video": {

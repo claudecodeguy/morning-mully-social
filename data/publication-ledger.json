@@ -12833,7 +12833,7 @@
       "batch_date": "2026-12-25",
       "batch_file": "1600_golf_deals.mp4",
       "due": {
-        "facebook": "2026-12-25T19:16:00-05:00"
+        "facebook": "2026-12-25T22:25:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -12843,7 +12843,7 @@
             "text": "Srixon's buy 2, get 1 free makes Soft Feel Brite $1.39 a ball, and it ends Dec 31. Decent use for a golf gift card. Prices checked Dec 24.",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-25T19:16:00-05:00",
+            "dueAt": "2026-12-25T22:25:00-05:00",
             "assets": [
               {
                 "video": {

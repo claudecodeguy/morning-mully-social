@@ -109,7 +109,7 @@
  {
   "id": "h2h_faldo_ballesteros",
   "kind": "h2h",
-  "used": null,
+  "used": "2026-12-26",
   "template": "compare_h2h",
   "args": {
    "title": "WHO HAD THE BETTER CAREER?",
@@ -117,7 +117,7 @@
     "name": "NICK FALDO",
     "sub": "England  |  Majors 1987 to 1996",
     "vote": "FALDO",
-    "fact": "Record 11 Ryder Cup appearances",
+    "fact": "Played in 11 Ryder Cups",
     "stats": [
      [
       "Major titles",
@@ -149,7 +149,7 @@
     "name": "SEVE BALLESTEROS",
     "sub": "Spain  |  Majors 1979 to 1988",
     "vote": "SEVE",
-    "fact": "Record 50 European Tour wins",
+    "fact": "First European to win the Masters",
     "stats": [
      [
       "Major titles",
@@ -177,15 +177,24 @@
      ]
     ]
    },
-   "bg": "ai2_q_links.jpg",
-   "source": "PGA Tour, European Tour and world ranking records, Dec 2026"
+   "bg": "ai4_t_azalea.jpg",
+   "source": "PGA Tour, European Tour, The Open and Wikipedia, checked Dec 2026"
   },
   "caption_fb": "Six majors or a record 50 European Tour wins. Like for Faldo, heart for Seve.",
   "caption_ig": "Six majors or a record 50 European Tour wins. Who had the better career? Comment FALDO or SEVE.",
   "youtube_title": "Nick Faldo vs Seve Ballesteros: who had the better career?",
   "sources": [
    "https://en.wikipedia.org/wiki/Nick_Faldo",
-   "https://en.wikipedia.org/wiki/Seve_Ballesteros"
+   "https://en.wikipedia.org/wiki/Seve_Ballesteros",
+   "https://www.pgatour.com/player/01326/nick-faldo/overview",
+   "https://pgatour.com/pgatour-champions/player/01326/nick-faldo/bio?webview=1",
+   "https://pgatour.com/player/01051/seve-ballesteros/bio",
+   "https://www.europeantour.com/dpworld-tour/news/articles/detail/nick-faldo-career-record/",
+   "https://app.europeantour.com/dpworld-tour/news/articles/detail/sir-nick-faldo-five-defining-wins-from-50-years-as-a-professional/",
+   "https://www.europeantour.com/dpworld-tour/news/articles/detail/seve-a-career-history/",
+   "https://app.europeantour.com/dpworld-tour/news/articles/detail/40-years-on-seve-ballesteros-legacy-at-augusta-national",
+   "https://theopen.com/players/sir-nick-faldo",
+   "https://www.theopen.com/players/seve-ballesteros"
   ]
  },
  {

@@ -142,5 +142,11 @@
   "statement": "Hit your buddy's ball by mistake in stroke play? Two-shot penalty.",
   "verdict": "RULE",
   "rule": "6.3c"
+ },
+ {
+  "reel": "2026-12-26",
+  "statement": "You kick your ball by accident while looking for it. One-shot penalty.",
+  "verdict": "MYTH",
+  "rule": "7.4"
  }
 ]

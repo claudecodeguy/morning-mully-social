@@ -12896,6 +12896,15 @@
         }
       },
       "mixed_asset_id": "6b2f1e50065091f2aaff9c12"
+    },
+    {
+      "post_id": "Bbce0e508a1bdaa5b6dfada64",
+      "kind": "batch",
+      "batch_date": "2026-12-26",
+      "batch_file": "1600_golf_deals.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b305db6065091f2aa013527"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

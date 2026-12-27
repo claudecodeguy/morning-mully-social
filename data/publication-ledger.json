@@ -12973,7 +12973,8 @@
       "batch_date": "2026-12-27",
       "batch_file": "1130_meme.mp4",
       "due": {
-        "facebook": "2026-12-27T15:09:00-05:00"
+        "facebook": "2026-12-27T15:09:00-05:00",
+        "instagram": "2026-12-27T15:09:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -12995,6 +12996,29 @@
             "metadata": {
               "facebook": {
                 "type": "reel"
+              }
+            }
+          }
+        },
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Tag the guy who always finds the one tree. #golf #golfhumor",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-27T15:09:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b3169763f34ab12282febde"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true
               }
             }
           }

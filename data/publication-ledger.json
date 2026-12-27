@@ -12974,7 +12974,8 @@
       "batch_file": "1130_meme.mp4",
       "due": {
         "facebook": "2026-12-27T15:09:00-05:00",
-        "instagram": "2026-12-27T15:09:00-05:00"
+        "instagram": "2026-12-27T15:09:00-05:00",
+        "youtube": "2026-12-27T15:09:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -13020,6 +13021,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Tag the guy who always finds the one tree. #golf #golfhumor",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-27T15:09:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b3169763f34ab12282febde"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Aimed 30 yards left of the only tree. Hit the tree.",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

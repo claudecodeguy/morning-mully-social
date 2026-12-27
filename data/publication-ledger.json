@@ -12938,7 +12938,7 @@
       "batch_date": "2026-12-27",
       "batch_file": "0700_quick_tip.mp4",
       "due": {
-        "facebook": "2026-12-27T07:00:00-05:00"
+        "facebook": "2026-12-27T09:57:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -12948,7 +12948,7 @@
             "text": "Swinging harder into the wind adds spin and sends the ball straight up. Take more club and swing easy. Save this for your next windy round.",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-27T07:00:00-05:00",
+            "dueAt": "2026-12-27T09:57:00-05:00",
             "assets": [
               {
                 "video": {

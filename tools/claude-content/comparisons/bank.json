@@ -200,7 +200,7 @@
  {
   "id": "pick_putt_distance_ball",
   "kind": "pick",
-  "used": null,
+  "used": "2026-12-27",
   "template": "pick_one",
   "args": {
    "title": "You can only pick one for the rest of your golf life",
@@ -209,7 +209,7 @@
     "30 more yards off the tee",
     "Never lose another ball"
    ],
-   "bg": "ai4_t_fairway.jpg"
+   "bg": "ai2_c1.jpg"
   },
   "caption_fb": "One for the rest of your golf life. Like, heart, or comment if you're taking the golf balls.",
   "caption_ig": "One for the rest of your golf life. Comment 1, 2 or 3.",

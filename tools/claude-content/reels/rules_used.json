@@ -148,5 +148,11 @@
   "statement": "You kick your ball by accident while looking for it. One-shot penalty.",
   "verdict": "MYTH",
   "rule": "7.4"
+ },
+ {
+  "reel": "2026-12-27",
+  "statement": "If any part of your ball touches the green, it's on the green.",
+  "verdict": "RULE",
+  "rule": "13.1a"
  }
 ]

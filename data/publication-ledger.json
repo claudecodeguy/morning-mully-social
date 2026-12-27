@@ -13096,8 +13096,35 @@
       "kind": "batch",
       "batch_date": "2026-12-27",
       "batch_file": "1301_comparison_video.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "instagram": "2026-12-27T15:10:00-05:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "One for the rest of your golf life. Comment 1, 2 or 3.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-27T15:10:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b316995e86d76f30e3580d8"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true,
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b316995e86d76f30e3580d8"
     }
   ],

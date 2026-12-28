@@ -1,0 +1,85 @@
+{
+  "issue_date": "2026-12-28",
+  "channels": {},
+  "issue_url": "https://morningmully.beehiiv.com/p/i-still-believe-tiger-wins-one",
+  "issue_title": "I still believe Tiger wins one",
+  "carousel": {
+    "slides": {
+      "issue_url": "https://morningmully.beehiiv.com/p/i-still-believe-tiger-wins-one",
+      "issue_date": "Dec. 28",
+      "issue_day": "Monday",
+      "hook": {
+        "label": "TIGER RETURNS",
+        "setup": "Tiger hit none of his four fairways on Sunday. His total:",
+        "big": "ZERO",
+        "big_suffix": "fairways",
+        "mike_line": null,
+        "teaser": "Tiger's return, Koepka's win and cheap golf balls"
+      },
+      "story": {
+        "label": "TGL RETURN",
+        "headline": "Tiger's Jupiter Links lose 7-5",
+        "bullets": [
+          "**Homa** set Tiger up for a 5-footer on the 9th. The teams were tied 4-4 after triples.",
+          "**Tiger** missed all four fairways and found a penalty area on 11.",
+          "**Ben James** sealed the Los Angeles win with a 6.5-foot birdie on 15."
+        ],
+        "mike_label": "MIKE'S TAKE",
+        "mike_line": "You can't lift your way into that."
+      },
+      "quote": {
+        "label": "TGL TALK",
+        "headline": "Koepka's team beats Rory's 9-3",
+        "quote": "just here for a participation trophy.",
+        "context": "Koepka said it after Motor City beat Boston Common. Jackson Koivun made a 14-foot eagle.",
+        "mike_line": null
+      },
+      "deals": {
+        "headline": "Stock up on golf balls",
+        "items": [
+          {
+            "badge": "PRICE DROP",
+            "name": "Titleist Pro V1 or Pro V1x",
+            "detail": "Worldwide Golf Shops, per dozen",
+            "price": "$52.99",
+            "was_price": "$57.99"
+          },
+          {
+            "badge": "3 DOZEN FOR $60",
+            "name": "Srixon Trispeed Tour",
+            "detail": "Worldwide Golf Shops, per dozen when buying 3",
+            "price": "$20",
+            "was_price": null
+          }
+        ],
+        "mike_line": null
+      },
+      "number": {
+        "big": "281",
+        "line": "Straight weeks Tiger spent at world No. 1",
+        "context": "From June 2005 to October 2010. He spent 683 weeks there in all.",
+        "source": "Morning Mully"
+      },
+      "caption": "Tiger missed all four fairways on Sunday. I've been working on my chipping for 20 years, so I'm not saying a word.\n\nJupiter Links lost 7-5, Koepka's team won 9-3, and Pro V1s are $52.99.\n\nThis was Monday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nDo you think Tiger wins in 2027?",
+      "hashtags_instagram": [
+        "#golf",
+        "#tigerwoods",
+        "#golfdeals",
+        "#pgatour",
+        "#golfhumor"
+      ],
+      "hashtags_facebook": [
+        "#golf",
+        "#tigerwoods"
+      ]
+    },
+    "image_urls": [
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/2538ed89d59d40f73d160bef7d8896062878b153/assets/newsletters/carousel-2026-12-28-slide1.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/26a34defb4a77a89595ff12c5353a3c32f6582ab/assets/newsletters/carousel-2026-12-28-slide2.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/cfed3c93ccfe700eee30e2d5a69e0f94ac1cc94a/assets/newsletters/carousel-2026-12-28-slide3.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/2e5b4f0d3ad0adab3a086060e1ca2c478b526199/assets/newsletters/carousel-2026-12-28-slide4.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/fbbb84285d3385d5b4814695dfbad0c31321ce21/assets/newsletters/carousel-2026-12-28-slide5.png",
+      "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/6884e33b08df24ee867f89998564ba848f7e4db8/assets/newsletters/carousel-2026-12-28-slide6.png"
+    ]
+  }
+}

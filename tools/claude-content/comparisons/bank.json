@@ -219,7 +219,7 @@
  {
   "id": "h2h_palmer_player",
   "kind": "h2h",
-  "used": null,
+  "used": "2026-12-28",
   "template": "compare_h2h",
   "args": {
    "title": "WHO HAD THE BETTER CAREER?",
@@ -227,7 +227,7 @@
     "name": "ARNOLD PALMER",
     "sub": "USA  |  Majors 1958 to 1964",
     "vote": "ARNIE",
-    "fact": "Won on Tour 17 straight years (1955 to 1971)",
+    "fact": "Won the 1954 U.S. Amateur",
     "stats": [
      [
       "Major titles",
@@ -259,7 +259,7 @@
     "name": "GARY PLAYER",
     "sub": "South Africa  |  Majors 1959 to 1978",
     "vote": "PLAYER",
-    "fact": "First non-American career Grand Slam",
+    "fact": "Career Grand Slam at age 29",
     "stats": [
      [
       "Major titles",
@@ -287,15 +287,24 @@
      ]
     ]
    },
-   "bg": "ai2_q_azalea.jpg",
-   "source": "PGA Tour and major championship records, Dec 2026"
+   "bg": "ai2_q_trophy.jpg",
+   "source": "PGA Tour, USGA, The Open, PGA of America, World Golf Hall of Fame"
   },
   "caption_fb": "62 PGA Tour wins or 9 majors and the career Grand Slam. Like for Arnie, heart for Gary Player.",
   "caption_ig": "62 PGA Tour wins or 9 majors and the career Grand Slam. Comment ARNIE or PLAYER.",
   "youtube_title": "Arnold Palmer vs Gary Player: who had the better career?",
   "sources": [
    "https://en.wikipedia.org/wiki/Arnold_Palmer",
-   "https://en.wikipedia.org/wiki/Gary_Player"
+   "https://en.wikipedia.org/wiki/Gary_Player",
+   "https://www.pgatour.com/pgatour-champions/player/01910/arnold-palmer/bio",
+   "https://www.pgatour.com/player/01955/gary-player/bio",
+   "https://www.usga.org/articles/2016/09/arnold-palmer-dies-at-87.html",
+   "https://www.worldgolfhalloffame.org/members/arnold-palmer.html",
+   "https://www.worldgolfhalloffame.org/members/gary-player.html",
+   "https://victory.usopen.com/history-landing/scoring-and-stats/champions.html",
+   "https://www.theopen.com/latest/champion-golfers-list",
+   "https://www.pga.com/story/pga-championship-winners",
+   "https://www.pga.com/archive/2017-pga-championship-history-attempts-complete-grand-slam"
   ]
  },
  {
@@ -422,6 +431,222 @@
   "caption_fb": "One round at Augusta or free golf at your course forever. Like or heart.",
   "caption_ig": "One round at Augusta or free golf at your course forever. Comment 1 or 2.",
   "youtube_title": "One round at Augusta or free golf for life?",
+  "sources": []
+ },
+ {
+  "id": "h2h_watson_trevino",
+  "kind": "h2h",
+  "used": null,
+  "template": "compare_h2h",
+  "args": {
+   "title": "WHO HAD THE BETTER CAREER?",
+   "left": {
+    "name": "TOM WATSON",
+    "sub": "USA  |  Majors 1975 to 1983",
+    "vote": "WATSON",
+    "fact": "Six-time PGA Tour Player of the Year",
+    "stats": [
+     [
+      "Major titles",
+      "8"
+     ],
+     [
+      "Masters",
+      "2"
+     ],
+     [
+      "U.S. Open",
+      "1"
+     ],
+     [
+      "The Open",
+      "5"
+     ],
+     [
+      "PGA Championship",
+      "0"
+     ],
+     [
+      "PGA Tour wins",
+      "39"
+     ]
+    ]
+   },
+   "right": {
+    "name": "LEE TREVINO",
+    "sub": "USA  |  Majors 1968 to 1984",
+    "vote": "TREVINO",
+    "fact": "Won the Vardon Trophy five times",
+    "stats": [
+     [
+      "Major titles",
+      "6"
+     ],
+     [
+      "Masters",
+      "0"
+     ],
+     [
+      "U.S. Open",
+      "2"
+     ],
+     [
+      "The Open",
+      "2"
+     ],
+     [
+      "PGA Championship",
+      "2"
+     ],
+     [
+      "PGA Tour wins",
+      "29"
+     ]
+    ]
+   },
+   "bg": "ai4_t_links.jpg",
+   "source": "PGA Tour, USGA, The Open, PGA of America, World Golf Hall of Fame"
+  },
+  "caption_fb": "Eight majors with five Open titles, or six majors spread over three of them. Like for Watson, heart for Trevino.",
+  "caption_ig": "Eight majors with five Open titles, or six majors spread over three of them. Comment WATSON or TREVINO.",
+  "youtube_title": "Tom Watson vs Lee Trevino: who had the better career?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tom_Watson_(golfer)",
+   "https://en.wikipedia.org/wiki/Lee_Trevino",
+   "https://www.pgatour.com/players/player.02256.tom-watson.html",
+   "https://www.pgatour.com/player/02213/lee-trevino",
+   "https://www.pgatour.com/players/player.02213.lee-trevino.html",
+   "https://www.worldgolfhalloffame.org/members/tom-watson.html",
+   "https://www.theopen.com/tom-watson-five-time-champion-golfer",
+   "https://www.theopen.com/players/lee-trevino",
+   "https://www.theopen.com/players/tom-watson",
+   "https://victory.usopen.com/history-landing/scoring-and-stats/champions.html",
+   "https://www.theopen.com/latest/champion-golfers-list",
+   "https://www.pga.com/story/pga-championship-winners",
+   "https://www.pga.com/archive/2017-pga-championship-history-attempts-complete-grand-slam"
+  ],
+  "checked": "2026-12-27"
+ },
+ {
+  "id": "pick_one_club",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "One club for a full 18. Which one?",
+   "options": [
+    "7 iron",
+    "3 hybrid",
+    "Driver"
+   ],
+   "bg": "ai_wyr_drive.jpg"
+  },
+  "caption_fb": "One club, 18 holes, and you putt with it too. Like for the 7 iron, heart for the hybrid, comment if you're taking the driver.",
+  "caption_ig": "One club, 18 holes, and you putt with it too. Comment 1, 2 or 3.",
+  "youtube_title": "One club for 18 holes: 7 iron, hybrid or driver?",
+  "sources": []
+ },
+ {
+  "id": "h2h_norman_price",
+  "kind": "h2h",
+  "used": null,
+  "template": "compare_h2h",
+  "args": {
+   "title": "WHO HAD THE BETTER CAREER?",
+   "left": {
+    "name": "GREG NORMAN",
+    "sub": "Australia  |  Majors 1986 to 1993",
+    "vote": "NORMAN",
+    "fact": "331 weeks at world No. 1",
+    "stats": [
+     [
+      "Major titles",
+      "2"
+     ],
+     [
+      "U.S. Open",
+      "0"
+     ],
+     [
+      "The Open",
+      "2"
+     ],
+     [
+      "PGA Championship",
+      "0"
+     ],
+     [
+      "PGA Tour wins",
+      "20"
+     ]
+    ]
+   },
+   "right": {
+    "name": "NICK PRICE",
+    "sub": "Zimbabwe  |  Majors 1992 to 1994",
+    "vote": "PRICE",
+    "fact": "Two-time PGA Tour Player of the Year",
+    "stats": [
+     [
+      "Major titles",
+      "3"
+     ],
+     [
+      "U.S. Open",
+      "0"
+     ],
+     [
+      "The Open",
+      "1"
+     ],
+     [
+      "PGA Championship",
+      "2"
+     ],
+     [
+      "PGA Tour wins",
+      "18"
+     ]
+    ]
+   },
+   "bg": "ai2_q_links.jpg",
+   "source": "PGA Tour, OWGR, The Open, PGA of America, World Golf Hall of Fame"
+  },
+  "caption_fb": "331 weeks at world No. 1, or one more major. Like for Norman, heart for Price.",
+  "caption_ig": "331 weeks at world No. 1, or one more major. Comment NORMAN or PRICE.",
+  "youtube_title": "Greg Norman vs Nick Price: who had the better career?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Greg_Norman",
+   "https://en.wikipedia.org/wiki/Nick_Price",
+   "https://www.pgatour.com/pgatour-champions/player/01876/greg-norman/bio",
+   "https://www.pgatour.com/players/player.01968.nick-price.html",
+   "https://www.owgr.com/news/official-world-golf-ranking-2000th-edition",
+   "https://www.europeantour.com/dpworld-tour/news/articles/detail/norman-set-to-return-to-crans/",
+   "https://www.worldgolfhalloffame.org/members/nick-price.html",
+   "https://victory.usopen.com/history-landing/scoring-and-stats/champions.html",
+   "https://www.theopen.com/latest/champion-golfers-list",
+   "https://www.pga.com/story/pga-championship-winners",
+   "https://www.pga.com/archive/2017-pga-championship-history-attempts-complete-grand-slam"
+  ],
+  "notes": "Masters row left out: no official page confirmed it this run.",
+  "checked": "2026-12-27"
+ },
+ {
+  "id": "pick_ace_eagle",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "Which would you rather have?",
+   "options": [
+    "A hole-in-one with nobody watching",
+    "An eagle with your whole group watching"
+   ],
+   "bg": "ai2_r_flagstick.jpg"
+  },
+  "caption_fb": "Better shot or better story. Like for the ace, heart for the eagle.",
+  "caption_ig": "Better shot or better story. Comment 1 or 2.",
+  "youtube_title": "Hole-in-one alone or eagle with your buddies watching?",
   "sources": []
  }
 ]

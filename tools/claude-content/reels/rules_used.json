@@ -154,5 +154,11 @@
   "statement": "If any part of your ball touches the green, it's on the green.",
   "verdict": "RULE",
   "rule": "13.1a"
+ },
+ {
+  "reel": "2026-12-28",
+  "statement": "Your ball is hanging on the lip. You can wait as long as you want.",
+  "verdict": "MYTH",
+  "rule": "13.3a"
  }
 ]

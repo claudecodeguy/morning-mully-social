@@ -13342,7 +13342,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b3442082a68e87cc6944f34",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "18 holes, one match, front-row seat. Comment 1 or 2.",

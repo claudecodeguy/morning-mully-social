@@ -13337,8 +13337,35 @@
       "kind": "batch",
       "batch_date": "2026-12-29",
       "batch_file": "1301_comparison_video.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "instagram": "2026-12-29T18:58:00-05:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "18 holes, one match, front-row seat. Comment 1 or 2.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-29T18:58:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b344204e91b07b2f62e2a5a"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true,
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b344204e91b07b2f62e2a5a"
     }
   ],

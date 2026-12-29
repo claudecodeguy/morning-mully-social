@@ -160,5 +160,11 @@
   "statement": "Your ball is hanging on the lip. You can wait as long as you want.",
   "verdict": "MYTH",
   "rule": "13.3a"
+ },
+ {
+  "reel": "2026-12-29",
+  "statement": "Your ball lands on the wrong green. You have to move it off.",
+  "verdict": "RULE",
+  "rule": "13.1f"
  }
 ]

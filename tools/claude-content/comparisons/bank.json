@@ -310,7 +310,7 @@
  {
   "id": "pick_match_watch",
   "kind": "pick",
-  "used": null,
+  "used": "2026-12-29",
   "template": "pick_one",
   "args": {
    "title": "Which match would you watch live?",
@@ -318,7 +318,7 @@
     "Rory vs Tiger",
     "Bryson vs John Daly"
    ],
-   "bg": "ai3_pov_drive.jpg"
+   "bg": "ai2_q_night.jpg"
   },
   "caption_fb": "18 holes, one match, you get a front-row seat. Like for Rory vs Tiger, heart for Bryson vs Daly.",
   "caption_ig": "18 holes, one match, front-row seat. Comment 1 or 2.",

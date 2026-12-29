@@ -13296,6 +13296,40 @@
         }
       },
       "mixed_asset_id": "6b33141c6955cd12553291ee"
+    },
+    {
+      "post_id": "B96acd856f2a683aea3865327",
+      "kind": "batch",
+      "batch_date": "2026-12-29",
+      "batch_file": "1300_comparison.png",
+      "due": {
+        "facebook": "2026-12-29T18:57:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "18 holes, one match, you get a front-row seat. Like for Rory vs Tiger, heart for Bryson vs Daly.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-29T18:57:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-29/1300_comparison.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

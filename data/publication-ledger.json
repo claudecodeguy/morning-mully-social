@@ -13268,7 +13268,7 @@
       "batch_date": "2026-12-29",
       "batch_file": "0700_quick_tip.mp4",
       "due": {
-        "facebook": "2026-12-29T07:00:00-05:00"
+        "facebook": "2026-12-29T12:39:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -13278,7 +13278,7 @@
             "text": "Gimme range is 3 to 4 feet in my book, so you still have to make these. Save this for your next round.",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-29T07:00:00-05:00",
+            "dueAt": "2026-12-29T12:39:00-05:00",
             "assets": [
               {
                 "video": {

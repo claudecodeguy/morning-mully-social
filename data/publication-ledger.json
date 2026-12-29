@@ -13232,8 +13232,34 @@
       "kind": "batch",
       "batch_date": "2026-12-28",
       "batch_file": "1600_golf_deals.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-28T20:30:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Maxfli Tour in the 48-pack works out to $2.50 a ball at Golf Galaxy, which is a lot of balls for a guy still figuring out his driver. No end date posted. Prices checked Dec 27.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-28T20:30:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b3306226955cd1255327bf9"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=ball_deals"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b3306226955cd1255327bf9"
     }
   ],

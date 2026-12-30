@@ -43,6 +43,7 @@ permissions:
 concurrency:
   group: morning-mully-buffer-writer
   cancel-in-progress: false
+  queue: max
 jobs:
   newsletter:
     if: >-
@@ -116,3 +117,4 @@ jobs:
               await github.rest.issues.create({...context.repo, title,
                 body:`Cloud newsletter run failed: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nCheck the date-specific publication manifest and Buffer before retrying. Pending intents are never blindly resent. Later hourly runs can recover transient failures. Close this issue after resolving the failure.`});
             }
+

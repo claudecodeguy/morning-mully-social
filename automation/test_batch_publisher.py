@@ -289,5 +289,118 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(ledger.data["entries"][0]["channels"]["youtube"]["status"], "waiting_media")
 
 
+    def test_window_includes_today_tomorrow_and_dispatch_date(self):
+        now = datetime(2026, 12, 31, 23, 59, tzinfo=batch.TZ)
+        self.assertEqual(batch.batch_dates('2026-12-24', True, now),
+                         [date(2026, 12, 24), date(2026, 12, 31), date(2027, 1, 1)])
+
+    def test_bad_row_and_invalid_music_do_not_block_other_rows(self):
+        self.write_rows([
+            dict(time_et='bad', platforms='Facebook', file='tip.png', caption='bad', first_comment=''),
+            dict(time_et='08:00', platforms='Facebook', file='rule.mp4', caption='music', first_comment=''),
+            dict(time_et='09:00', platforms='Instagram', file='tip.png', caption='good', first_comment='')])
+        with patch.object(batch.batch_music, 'music_entry', side_effect=ValueError('invalid music')):
+            items, skipped = batch.preview(self.day, self.batch_dir)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['caption'], 'good')
+        self.assertEqual(len(skipped), 2)
+
+    def live_fixture(self):
+        from unittest.mock import MagicMock
+        from copy import deepcopy
+        items, _ = batch.preview(self.day, self.batch_dir)
+        ledger, api = MagicMock(), MagicMock()
+        ledger.data = {'entries': []}
+        saved = []
+        api.posts.side_effect = lambda: deepcopy(saved)
+        def create(body):
+            post = deepcopy(body)
+            post.update(id=str(len(saved)), status='scheduled')
+            saved.append(post)
+            return post
+        api.create.side_effect = create
+        for target, value in [('Buffer', api), ('Ledger', ledger)]:
+            p = patch.object(batch.publish, target, return_value=value)
+            p.start()
+            self.addCleanup(p.stop)
+        p = patch.object(batch.publish, 'validate_state'); p.start(); self.addCleanup(p.stop)
+        p = patch.object(batch, 'wait_for_media', return_value=True); p.start(); self.addCleanup(p.stop)
+        p = patch.dict(batch.os.environ, PUBLISHING_ENABLED='true', GITHUB_REF='refs/heads/main')
+        p.start(); self.addCleanup(p.stop)
+        return items, ledger, api, saved, create
+
+    def test_rejection_and_mix_failure_do_not_stop_remaining_channels(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        attempts = []
+        def rejecting(body):
+            attempts.append(body)
+            if len(attempts) == 1:
+                raise RuntimeError('rejected')
+            return create(body)
+        api.create.side_effect = rejecting
+        items[2]['music'] = {'track': 'fixture'}
+        with patch.object(batch.batch_music, 'prepare', side_effect=RuntimeError('mix failed')):
+            log = batch.live_publish(items)
+        self.assertEqual(sum(line.startswith('FAILED') for line in log), 2)
+        self.assertEqual(len(saved), 3)
+        # The uncertain first mutation is retried after a fresh Buffer lookup next run.
+        batch.live_publish(items[:1])
+        self.assertEqual(len(saved), 4)
+
+    def test_interrupted_create_is_adopted_and_orphan_pending_is_retried(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        def interrupted(body):
+            create(body)
+            raise TimeoutError('response lost')
+        api.create.side_effect = interrupted
+        batch.live_publish(items[:1])
+        self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'pending')
+        api.create.side_effect = create
+        log = batch.live_publish([])
+        self.assertTrue(any(x.startswith('RECONCILED') for x in log))
+        self.assertEqual(len(saved), 1)
+        ledger.data['entries'][0]['channels']['facebook'] = {'status': 'pending', 'payload': items[0]['payload']}
+        saved.clear()
+        batch.live_publish([])
+        self.assertEqual(len(saved), 1)
+
+    def test_incomplete_buffer_read_never_retries_uncertain_write(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        batch.live_publish(items[:1])
+        record = ledger.data['entries'][0]['channels']['facebook']
+        record['status'] = 'pending'
+        api.posts.side_effect = [[], RuntimeError('pagination failed')]
+        log = batch.live_publish(items[:1])
+        self.assertTrue(log[0].startswith('FAILED'))
+        self.assertEqual(api.create.call_count, 1)
+
+    def test_ledger_write_failure_stops_mutations(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        ledger.save.side_effect = RuntimeError('compare and swap failed')
+        with self.assertRaises(batch.LedgerWriteError):
+            batch.live_publish(items)
+        api.create.assert_not_called()
+
+    def test_watchdog_alerts_late_missing_placeholder_and_failed_rows(self):
+        import batch_watchdog
+        items, ledger, api, saved, create = self.live_fixture()
+        batch.live_publish(items)
+        now = datetime(2026, 12, 10, 7, 31, tzinfo=batch.TZ)
+        report = batch_watchdog.check(saved, ledger.data, now)
+        self.assertTrue(any('row 2' in x and 'over 30 minutes' in x for x in report['issues']))
+        for post in saved:
+            if post['text'].startswith('Caption'):
+                post.update(status='sent', sentAt='2026-12-10T07:10:00-05:00')
+        report = batch_watchdog.check(saved, ledger.data, now)
+        self.assertFalse(any('row 2' in x for x in report['issues']))
+        saved[0]['sentAt'] = '2026-12-10T07:31:00-05:00'
+        report = batch_watchdog.check(saved, ledger.data, now)
+        self.assertTrue(any('delivered over 30' in x for x in report['issues']))
+        report = batch_watchdog.check(saved, ledger.data, now.replace(hour=14))
+        self.assertTrue(any('missing file' in x for x in report['issues']))
+        self.assertTrue(any('ADDED placeholder' in x for x in report['issues']))
+
+
 if __name__ == "__main__":
     unittest.main()
+

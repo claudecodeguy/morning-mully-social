@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from jsonschema import validate as validate_schema
@@ -17,6 +17,9 @@ import publish
 ROOT = Path(__file__).resolve().parents[1]
 CAROUSEL = ROOT / "mully-carousel"
 TZ_NAME = "America/Toronto"
+PROCESSING_STATES = {"accepted", "sending", "processing", "pending"}
+DELIVERY_GRACE = timedelta(minutes=30)
+
 CHANNELS = {"instagram": "6af61a2f62b70b94b00da2ab", "facebook": "6af7463d62b70b94b01dd7b0"}
 
 
@@ -201,7 +204,7 @@ def await_buffer_delivery(api, post, payload, urls, draft=False, checks=18, paus
     a replacement merely because a post has not yet become 'sent'.
     """
     ready = ("draft",) if draft else ("scheduled", "sent")
-    transitional = ("accepted", "sending", "processing", "pending")
+    transitional = PROCESSING_STATES
     for attempt in range(checks):
         status = confirm(post, payload, urls)
         if status in ready or status not in transitional:
@@ -224,60 +227,87 @@ def schedule_fields(now):
             "dueAt": due.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")}
 
 
+def track_delivery(history, service, post, status, now, draft=False):
+    """Persist a known ID; normal asynchronous delivery is not a failed request."""
+    record = history.data["channels"][service]
+    record["status"] = status
+    if post:
+        record["buffer_id"] = post["id"]
+    if status == "sent":
+        record["sent_at"] = (post or {}).get("sentAt") or now.isoformat()
+    expected = ("draft",) if draft else ("scheduled", "sent")
+    if status in expected:
+        history.save()
+        print(f"{service}: {status} carousel {record['buffer_id']}")
+        return
+    if status in PROCESSING_STATES and record.get("buffer_id"):
+        # Legacy accepted records have no timestamp. Buffer's creation clock is
+        # authoritative; otherwise start one durable grace period on first check.
+        started = record.setdefault("accepted_at", (post or {}).get("createdAt") or now.isoformat())
+        history.save()
+        if now - publish.instant(started) >= DELIVERY_GRACE:
+            raise RuntimeError(f"Carousel still {status} after 30 minutes: {service}/{record['buffer_id']}; "
+                               "inspect the existing Buffer post; no replacement created")
+        print(f"WAITING {service}: carousel {record['buffer_id']} is {status}; "
+              "next run will check this ID without creating a replacement")
+        return
+    history.save()
+    raise RuntimeError(f"Unexpected carousel delivery state: {service}/{status}")
+
+
 def deliver(api, history, data, urls, now, draft=False):
     if len(urls) != 6 or len(set(urls)) != 6:
         raise RuntimeError("A carousel must have six distinct hosted images")
     channels = {c["id"]: c for c in api.channels()}
     posts = api.posts()
     timing = schedule_fields(now)
+    failures = []
     for service, cid in CHANNELS.items():
-        channel = channels.get(cid)
-        if not channel or channel["service"] != service or any(
-            channel.get(k) for k in ("isDisconnected", "isLocked", "isQueuePaused")
-        ):
-            raise RuntimeError("Buffer channel unavailable: " + service)
-        old = history.data["channels"].get(service)
-        if old:
-            if old.get("status") == "sent":
+        try:
+            channel = channels.get(cid)
+            if not channel or channel["service"] != service or any(
+                channel.get(k) for k in ("isDisconnected", "isLocked", "isQueuePaused")
+            ):
+                raise RuntimeError("Buffer channel unavailable: " + service)
+            old = history.data["channels"].get(service)
+            if old:
+                if old.get("status") == "sent":
+                    continue
+                post = next((p for p in posts if p["id"] == old.get("buffer_id")), None)
+                if not post and old.get("status") == "pending":
+                    matches = [p for p in posts if publish.matching(p, old["payload"])]
+                    post = matches[0] if len(matches) == 1 else None
+                if not post:
+                    if old.get("buffer_id") and old.get("status") in PROCESSING_STATES:
+                        track_delivery(history, service, None, old["status"], now, draft)
+                        continue
+                    raise RuntimeError("Uncertain carousel intent needs manual reconciliation: " + service)
+                status = await_buffer_delivery(api, post, old["payload"], urls, draft=draft)
+                track_delivery(history, service, post, status, now, draft)
                 continue
-            post = next((p for p in posts if p["id"] == old.get("buffer_id")), None)
-            if not post and old.get("status") == "pending":
-                matches = [p for p in posts if publish.matching(p, old["payload"])]
-                post = matches[0] if len(matches) == 1 else None
-            if not post:
-                raise RuntimeError("Uncertain carousel intent needs manual reconciliation: " + service)
-            status = await_buffer_delivery(api, post, old["payload"], urls, draft=draft)
-            old.update(buffer_id=post["id"], status=status)
-            if status == "sent":
-                old["sent_at"] = datetime.now(timezone.utc).isoformat()
+            draft_fields = {"saveToDraft": True, "mode": "addToQueue", "schedulingType": "automatic"}
+            body = {"channelId": cid, **(draft_fields if draft else timing), "text": caption_payload(data, service),
+                    "assets": [{"image": {"url": url}} for url in urls],
+                    "metadata": {service: {"type": "post", **({"shouldShareToFeed": True} if service == "instagram" else {})}}}
+            if any(publish.matching(p, body) for p in posts):
+                raise RuntimeError("Unrecorded matching carousel found in Buffer; reconcile before creating")
+            if publish.occupied(posts, cid) >= 100:
+                raise RuntimeError("Buffer queue is full for " + service)
+            history.data["channels"][service] = {"status": "pending", "payload": body}
             history.save()
-            expected = ("draft",) if draft else ("scheduled", "sent")
-            if status not in expected:
-                raise RuntimeError("Carousel did not reach the expected Buffer state: " + service)
-            continue
-        draft_fields = {"saveToDraft": True, "mode": "addToQueue", "schedulingType": "automatic"}
-        body = {"channelId": cid, **(draft_fields if draft else timing), "text": caption_payload(data, service),
-                "assets": [{"image": {"url": url}} for url in urls],
-                "metadata": {service: {"type": "post", **({"shouldShareToFeed": True} if service == "instagram" else {})}}}
-        if any(publish.matching(p, body) for p in posts):
-            raise RuntimeError("Unrecorded matching carousel found in Buffer; reconcile before creating")
-        if publish.occupied(posts, cid) >= 100:
-            raise RuntimeError("Buffer queue is full for " + service)
-        history.data["channels"][service] = {"status": "pending", "payload": body}
-        history.save()
-        post = api.create(body)
-        old = history.data["channels"][service]
-        old.update(buffer_id=post["id"], status="accepted")
-        history.save()
-        check = next((p for p in api.posts() if p["id"] == post["id"]), None)
-        if not check:
-            raise RuntimeError("Buffer accepted the carousel but readback is pending; ID retained")
-        status = await_buffer_delivery(api, check, body, urls, draft=draft)
-        old["status"] = status
-        if status == "sent":
-            old["sent_at"] = datetime.now(timezone.utc).isoformat()
-        history.save()
-        expected = ("draft",) if draft else ("scheduled", "sent")
-        if status not in expected:
-            raise RuntimeError("Buffer did not reach the expected carousel state: " + service)
-        print(f"{service}: {status} carousel {post['id']}")
+            post = api.create(body)
+            old = history.data["channels"][service]
+            old.update(buffer_id=post["id"], status="accepted", accepted_at=post.get("createdAt") or now.isoformat())
+            history.save()
+            check = next((p for p in api.posts() if p["id"] == post["id"]), None)
+            if not check:
+                track_delivery(history, service, post, "accepted", now, draft)
+                continue
+            status = await_buffer_delivery(api, check, body, urls, draft=draft)
+            track_delivery(history, service, check, status, now, draft)
+        except RuntimeError as exc:
+            # Each channel has its own durable intent. An Instagram delay or
+            # error must not prevent the independent Facebook delivery/check.
+            failures.append(str(exc))
+    if failures:
+        raise RuntimeError("; ".join(failures))

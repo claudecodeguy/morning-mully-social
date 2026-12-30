@@ -13942,7 +13942,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": null
         }
       },
       "mixed_asset_id": "6b356bac35c3e84956552528"

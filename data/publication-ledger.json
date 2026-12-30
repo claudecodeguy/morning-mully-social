@@ -13987,8 +13987,33 @@
       "kind": "batch",
       "batch_date": "2026-12-30",
       "batch_file": "1800_meme.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-30T18:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Tag the guy who calls it breakfast. #golf #golfhumor",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T18:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b356bdcc0386f9d133002d1"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b356bdcc0386f9d133002d1"
     }
   ],

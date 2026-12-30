@@ -29,12 +29,17 @@ class RecoveryTests(unittest.TestCase):
             clock.now.return_value = datetime(2026, 12, 10, 6, tzinfo=batch.TZ)
             return batch.live_publish([item])
 
-    def test_pending_without_matching_post_is_never_retried(self):
-        _, item, ledger, api = self.setup_run('pending')
+    def test_pending_without_matching_post_retries_after_complete_fresh_read(self):
+        body, item, ledger, api = self.setup_run('pending')
+        post = dict(copy.deepcopy(body), id='retried', status='scheduled')
+        post['assets'] = [{'id': 'asset'}]
+        api.create.return_value = post
+        api.posts.side_effect = [[], [], [post]]
         log = self.run_batch(item, ledger, api)
-        api.create.assert_not_called()
-        self.assertIn('HELD', log[0])
-        self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'pending')
+        api.create.assert_called_once_with(body)
+        self.assertEqual(api.posts.call_count, 3)
+        self.assertTrue(any(line.startswith('SCHEDULED') for line in log))
+        self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'scheduled')
 
     def test_explicit_rejection_is_saved_and_not_retried_unchanged(self):
         _, item, ledger, api = self.setup_run()
@@ -46,13 +51,15 @@ class RecoveryTests(unittest.TestCase):
         self.run_batch(item, ledger, api)
         api.create.assert_called_once()
 
-    def test_timeout_remains_pending_and_next_run_does_not_resend(self):
+    def test_timeout_remains_pending_and_next_run_reconciles_before_retry(self):
         _, item, ledger, api = self.setup_run()
         api.create.side_effect = RuntimeError('uncertain timeout')
-        with self.assertRaisesRegex(RuntimeError, 'timeout'):
-            self.run_batch(item, ledger, api)
+        log = self.run_batch(item, ledger, api)
+        self.assertTrue(any('FAILED' in line and 'timeout' in line for line in log))
+        self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'pending')
         self.run_batch(item, ledger, api)
-        api.create.assert_called_once()
+        self.assertEqual(api.create.call_count, 2)
+        self.assertEqual(api.posts.call_count, 3)
         self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'pending')
 
     def test_batch_hold_does_not_block_unrelated_delivery_reconciliation(self):
@@ -86,3 +93,4 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(any('HELD BATCH' in line for line in log))
         self.assertEqual(api.writes, [])
         self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'pending')
+

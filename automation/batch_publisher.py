@@ -242,6 +242,10 @@ def live_publish(planned):
                     save_checkpoint(ledger)
                     log.append(f"RECONCILED {item['batch_id']} {service} {prior['id']}")
                     continue
+                if record.get("status") == "rejected" and all(
+                        previous_body.get(key) == body.get(key) for key in ("channelId", "text", "metadata")):
+                    log.append(f"REJECTED {item['batch_id']} {service}: unchanged payload needs correction")
+                    continue
             candidates = [post for post in posts if matches(post, body)]
             duplicate = next((post for post in candidates if post.get("status") in {"scheduled", "sent"}),
                              next(iter(candidates), None))
@@ -344,7 +348,7 @@ def main():
         log = live_publish(planned)
         for line in log:
             print(line)
-        if any(line.startswith(("FAILED ", "MISSED ", "PENDING ")) for line in log):
+        if any(line.startswith(("FAILED ", "MISSED ", "PENDING ", "REJECTED ")) for line in log):
             return 1
     else:
         print(f"DRY RUN: {len(planned)} Buffer post(s) planned; zero Buffer writes")

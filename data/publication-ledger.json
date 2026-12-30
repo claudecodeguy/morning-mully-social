@@ -14082,7 +14082,7 @@
       "channels": {
         "facebook": {
           "id": "6b356bfd1ce30ac4b71ae2aa",
-          "status": "accepted",
+          "status": "scheduled",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Logo balls from a course you've never played count.",

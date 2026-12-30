@@ -13569,6 +13569,43 @@
         }
       },
       "content_test": false
+    },
+    {
+      "post_id": "M019",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-31T14:00:00+00:00",
+        "facebook": "2026-12-31T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Every new driver is an investment in a brand-new collection of excuses.\n\nWhat's the last club you bought instead of taking a lesson?\n\n#GolfEquipment #GolfMemes #GolfHumor #WeekendGolfer #GolfLife",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M019.jpg",
+                  "metadata": {
+                    "altText": "Serious bespectacled office employee holds a golf ball under a joke about equipment purchases."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": false
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

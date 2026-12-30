@@ -13789,7 +13789,7 @@
         },
         "instagram": {
           "id": "6b356b94efeef029ca4008c3",
-          "status": "sending",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Tag the guy who fixed his slice again this week. #golf #golfhumor",
@@ -13810,7 +13810,8 @@
               }
             }
           },
-          "held_duplicate_id": "6b357291efeef029ca432d6c"
+          "held_duplicate_id": "6b357291efeef029ca432d6c",
+          "published_at": "2026-12-30T21:10:28.059Z"
         },
         "youtube": {
           "id": "6b356b9d897ea29066b413b4",

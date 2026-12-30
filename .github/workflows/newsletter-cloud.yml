@@ -63,9 +63,16 @@ jobs:
           python-version: '3.12'
       - name: Install deterministic graphic renderer
         run: python3 -m pip install -r automation/requirements.txt
+      - name: Check whether the issue still needs rendering
+        id: rendering
+        env:
+          PREVIEW_NOW: ${{ inputs.preview_now }}
+        run: python3 automation/newsletter_dependencies.py >> "$GITHUB_OUTPUT"
       - name: Install Chromium for the supplied carousel renderer
+        if: steps.rendering.outputs.needed != 'false'
         run: python3 -m playwright install --with-deps chromium
       - name: Install GitHub Copilot CLI for carousel copy
+        if: steps.rendering.outputs.needed != 'false'
         run: npm install -g @github/copilot
       - name: Run safety tests
         run: python3 -m unittest discover -s automation -p 'test_*.py' -v

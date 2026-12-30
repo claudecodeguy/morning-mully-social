@@ -74,3 +74,8 @@ cannot prevent Facebook from being submitted or reconciled in the same run.
 Confirmed Buffer errors, slide mismatches, unknown intents without an ID, and
 processing beyond the grace period still fail after checking the other channel.
 The end-of-day watchdog continues to require actual `sent` status on both.
+
+Delivery retries with a saved six-slide carousel skip Chromium and Copilot CLI
+installation. Fresh issues still install both tools and follow the full validated
+rendering path. The preparation check uses the same Toronto issue date as the
+publisher, including date-pinned preview/draft runs.

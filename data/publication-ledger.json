@@ -13897,8 +13897,33 @@
       "kind": "batch",
       "batch_date": "2026-12-30",
       "batch_file": "1600_golf_deals.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-30T16:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Wilson Duo Soft at 2 dozen for $40 works out to $1.67 a ball at Worldwide Golf Shops. None of these list an end date, so I wouldn't sit on them. Prices checked Dec 29.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T16:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b356bbfd4a4df948b04b30c"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b356bbfd4a4df948b04b30c"
     }
   ],

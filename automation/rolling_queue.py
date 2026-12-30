@@ -124,6 +124,18 @@ def video_slots(day, now, posts, services, slot=1):
     return result, reduced_spacing
 
 
+def reserved_campaign_defer_until(entry, ledger, now):
+    """The publisher and monitor must agree on explicit campaign holds."""
+    batch = ledger.get('dec16_batch', {})
+    sequence = batch.get('sequence', [])
+    start, end = batch.get('start', ''), batch.get('end', '')
+    today = now.astimezone(ZoneInfo(plan.CONFIG['timezone'])).date().isoformat()
+    if (entry.get('kind') == 'video' and sequence and start and end
+            and entry['post_id'] not in sequence and start <= today <= end):
+        return end
+    return None
+
+
 def refill(api, ledger, images, videos, now, live=False):
     import publish
     publish.validate_state(ledger.data)
@@ -348,12 +360,10 @@ def refill(api, ledger, images, videos, now, live=False):
     reserved_ids = set(reserved_batch.get('sequence', []))
     reserved_start = reserved_batch.get('start', '')
     reserved_end = reserved_batch.get('end', '')
-    local_today = now.astimezone(tz).date().isoformat()
-    batch_active = bool(reserved_ids and reserved_start <= local_today <= reserved_end)
 
     # Fill each date's required video/image pair before optional second reels.
     for entry in sorted((e for e in ledger.data['entries'] if e.get('kind') != 'batch'), key=refill_priority):
-        if batch_active and entry['kind'] == 'video' and entry['post_id'] not in reserved_ids:
+        if reserved_campaign_defer_until(entry, ledger.data, now):
             continue  # Resume older partial deliveries after the reserved batch.
         if set(entry['channels']) != set(services(entry)) or any(
                 r['status'] == 'retryable' for r in entry['channels'].values()):

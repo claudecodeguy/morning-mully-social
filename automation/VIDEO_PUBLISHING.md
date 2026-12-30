@@ -99,3 +99,9 @@ Queue admission and partial-channel recovery both use `capacity_limit`, the same
 checks no longer prevent filling an Essentials queue or completing a missing
 YouTube channel. YouTube's separate rolling 24-hour limit and spacing checks
 still apply, and existing scheduled or successful posts are preserved.
+
+The monitor shares the publisher's reserved-campaign hold rule. Missing channels
+for older content held behind an explicit dated campaign appear as `DEFERRED`
+notes until that campaign ends, then become actionable partial-delivery alerts.
+Uncertain writes, actual failed posts, missing campaign posts and daily coverage
+gaps are still monitored during the hold. No dates or existing posts are changed.

@@ -433,6 +433,66 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertTrue(log[0].startswith('HELD'))
 
 
+    def run_main_with_items(self, items):
+        import io
+        from contextlib import redirect_stdout
+        output = io.StringIO()
+        with patch.object(batch.sys, 'argv', ['batch_publisher.py', '--date', self.day.isoformat(), '--live']), \
+             patch.object(batch, 'preview', return_value=(items, [])), redirect_stdout(output):
+            result = batch.main()
+        return result, output.getvalue()
+
+    def test_new_miss_fails_once_then_warns_without_rewriting_checkpoint(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        self.clock.now.return_value = datetime(2026, 12, 10, 13, 0, tzinfo=batch.TZ)
+        result, output = self.run_main_with_items(items[:1])
+        self.assertEqual(result, 1)
+        self.assertIn('MISSED ', output)
+        self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'missed')
+        ledger.save.reset_mock()
+        result, output = self.run_main_with_items(items[:1])
+        self.assertEqual(result, 0)
+        self.assertIn('::warning::WARNING KNOWN_MISSED', output)
+        ledger.save.assert_not_called()
+        api.create.assert_not_called()
+
+    def test_known_miss_does_not_hide_new_failure_or_stop_other_rows(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        self.clock.now.return_value = datetime(2026, 12, 10, 13, 0, tzinfo=batch.TZ)
+        self.run_main_with_items(items[:1])
+        def failing(body):
+            if body['channelId'] == items[2]['payload']['channelId']:
+                raise RuntimeError('new publishing failure')
+            return create(body)
+        api.create.side_effect = failing
+        result, output = self.run_main_with_items([items[0], items[2], items[3]])
+        self.assertEqual(result, 1)
+        self.assertIn('::warning::WARNING KNOWN_MISSED', output)
+        self.assertIn('FAILED ', output)
+        self.assertIn('SCHEDULED ', output)
+        self.assertEqual(len(saved), 1)
+
+    def test_known_rejection_warns_and_new_rejection_fails(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        api.create.side_effect = batch.publish.BufferRejected('invalid payload')
+        result, output = self.run_main_with_items(items[:1])
+        self.assertEqual(result, 1)
+        self.assertIn('FAILED ', output)
+        api.create.reset_mock()
+        result, output = self.run_main_with_items(items[:1])
+        self.assertEqual(result, 0)
+        self.assertIn('::warning::WARNING KNOWN_REJECTION', output)
+        api.create.assert_not_called()
+
+    def test_infrastructure_error_still_propagates_from_main(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        api.posts.side_effect = RuntimeError('Buffer unavailable')
+        with self.assertRaisesRegex(RuntimeError, 'Buffer unavailable'):
+            self.run_main_with_items(items[:1])
+        api.create.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
+
 

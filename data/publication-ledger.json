@@ -13513,7 +13513,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b3546f8897ea29066a2c401",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "My swing? Questionable. My analysis afterward? Tour-level.\n\nWho in your foursome gives the most advice and hits the fewest fairways?\n\n#WomenWhoGolf #GolfMemes #GolfHumor #WeekendGolfer #GolfLife",
@@ -13536,7 +13537,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2026-12-30T18:00:46.100762+00:00"
         }
       },
       "content_test": false

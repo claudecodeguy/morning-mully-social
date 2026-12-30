@@ -14098,7 +14098,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": null
         },
         "youtube": {
           "id": "6b356bf4efeef029ca40425d",

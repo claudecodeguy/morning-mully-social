@@ -13701,6 +13701,15 @@
         }
       },
       "content_test": false
+    },
+    {
+      "post_id": "Bc5955a176c5e771f512b3456",
+      "kind": "batch",
+      "batch_date": "2026-12-30",
+      "batch_file": "1130_meme.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b356b85e91b07b2f6304d1b"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

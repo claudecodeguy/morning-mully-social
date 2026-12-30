@@ -232,27 +232,40 @@ def live_publish(planned):
                         log.append(f"ALREADY RECORDED {item['batch_id']} {service} {item['time_et']}")
                         continue
                     continue
-                # A prior timed-out mutation may have succeeded. Adopt it before retrying.
+                # Refresh only uncertain writes; all other records use the complete run snapshot.
                 previous_body = record.get('payload', body)
-                posts = api.posts()  # complete fresh read before retrying an uncertain mutation
-                prior = next((post for post in posts if post.get("status") in {"scheduled", "sent"} and matches(post, previous_body)), None)
-                if prior and prior.get("id") and prior.get("status") in {"scheduled", "sent"}:
-                    record.update({"id": prior["id"], "status": prior.get("status", "scheduled"),
-                                   "published_at": prior.get("sentAt")})
-                    save_checkpoint(ledger)
-                    log.append(f"RECONCILED {item['batch_id']} {service} {prior['id']}")
+                if record.get('status') in {'pending', 'accepted'}:
+                    posts = api.posts()
+                candidates = [post for post in posts if post.get('id') == record.get('id')
+                              or matches(post, previous_body) or matches(post, body)]
+                prior = next((post for post in candidates if post.get('status') in {'scheduled', 'sent', 'sending'}), None)
+                if prior and prior.get('id'):
+                    updates = dict(id=prior['id'], status=prior['status'], published_at=prior.get('sentAt'))
+                    if any(record.get(key) != value for key, value in updates.items()):
+                        record.update(updates)
+                        save_checkpoint(ledger)
+                    action = 'HELD' if prior['status'] == 'sending' else 'RECONCILED'
+                    log.append(f"{action} {item['batch_id']} {service} {prior['id']} ({prior['status']})")
+                    continue
+                if any(post.get('status') not in {'error', 'failed', 'rejected'} for post in candidates):
+                    log.append(f"HELD {item['batch_id']} {service}: matching Buffer post is not terminal")
+                    continue
+                if record.get('id') and not candidates and record.get('status') != 'pending':
+                    log.append(f"HELD {item['batch_id']} {service}: recorded Buffer ID is absent; awaiting readback")
                     continue
                 if record.get("status") == "rejected" and all(
                         previous_body.get(key) == body.get(key) for key in ("channelId", "text", "metadata")):
                     log.append(f"REJECTED {item['batch_id']} {service}: unchanged payload needs correction")
                     continue
-            candidates = [post for post in posts if matches(post, body)]
-            duplicate = next((post for post in candidates if post.get("status") in {"scheduled", "sent"}),
+            previous_body = (record or {}).get('payload', body)
+            candidates = [post for post in posts if matches(post, body) or matches(post, previous_body)]
+            duplicate = next((post for post in candidates if post.get("status") in {"scheduled", "sent", "sending"}),
                              next(iter(candidates), None))
-            if duplicate and duplicate.get("status") in {"scheduled", "sent"}:
+            if duplicate and duplicate.get("status") in {"scheduled", "sent", "sending"}:
                 entry["channels"][service] = {"id": duplicate["id"], "status": duplicate["status"], "payload": body, "published_at": duplicate.get("sentAt")}
                 save_checkpoint(ledger)
-                log.append(f"RECONCILED {item['batch_id']} {service} {duplicate['id']}")
+                action = "HELD" if duplicate["status"] == "sending" else "RECONCILED"
+                log.append(f"{action} {item['batch_id']} {service} {duplicate['id']}")
                 continue
             if duplicate and duplicate.get("status") not in {"error", "failed", "rejected"}:
                 raise RuntimeError(f"Matching Buffer post already exists without a ledger record: {item['batch_id']}/{service}")

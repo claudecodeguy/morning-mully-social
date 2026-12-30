@@ -328,7 +328,7 @@
  {
   "id": "h2h_mickelson_els",
   "kind": "h2h",
-  "used": null,
+  "used": "2026-12-30",
   "template": "compare_h2h",
   "args": {
    "title": "WHO HAD THE BETTER CAREER?",
@@ -404,15 +404,23 @@
      ]
     ]
    },
-   "bg": "ai4_t_links.jpg",
-   "source": "PGA Tour, major championship and world ranking records, Dec 2026"
+   "bg": "ai2_quiz_bg.jpg",
+   "source": "PGA Tour, USGA, The Open and Wikipedia, Dec 2026"
   },
   "caption_fb": "Phil has more majors. Ernie made it to world No. 1. Like for Phil, heart for Ernie.",
   "caption_ig": "Phil has more majors. Ernie made it to world No. 1. Comment PHIL or ERNIE.",
   "youtube_title": "Phil Mickelson vs Ernie Els: who had the better career?",
   "sources": [
    "https://en.wikipedia.org/wiki/Phil_Mickelson",
-   "https://en.wikipedia.org/wiki/Ernie_Els"
+   "https://en.wikipedia.org/wiki/Ernie_Els",
+   "https://www.pgatour.com/player/01810/phil-mickelson",
+   "https://www.pgatour.com/article/news/latest/2021/05/23/phil-mickelson-wins-pga-championship-kiawah-island-oldest-ever-major-winner",
+   "https://mediacenter.usga.org/press-releases?item=122877",
+   "https://www.golfdigest.com/story/did-you-know-the-two-things-phil-mickelson-surprisingly-hasnt-accomplished-besides-win-a-us-open",
+   "https://worldgolfhalloffame.org/members/ernie-els.html",
+   "https://www.theopen.com/latest/2018/12/the-open-and-world-no-1s",
+   "https://www.theopen.com/players/ernie-els",
+   "https://www.pgatour.com/champions/tour-insider/2020/01/16/ernie-els-ready-to-focus-full-attention-on-pga-tour-champions.html"
   ]
  },
  {

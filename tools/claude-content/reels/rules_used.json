@@ -166,5 +166,11 @@
   "statement": "Your ball lands on the wrong green. You have to move it off.",
   "verdict": "RULE",
   "rule": "13.1f"
+ },
+ {
+  "reel": "2026-12-30",
+  "statement": "The cart path only counts if your ball is sitting on it.",
+  "verdict": "MYTH",
+  "rule": "16.1a"
  }
 ]

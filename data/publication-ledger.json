@@ -13801,7 +13801,7 @@
       },
       "channels": {
         "facebook": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Phil has more majors. Ernie made it to world No. 1. Like for Phil, heart for Ernie.",

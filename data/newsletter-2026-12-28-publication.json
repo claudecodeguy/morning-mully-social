@@ -2,7 +2,7 @@
   "issue_date": "2026-12-28",
   "channels": {
     "instagram": {
-      "status": "accepted",
+      "status": "sent",
       "payload": {
         "channelId": "6af61a2f62b70b94b00da2ab",
         "mode": "customScheduled",
@@ -48,7 +48,8 @@
           }
         }
       },
-      "buffer_id": "6b328d7626472f34b8674bc8"
+      "buffer_id": "6b328d7626472f34b8674bc8",
+      "sent_at": "2026-12-28T16:31:41.311Z"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/p/i-still-believe-tiger-wins-one",

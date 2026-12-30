@@ -10276,7 +10276,7 @@
       "due": {
         "facebook": "2026-12-30T22:00:00.000Z",
         "instagram": "2026-12-30T22:00:00.000Z",
-        "youtube": "2026-12-30T22:00:00.000Z"
+        "youtube": "2026-12-30T22:11:00.000Z"
       },
       "channels": {
         "facebook": {
@@ -10337,7 +10337,7 @@
             "channelId": "6b0612b68541f09ecb922b66",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-30T22:00:00.000Z",
+            "dueAt": "2026-12-30T22:11:00.000Z",
             "text": "A four-hour round has a very flexible definition of four hours.\n\n#Golf #GolfMemes #GolfHumor #GolfLife #WeekendGolfer",
             "assets": [
               {

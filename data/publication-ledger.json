@@ -13790,6 +13790,40 @@
         }
       },
       "mixed_asset_id": "6b356b85e91b07b2f6304d1b"
+    },
+    {
+      "post_id": "B238670f4c6fcab15021decae",
+      "kind": "batch",
+      "batch_date": "2026-12-30",
+      "batch_file": "1300_comparison.png",
+      "due": {
+        "facebook": "2026-12-30T16:07:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Phil has more majors. Ernie made it to world No. 1. Like for Phil, heart for Ernie.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T16:07:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-30/1300_comparison.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

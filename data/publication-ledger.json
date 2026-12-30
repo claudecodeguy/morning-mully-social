@@ -13838,7 +13838,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": null
         }
       },
       "mixed_asset_id": "6b356b85e91b07b2f6304d1b"

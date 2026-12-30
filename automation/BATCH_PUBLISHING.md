@@ -25,3 +25,25 @@ A batch may include `music.json`, keyed by video filename, with `track`, `start`
 Finished videos exist only in temporary runner storage and are uploaded directly to Buffer. The ledger stores the resulting asset ID for reuse across platforms and retries. Source videos and music.json are never modified. Tracks and mixed media are never committed or uploaded as workflow artifacts. Missing tracks, invalid manifest entries, and upload failures stop the affected publishing run before it can schedule an unmixed video.
 
 Setup: add a read-only deploy key to `claudecodeguy/morning-mully-private` and save the private key as the public repository's Actions secret `MUSIC_DEPLOY_KEY`. The publishing job clones the private repository into runner temporary storage and removes it and the key in an always-run cleanup step. Buffer's `BUFFER_API_KEY` must include `assets:write` as well as its existing post scopes. Buffer documents direct uploads at https://developers.buffer.com/guides/hosting-media.html . No private credentials are exposed to pull-request preview jobs.
+
+
+### Facebook Reel validation and uncertain writes
+
+Buffer rejects `metadata.facebook.firstComment` for Reels and Stories
+([API contract](https://developers.buffer.com/types/FacebookPostMetadataInput.html)).
+The publisher omits that unsupported field for Facebook Reels; Instagram Reel
+comments and regular Facebook post comments remain supported. Source CSV copy
+is preserved.
+
+`waiting_media` means no publishing request has been sent, so a later run may
+retry the media check. `pending` means a request may have reached Buffer: only
+one exact match by channel, caption, and asset can be adopted; an absent or
+ambiguous match stays held without another create call. Explicit API rejections
+are stored as `rejected` with the validation message. Unchanged rejected copy
+is held; a corrected caption or metadata can be submitted on a later run.
+Other eligible batch items continue after a definite rejection or held intent.
+
+Dated batches own their ledger entries. The evergreen refill excludes those
+entries from reconciliation and partial-pair repair, and reports uncertain batch
+holds in its run summary. Old batch holds therefore cannot stop unrelated
+video/image delivery. Existing pending history is never cleared by this fix.

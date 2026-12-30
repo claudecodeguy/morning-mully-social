@@ -138,7 +138,8 @@ def payload(row, service, channel_id):
         service_metadata = {"type": kind}
         if service == "instagram":
             service_metadata["shouldShareToFeed"] = True
-        if row["first_comment"]:
+        # Buffer rejects first comments on Facebook Reels and Stories.
+        if row["first_comment"] and not (service == "facebook" and kind in {"reel", "story"}):
             service_metadata["firstComment"] = row["first_comment"]
         metadata = {service: service_metadata}
     return {"channelId": channel_id, "text": row["caption"], "schedulingType": "automatic",
@@ -193,18 +194,26 @@ def live_publish(planned):
         record = entry["channels"].get(service)
         body = item["payload"]
         if record:
-            if record.get("status") not in {"pending", "rejected"}:
+            if record.get("status") not in {"pending", "rejected", "waiting_media"}:
                 if record.get("id"):
                     log.append(f"ALREADY RECORDED {item['batch_id']} {service} {item['time_et']}")
                     continue
                 continue
             # A prior timed-out mutation may have succeeded. Adopt it before retrying.
-            body = record.get('payload', body)
-            prior = next((post for post in posts if matches(post, body)), None)
+            previous_body = record.get('payload', body)
+            candidates = [post for post in posts if matches(post, previous_body)]
+            prior = candidates[0] if len(candidates) == 1 else None
             if prior and prior.get("id") and prior.get("status") in {"scheduled", "sent"}:
                 record.update({"id": prior["id"], "status": prior.get("status", "scheduled")})
                 ledger.save()
                 log.append(f"RECONCILED {item['batch_id']} {service} {prior['id']}")
+                continue
+            if record.get("status") == "pending":
+                log.append(f"HELD {item['batch_id']} {service}: uncertain write; review before retrying")
+                continue
+            if record.get("status") == "rejected" and all(
+                    previous_body.get(key) == body.get(key) for key in ("channelId", "text", "metadata")):
+                log.append(f"REJECTED {item['batch_id']} {service}: unchanged payload needs correction")
                 continue
         duplicate = next((post for post in posts if matches(post, body)), None)
         if duplicate:
@@ -232,12 +241,20 @@ def live_publish(planned):
         asset = body['assets'][0]
         media_url = next(iter(asset.values())).get('url')
         entry["due"][service] = body["dueAt"]
-        entry["channels"][service] = {"status": "pending", "payload": body}
+        entry["channels"][service] = {"status": "waiting_media", "payload": body}
         ledger.save()
         if media_url and not wait_for_media(media_url):
             log.append(f"PENDING {item['batch_id']} {service}: Pages media not ready after 10 minutes; retry next run")
             continue
-        created = api.create(body)
+        entry["channels"][service]["status"] = "pending"
+        ledger.save()  # Only a request actually about to be sent becomes uncertain.
+        try:
+            created = api.create(body)
+        except publish.BufferRejected as exc:
+            entry["channels"][service].update(status="rejected", error=str(exc))
+            ledger.save()
+            log.append(f"REJECTED {item['batch_id']} {service}: {exc}")
+            continue
         entry["channels"][service] = {"id": created["id"], "status": "accepted", "payload": body}
         ledger.save()
         check = next((post for post in api.posts() if post["id"] == created["id"]), None)

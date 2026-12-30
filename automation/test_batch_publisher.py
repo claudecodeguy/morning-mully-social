@@ -182,13 +182,13 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertEqual(planned, [])
         self.assertIn("passed more than 6 hours ago", skipped[0])
 
-    def test_first_comment_is_kept_on_facebook_instagram_and_skipped_on_youtube(self):
+    def test_reel_first_comment_is_only_sent_to_instagram(self):
         rows, _ = batch.batch_rows(self.batch_dir, self.day)
         row = next(x for x in rows if x["file"] == "rule.mp4")
         row["first_comment"] = "comment"
         for service, channel in row["services"]:
             body = batch.payload(row, service, channel)
-            if service == "youtube":
+            if service in {"youtube", "facebook"}:
                 self.assertNotIn("firstComment", body["metadata"][service])
             else:
                 self.assertEqual(body["metadata"][service]["firstComment"], "comment")
@@ -286,7 +286,7 @@ class BatchPublisherTests(unittest.TestCase):
         wait.assert_called_once_with(body["assets"][0]["video"]["url"])
         api.create.assert_not_called()
         self.assertIn("Pages media not ready", log[0])
-        self.assertEqual(ledger.data["entries"][0]["channels"]["youtube"]["status"], "pending")
+        self.assertEqual(ledger.data["entries"][0]["channels"]["youtube"]["status"], "waiting_media")
 
 
 if __name__ == "__main__":

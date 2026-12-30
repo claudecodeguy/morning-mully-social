@@ -161,7 +161,9 @@ def refill(api, ledger, images, videos, now, live=False):
         if item.get('content_test') and item.get('due'):
             test_dates.update(publish.instant(t).astimezone(tz).date().isoformat() for t in item['due'].values())
     ledger.data['content_test_dates'] = sorted(test_dates)
-    log = []
+    log = [f'HELD BATCH {e["post_id"]}/{service}: uncertain write requires review; no retry'
+           for e in ledger.data['entries'] if e.get('kind') == 'batch'
+           for service, record in e['channels'].items() if record.get('status') == 'pending']
     if len(test_dates) >= test_days:
         log.append('14-day content test complete; continuing regular rolling queue.')
 
@@ -350,7 +352,7 @@ def refill(api, ledger, images, videos, now, live=False):
     batch_active = bool(reserved_ids and reserved_start <= local_today <= reserved_end)
 
     # Fill each date's required video/image pair before optional second reels.
-    for entry in sorted(ledger.data['entries'], key=refill_priority):
+    for entry in sorted((e for e in ledger.data['entries'] if e.get('kind') != 'batch'), key=refill_priority):
         if batch_active and entry['kind'] == 'video' and entry['post_id'] not in reserved_ids:
             continue  # Resume older partial deliveries after the reserved batch.
         if set(entry['channels']) != set(services(entry)) or any(

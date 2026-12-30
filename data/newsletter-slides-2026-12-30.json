@@ -1,0 +1,69 @@
+{
+  "issue_url": "https://morningmully.beehiiv.com/",
+  "issue_date": "Dec. 30",
+  "issue_day": "Wednesday",
+  "hook": {
+    "label": "TIGER WATCH",
+    "setup": "Tiger wants to play all four majors in 2027 and today he turns",
+    "big": "51",
+    "big_suffix": null,
+    "mike_line": null,
+    "teaser": "Tiger's major plans, Daly, ball deals and Rory's drive."
+  },
+  "story": {
+    "label": "MAJOR PLANS",
+    "headline": "Tiger wants all four majors",
+    "bullets": [
+      "**Tiger** wants to play all four majors in 2027.",
+      "**Masters, PGA Championship and The Open** exemptions are in place.",
+      "**U.S. Open** exemption ran out in 2018. He needs an exemption or to qualify."
+    ],
+    "mike_label": "MIKE'S TAKE",
+    "mike_line": "Golf is always better with Tiger in it."
+  },
+  "quote": {
+    "label": "DALY SPEAKS",
+    "headline": "John Daly's plan for age 91",
+    "quote": "Dead and gone.",
+    "context": "Daly was asked where he expects to be at 91 in AP's year-end tales from the tour.",
+    "mike_line": null
+  },
+  "deals": {
+    "headline": "Year-end ball deals",
+    "items": [
+      {
+        "badge": "$10 UNDER LIST",
+        "name": "TaylorMade TP5 or TP5x",
+        "detail": "Dozen, Worldwide Golf Shops",
+        "price": "$44.99",
+        "was_price": "$54.99"
+      },
+      {
+        "badge": null,
+        "name": "Callaway Chrome Tour X",
+        "detail": "Dozen, Worldwide Golf Shops",
+        "price": "$47.99",
+        "was_price": "$54.99"
+      }
+    ],
+    "mike_line": null
+  },
+  "number": {
+    "big": "424.7",
+    "line": "Yards, Rory's new TGL distance record",
+    "context": "His old mark was 392.3. He hit it over a virtual Green Monster.",
+    "source": "TGL"
+  },
+  "caption": "Tiger turns 51 today and wants all four majors in 2027.\n\nJohn Daly on age 91, TP5s for $44.99 and Rory's 424.7-yard TGL drive.\n\nThis was Wednesday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nHow many majors does Tiger play in 2027?",
+  "hashtags_instagram": [
+    "#golf",
+    "#tigerwoods",
+    "#golfdeals",
+    "#pgatour",
+    "#golfhumor"
+  ],
+  "hashtags_facebook": [
+    "#golf",
+    "#tigerwoods"
+  ]
+}

@@ -13831,8 +13831,35 @@
       "kind": "batch",
       "batch_date": "2026-12-30",
       "batch_file": "1301_comparison_video.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "instagram": "2026-12-30T16:08:00-05:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Phil has more majors. Ernie made it to world No. 1. Comment PHIL or ERNIE.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T16:08:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b356bac35c3e84956552528"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true,
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b356bac35c3e84956552528"
     }
   ],

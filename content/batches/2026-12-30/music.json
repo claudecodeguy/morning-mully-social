@@ -28,5 +28,10 @@
   "track": "mm_soft_rock_a.mp3",
   "start": 28.85,
   "mixed_in": false
+ },
+ "0900_news.mp4": {
+  "track": "mm_lite_rock.mp3",
+  "start": 32.62,
+  "mixed_in": false
  }
 }

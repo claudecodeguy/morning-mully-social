@@ -58,3 +58,19 @@ Manual dispatch with `live=false` is read-only: no GitHub/Buffer writes. `live=t
 ## Recovery and stop
 
 Set `PUBLISHING_ENABLED=false` to stop all future automatic creation. Existing queued posts still publish unless Buffer itself is paused. Inspect cloud workflow logs, the date-specific JSON manifest and Buffer before retrying failed intents. Never delete successful IDs, reset history, or blindly recreate a timed-out request. Raw GraphQL/auth bodies and tokens are not logged.
+
+### Asynchronous carousel delivery
+
+Buffer can accept an Instagram carousel and return `sending` while processing
+its six slides. The publisher retains that post ID and records `accepted_at`;
+`accepted`, `sending`, `processing`, and `pending` with a known ID are deferred
+for up to 30 minutes, without claiming delivery or creating a replacement.
+The original Buffer `createdAt` anchors older manifest entries that lack a
+submission timestamp. If a known ID is temporarily absent from readback, the
+manifest starts one durable grace period rather than resetting it each run.
+
+Each channel progresses independently. A delayed or failed Instagram readback
+cannot prevent Facebook from being submitted or reconciled in the same run.
+Confirmed Buffer errors, slide mismatches, unknown intents without an ID, and
+processing beyond the grace period still fail after checking the other channel.
+The end-of-day watchdog continues to require actual `sent` status on both.

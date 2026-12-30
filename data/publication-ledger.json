@@ -13503,6 +13503,43 @@
         }
       },
       "mixed_asset_id": "6b3464a92a84d7a2711e13f0"
+    },
+    {
+      "post_id": "M018",
+      "kind": "meme",
+      "due": {
+        "instagram": "2026-12-30T20:00:00+00:00",
+        "facebook": "2026-12-30T20:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "My swing? Questionable. My analysis afterward? Tour-level.\n\nWho in your foursome gives the most advice and hits the fewest fairways?\n\n#WomenWhoGolf #GolfMemes #GolfHumor #WeekendGolfer #GolfLife",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T20:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M018.jpg",
+                  "metadata": {
+                    "altText": "Confident woman golfer leaning on a club with a joke about talking a better game than she plays."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": false
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

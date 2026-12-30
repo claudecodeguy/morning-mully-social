@@ -14255,7 +14255,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": null
         }
       },
       "mixed_asset_id": "6b356c03c0386f9d13300312"

@@ -14127,7 +14127,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": null
         }
       },
       "mixed_asset_id": "6b356bdcc0386f9d133002d1"

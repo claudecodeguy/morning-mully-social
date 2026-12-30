@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import plan
 import publish
 import video_library
+import rolling_queue
 
 
 def inspect(posts, channels, ledger, videos, now):
@@ -16,6 +17,7 @@ def inspect(posts, channels, ledger, videos, now):
     tz = ZoneInfo(plan.CONFIG['timezone'])
     local = now.astimezone(tz)
     issues = []
+    deferred = []
     by_channel = {c['id']: c for c in channels}
     by_id = {p['id']: p for p in posts}
     entries = [e for e in ledger['entries'] if e['kind'] == 'video']
@@ -49,6 +51,10 @@ def inspect(posts, channels, ledger, videos, now):
             if record is None and service in entry['due'] and publish.instant(entry['due'][service]) > now + timedelta(hours=24):
                 continue  # Normal rolling reservation; the next refill can complete this later slot.
             if record is None:
+                until = rolling_queue.reserved_campaign_defer_until(entry, ledger, now)
+                if until:
+                    deferred.append(f'DEFERRED: {entry["post_id"]}/{service}; reserved campaign through {until}; existing posts preserved.')
+                    continue
                 issues.append(f'PARTIAL: {entry["post_id"]}/{service} is missing; refill must complete this channel.')
                 continue
             if record['status'] == 'pending':
@@ -108,7 +114,7 @@ def inspect(posts, channels, ledger, videos, now):
             issues.append(f'SCHEDULE GAP: {day} youtube second Short is not queued.')
 
     return {'checked_at': now.isoformat(), 'timezone': plan.CONFIG['timezone'],
-            'approved_unscheduled_videos': remaining, 'issues': issues, 'healthy': not issues}
+            'approved_unscheduled_videos': remaining, 'deferred': deferred, 'issues': issues, 'healthy': not issues}
 
 
 def main():
@@ -131,6 +137,8 @@ def main():
     now = datetime.fromisoformat(args.now) if args.now else datetime.now(timezone.utc)
     report = inspect(posts, channels, ledger, video_library.read(), now)
     Path(args.output).write_text(json.dumps(report, indent=2) + '\n')
+    for note in report['deferred']:
+        print(note)
     for issue in report['issues']:
         print(issue)
     if report['healthy']:

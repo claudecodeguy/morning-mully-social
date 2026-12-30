@@ -160,5 +160,35 @@ class WatchdogTests(unittest.TestCase):
         self.assertTrue(any('MISSING DELIVERY: 2027-03-14' in i for i in self.check()['issues']))
 
 
+    def deferred_entry(self):
+        self.ledger['dec16_batch'] = {'sequence': ['V001', 'V002'],
+                                    'start': '2026-11-26', 'end': '2026-12-02'}
+        entry = {'post_id': 'V099', 'kind': 'video',
+                 'due': dict.fromkeys(publish.ALL_CHANNELS, '2026-11-25T22:00:00Z'),
+                 'channels': {service: {'id': 'old-'+service, 'status': 'sent'}
+                              for service in ('instagram', 'facebook')}}
+        self.ledger['entries'].append(entry)
+        return entry
+
+    def test_explicit_campaign_hold_is_reported_without_a_false_partial_alert(self):
+        self.deferred_entry()
+        before = copy.deepcopy(self.ledger)
+        report = self.check()
+        self.assertTrue(report['healthy'], report['issues'])
+        self.assertTrue(any('V099/youtube' in note and '2026-12-02' in note for note in report['deferred']))
+        self.assertEqual(self.ledger, before)
+        self.now = datetime.fromisoformat('2026-12-03T12:00:00+00:00')
+        report = self.check()
+        self.assertTrue(any('PARTIAL: V099/youtube' in issue for issue in report['issues']))
+        self.assertEqual(report['deferred'], [])
+
+    def test_campaign_hold_never_hides_uncertain_writes_or_missing_reserved_posts(self):
+        entry = self.deferred_entry()
+        entry['channels']['youtube'] = {'status': 'pending', 'payload': {}}
+        self.assertTrue(any('UNCERTAIN: V099/youtube' in issue for issue in self.check()['issues']))
+        del self.ledger['entries'][1]['channels']['youtube']
+        self.assertTrue(any('PARTIAL: V002/youtube' in issue for issue in self.check()['issues']))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -21,6 +21,7 @@ permissions:
 concurrency:
   group: morning-mully-buffer-writer
   cancel-in-progress: false
+  queue: max
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -75,3 +76,4 @@ jobs:
         run: |
           echo '::error::Buffer refill stopped. Review logs and data/publication-ledger.json. Do not clear pending intents or retry uncertain writes without checking Buffer.'
           echo 'Refill failed. Inspect the ledger and Buffer before retrying. GitHub Actions notification settings control email/web alerts.' >> "$GITHUB_STEP_SUMMARY"
+

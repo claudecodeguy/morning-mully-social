@@ -52,3 +52,16 @@ GitHub SSH host keys are fetched from the authenticated metadata endpoint using
 the job's existing `GITHUB_TOKEN`. This avoids the shared runner's anonymous API
 rate limit. The key file must be nonempty and strict SSH host verification stays
 enabled for the private music checkout.
+
+
+## Recovery and delivery alerts
+
+Every workflow trigger previews and publishes **today and tomorrow in America/Toronto**. A `workflow_dispatch` `batch_date` adds that date to the window, so Claude's 06:23 and 12:23 ET backup dispatches continue working. The same selection is available locally with `--window --date YYYY-MM-DD`. An absent tomorrow batch is normal and does not block today's rows.
+
+CSV validation, music preparation/upload, Pages availability, Buffer rejection and readback errors are isolated to each channel attempt. Other channels and dates continue; failed live attempts make the run fail only after all attempts finish. A ledger checkpoint failure stops further writes because durable duplicate protection is unavailable. Pages checks wait at most 30 seconds per asset, then leave a retryable intent.
+
+Before retrying a pending intent, the publisher reads all Buffer pages and adopts matching scheduled/sent posts. If no post exists it retries; an incomplete Buffer read blocks that attempt. Pending intents are recovered even outside the selected date window. Confirmed sent records remain permanent. Existing six-hour expiry remains: an expired unresolved intent is reconciled first, then marked missed rather than replaying stale content. Recent overdue slots retain the existing spacing/rescheduling policy.
+
+The writer lock covers the batch publish job, leaving preview/tests outside it. All workflows sharing the Buffer writer group use FIFO `queue: max`, preventing new runs from replacing waiting hourly jobs. Ledger checkpoint pushes are excluded before preview starts; the push path filter also excludes ledger-only changes.
+
+`batch-watchdog.yml` independently checks yesterday, today and tomorrow every 15 minutes and after publisher completion. It checks expected CSV rows, including missing assets/placeholders, against Buffer, alerts on failed/missing delivery or scheduling/delivery more than 30 minutes late, and maintains an issue assigned to and mentioning Mike (`@claudecodeguy`). Changed problems create a fresh notification comment; a healthy check closes the issue. Checks run independently of the writer lock. Detection follows the next check after the threshold; GitHub schedule delays can add latency. Delivery alerts use GitHub issue notifications.

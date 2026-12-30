@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       batch_date:
-        description: 'Batch date in Toronto time (YYYY-MM-DD; blank means today)'
+        description: 'Batch date in Toronto time (YYYY-MM-DD; blank means today and tomorrow)'
         type: string
         required: false
         default: ''
@@ -25,11 +25,9 @@ on:
         type: boolean
         required: false
         default: false
-concurrency:
-  group: morning-mully-buffer-writer
-  cancel-in-progress: false
 jobs:
   preview:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Record social publishing checkpoint')
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -57,43 +55,16 @@ jobs:
           else
             echo 'PUBLISHING_ENABLED=false' | tee -a "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Select changed batch dates
-        id: dates
+      - name: Preview today's, tomorrow's and requested batches
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          BEFORE_SHA: ${{ github.event.before }}
           DISPATCH_DATE: ${{ inputs.batch_date }}
-        run: |
-          if [ "$EVENT_NAME" = workflow_dispatch ] && [ -n "$DISPATCH_DATE" ]; then
-            printf '%s\n' "$DISPATCH_DATE" > /tmp/batch-dates.txt
-          elif [ "$EVENT_NAME" = push ]; then
-            git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" | sed -nE 's#^content/batches/([0-9]{4}-[0-9]{2}-[0-9]{2})/.*#\1#p' | sort -u > /tmp/batch-dates.txt
-          elif [ "$EVENT_NAME" = pull_request ]; then
-            git diff --name-only "${{ github.event.pull_request.base.sha }}" "$GITHUB_SHA" | sed -nE 's#^content/batches/([0-9]{4}-[0-9]{2}-[0-9]{2})/.*#\1#p' | sort -u > /tmp/batch-dates.txt
-          else
-            TZ=America/Toronto date +%F > /tmp/batch-dates.txt
-          fi
-          while IFS= read -r day; do
-            [ -n "$day" ] || continue
-            [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Invalid batch date: $day" >&2; exit 1; }
-          done < /tmp/batch-dates.txt
-      - name: Dry-run each batch and show planned Buffer posts
-        env:
-          BATCH_DATES_FILE: /tmp/batch-dates.txt
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          while IFS= read -r day; do
-            [ -n "$day" ] || continue
-            if [ ! -f "content/batches/$day/schedule.csv" ] && [ "$EVENT_NAME" = schedule ]; then
-              echo "## Batch $day" >> "$GITHUB_STEP_SUMMARY"
-              echo 'No daily batch for this date.' >> "$GITHUB_STEP_SUMMARY"
-              continue
-            fi
-            echo "## Batch $day" >> "$GITHUB_STEP_SUMMARY"
-            python3 automation/batch_publisher.py --date "$day" >> "$GITHUB_STEP_SUMMARY"
-          done < "$BATCH_DATES_FILE"
+        run: python3 automation/batch_publisher.py --window --date "$DISPATCH_DATE" | tee -a "$GITHUB_STEP_SUMMARY"
   publish:
     needs: preview
+    concurrency:
+      group: morning-mully-buffer-writer
+      cancel-in-progress: false
+      queue: max
     if: >-
       github.ref == 'refs/heads/main' && vars.PUBLISHING_ENABLED == 'true' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
@@ -111,7 +82,7 @@ jobs:
           python-version: '3.12'
       - name: Schedule eligible batch posts
         env:
-          BATCH_DATES_FILE: /tmp/batch-dates.txt
+          DISPATCH_DATE: ${{ inputs.batch_date }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -140,22 +111,8 @@ jobs:
             python3 automation/music_preflight.py >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # Recompute dates after checkout in this job so both jobs use the same trigger rules.
-          if [ "${{ github.event_name }}" = push ]; then
-            git diff --name-only "${{ github.event.before }}" "$GITHUB_SHA" | sed -nE 's#^content/batches/([0-9]{4}-[0-9]{2}-[0-9]{2})/.*#\1#p' | sort -u > "$BATCH_DATES_FILE"
-          elif [ "${{ github.event_name }}" = workflow_dispatch ] && [ -n "${{ inputs.batch_date }}" ]; then
-            printf '%s\n' "${{ inputs.batch_date }}" > "$BATCH_DATES_FILE"
-          else
-            TZ=America/Toronto date +%F > "$BATCH_DATES_FILE"
-          fi
-          while IFS= read -r day; do
-            [ -n "$day" ] || continue
-            if [ ! -f "content/batches/$day/schedule.csv" ] && [ "${{ github.event_name }}" = schedule ]; then
-              echo "No daily batch for $day; no Buffer writes."
-              continue
-            fi
-            python3 automation/batch_publisher.py --date "$day" --live >> "$GITHUB_STEP_SUMMARY"
-          done < "$BATCH_DATES_FILE"
+          python3 automation/batch_publisher.py --window --date "$DISPATCH_DATE" --live | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Remove private music and credentials
         if: always()
         run: rm -rf "$RUNNER_TEMP/morning-mully-private" "$RUNNER_TEMP/mm-music-key" /tmp/mm-known-hosts
+

@@ -13736,7 +13736,7 @@
           }
         },
         "instagram": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Tag the guy who fixed his slice again this week. #golf #golfhumor",

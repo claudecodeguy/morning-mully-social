@@ -12737,7 +12737,7 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "status": "missed",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Fight a downhill lie and you'll catch it fat. Go with the slope instead. Save this for the next time your ball is sitting downhill.",

@@ -47,3 +47,8 @@ Dated batches own their ledger entries. The evergreen refill excludes those
 entries from reconciliation and partial-pair repair, and reports uncertain batch
 holds in its run summary. Old batch holds therefore cannot stop unrelated
 video/image delivery. Existing pending history is never cleared by this fix.
+
+GitHub SSH host keys are fetched from the authenticated metadata endpoint using
+the job's existing `GITHUB_TOKEN`. This avoids the shared runner's anonymous API
+rate limit. The key file must be nonempty and strict SSH host verification stays
+enabled for the private music checkout.

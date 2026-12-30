@@ -13919,7 +13919,7 @@
         },
         "youtube": {
           "id": "6b356bba0ddb17bb3e104897",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Phil has more majors. Ernie made it to world No. 1. Comment PHIL or ERNIE.",
@@ -13944,7 +13944,7 @@
               }
             }
           },
-          "published_at": null
+          "published_at": "2026-12-30T21:08:05.116Z"
         }
       },
       "mixed_asset_id": "6b356bac35c3e84956552528"

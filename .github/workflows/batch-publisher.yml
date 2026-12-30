@@ -58,7 +58,7 @@ jobs:
       - name: Preview today's, tomorrow's and requested batches
         env:
           DISPATCH_DATE: ${{ inputs.batch_date }}
-        run: python3 automation/batch_publisher.py --window --date "$DISPATCH_DATE" >> "$GITHUB_STEP_SUMMARY"
+        run: python3 automation/batch_publisher.py --window --date "$DISPATCH_DATE" | tee -a "$GITHUB_STEP_SUMMARY"
   publish:
     needs: preview
     concurrency:
@@ -111,7 +111,7 @@ jobs:
             python3 automation/music_preflight.py >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          python3 automation/batch_publisher.py --window --date "$DISPATCH_DATE" --live >> "$GITHUB_STEP_SUMMARY"
+          python3 automation/batch_publisher.py --window --date "$DISPATCH_DATE" --live | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Remove private music and credentials
         if: always()
         run: rm -rf "$RUNNER_TEMP/morning-mully-private" "$RUNNER_TEMP/mm-music-key" /tmp/mm-known-hosts

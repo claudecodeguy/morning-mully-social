@@ -14165,7 +14165,7 @@
           }
         },
         "youtube": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Answer before it flips. Check where your feet are before you play it off the path.",

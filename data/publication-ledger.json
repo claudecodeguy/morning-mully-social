@@ -14111,8 +14111,33 @@
       "kind": "batch",
       "batch_date": "2026-12-30",
       "batch_file": "2100_rule_or_myth.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-30T21:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Rule or myth? Answer before it flips. Check where your feet are before you play it off the path.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T21:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b356c03c0386f9d13300312"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b356c03c0386f9d13300312"
     }
   ],

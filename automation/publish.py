@@ -44,7 +44,11 @@ def request(url, token, body=None, method=None):
         raise RuntimeError('API request failed; inspect ledger before retrying (response/token suppressed).') from None
 
 
-class BufferDeferred(RuntimeError):
+class BufferRejected(RuntimeError):
+    """Buffer explicitly refused the mutation; no post was created."""
+
+
+class BufferDeferred(BufferRejected):
     """A definite rejection made no write; safe to defer, unlike a timeout."""
 
 
@@ -89,7 +93,7 @@ class Buffer:
         result = self.query(CREATE, {'input': payload})['createPost']
         if not result.get('post'):
             check_rejection(result)
-            raise RuntimeError('Buffer rejected post; intent retained for manual reconciliation')
+            raise BufferRejected('Buffer rejected post: ' + str(result.get('message') or 'unspecified validation error'))
         return result['post']
 
     def reschedule(self, post_id, payload):
@@ -219,7 +223,10 @@ def matching(post, body):
     if post['channelId'] != body['channelId'] or post['text'] != body['text']:
         return False
     expected = asset_urls(body)
-    return bool(expected and expected.intersection(asset_urls(post)))
+    asset_ids = {item['id'] for asset in body.get('assets', []) for item in asset.values()
+                 if isinstance(item, dict) and item.get('id')}
+    return bool(expected.intersection(asset_urls(post)) or
+                asset_ids.intersection(a.get('id') for a in post.get('assets', []) or []))
 
 
 def quota_failure(post):
@@ -230,6 +237,8 @@ def quota_failure(post):
 def reconcile(ledger, posts, recover_videos=False, persist=True):
     by_id = {p['id']: p for p in posts}
     for entry in ledger.data['entries']:
+        if entry.get('kind') == 'batch':
+            continue  # Dated batches own their reconciliation; never block evergreen refill.
         for service, record in entry['channels'].items():
             if record['status'] == 'sent':
                 continue  # confirmed delivery remains permanent even if Buffer archives it
@@ -272,7 +281,7 @@ def refill(api, ledger, records, now, live=False):
             for kind in ('meme', 'stat')}
     log = []
     # Repair a known partial pair before considering more content. Unknown intents always fail closed.
-    partial = [e for e in ledger.data['entries'] if len(e['channels']) < 2]
+    partial = [e for e in ledger.data['entries'] if e.get('kind') != 'batch' and len(e['channels']) < 2]
     if len(partial) > 1:
         raise RuntimeError('Multiple incomplete pairs require manual review')
     start_day = floor.astimezone(ZoneInfo(plan.CONFIG["timezone"])).date()

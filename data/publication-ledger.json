@@ -13479,24 +13479,23 @@
       },
       "channels": {
         "facebook": {
-          "status": "pending",
+          "status": "missed",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Golf Digest teacher Trillium Rose says a shot from the rough is close to your normal swing with a few setup changes. Save this for the next time you miss the fairway.",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-30T09:36:00-05:00",
+            "dueAt": "2026-12-30T07:00:00-05:00",
             "assets": [
               {
                 "video": {
-                  "id": "6b3464a92a84d7a2711e13f0"
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-30/0700_quick_tip.mp4"
                 }
               }
             ],
             "metadata": {
               "facebook": {
-                "type": "reel",
-                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
+                "type": "reel"
               }
             }
           }

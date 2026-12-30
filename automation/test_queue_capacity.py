@@ -13,6 +13,11 @@ from test_videos import Buffer
 
 class CapacityTests(unittest.TestCase):
     def setUp(self):
+        # These scenarios intentionally exercise Free-plan behavior. Production
+        # uses the Essentials ceiling; inject the smaller limit explicitly.
+        capacity = patch.object(rolling_queue, 'capacity_limit', return_value=10)
+        capacity.start()
+        self.addCleanup(capacity.stop)
         self.now = datetime(2026,12,3,14,tzinfo=timezone.utc)
         self.api, self.ledger = Buffer(), Ledger()
         self.videos = [r for r in video_library.read() if r['post_id'] in ('V041','V103','V067')]
@@ -99,9 +104,17 @@ class CapacityTests(unittest.TestCase):
         cid=publish.CHANNELS['instagram']
         for hour in range(8,23):
             self.api.items.append({'id':str(hour),'channelId':cid,'status':'scheduled',
-                                   'dueAt':f'2026-12-03T{hour:02}:00:00Z'})
-        self.run_queue()
-        self.assertFalse(any(p['channelId']==cid for p in self.api.writes))
+                                   'text':'Existing Tiger post', 'dueAt':f'2026-12-03T{hour:02}:00:00Z'})
+        original = copy.deepcopy(self.api.items)
+        with patch.object(rolling_queue, 'capacity_limit', return_value=100):
+            self.run_queue()
+        busy = [publish.instant(p['dueAt']) for p in original if p['channelId']==cid]
+        for post in self.api.writes:
+            if post['channelId']==cid:
+                self.assertTrue(all(abs(publish.instant(post['dueAt'])-t) >= timedelta(hours=2) for t in busy))
+        for old in original:
+            if old['channelId']==cid:
+                self.assertEqual(next(p for p in self.api.items if p['id']==old['id']), old)
 
     def test_blocked_video_does_not_stop_other_channels(self):
         failed=next(p for p in self.api.items if p['status']=='error')

@@ -40,10 +40,10 @@ python3 automation/video_library.py probe
 python3 automation/publish.py
 ```
 
-## Buffer Free capacity and recovery
+## Buffer plan capacity and recovery
 
 The hourly refill checks every channel independently before each write. Its hard ceiling
-is 10 queue reservations, conservatively including approvals and failed posts.
+is 100 queue reservations on the current Essentials plan, conservatively including approvals and failed posts.
 Sent posts release reservations; drafts have a separate allowance and stay untouched. The watchdog reports the actual
 scheduled/sending count, so 10 scheduled posts plus a draft is not an overflow alarm.
 Newsletter capacity reservations still apply on Instagram and Facebook.
@@ -93,3 +93,9 @@ successful monitoring check with a notice, not another failure email. A missing 
 unreadable health report remains a failed check. A healthy report closes the issue.
 Completed YouTube bursts are historical events rather than active quota conflicts;
 windows containing scheduled/in-flight posts remain actionable.
+
+Queue admission and partial-channel recovery both use `capacity_limit`, the same
+100-post operational ceiling as final scheduling. The old ten-post free-plan
+checks no longer prevent filling an Essentials queue or completing a missing
+YouTube channel. YouTube's separate rolling 24-hour limit and spacing checks
+still apply, and existing scheduled or successful posts are preserved.

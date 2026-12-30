@@ -227,7 +227,7 @@ def refill(api, ledger, images, videos, now, live=False):
                 complete = False
                 continue
             fresh = api.posts() if live else posts
-            if publish.occupied(fresh,cid) - bool(retry_id) >= 10:
+            if publish.occupied(fresh,cid) - bool(retry_id) >= capacity_limit(service, entry['kind'], now, fresh, now):
                 log.append(f'WAITING: {entry["post_id"]}/{service}; channel at capacity')
                 complete = False
                 continue
@@ -385,7 +385,8 @@ def refill(api, ledger, images, videos, now, live=False):
                     services_for_kind = video_services(day, slot)
                     if not services_for_kind:
                         continue
-                    if all(publish.occupied(posts,cid) >= 10 for cid in services_for_kind.values()):
+                    if all(publish.occupied(posts,cid) >= capacity_limit(service, 'video', floor, posts, now)
+                           for service, cid in services_for_kind.items()):
                         continue
                     due_map, reduced = video_slots(day,now,posts,services_for_kind,slot=slot)
                     if all(publish.instant(t) <= now + timedelta(minutes=15) for t in due_map.values()):
@@ -458,7 +459,9 @@ def refill(api, ledger, images, videos, now, live=False):
                     dues[service] = min(chosen).astimezone(timezone.utc).isoformat()
             if len(dues) != len(publish.CHANNELS):
                 continue
-            if all(publish.occupied(posts,cid) >= 9 for cid in publish.CHANNELS.values()):
+            if all(publish.occupied(posts,cid) >= max(0, capacity_limit(service, image_kind,
+                    publish.instant(dues[service]), posts, now) - 1)
+                   for service, cid in publish.CHANNELS.items()):
                 log.append(f'{day} image CAPACITY: waiting for queue space')
                 continue
             row = banks[image_kind][0]

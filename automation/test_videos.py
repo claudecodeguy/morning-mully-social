@@ -346,7 +346,7 @@ class VideoTests(unittest.TestCase):
                     post['status'] = 'sent'
             self.run_queue()
             for cid in publish.ALL_CHANNELS.values():
-                self.assertLessEqual(publish.occupied(self.api.items,cid),10)
+                self.assertLessEqual(publish.occupied(self.api.items,cid),100)
         # Channel delivery dates can diverge when a partial is recovered. Check
         # actual platform schedules, rather than assuming all three stay paired.
         for service,cid in publish.ALL_CHANNELS.items():

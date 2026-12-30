@@ -2,7 +2,7 @@
   "issue_date": "2026-12-30",
   "channels": {
     "instagram": {
-      "status": "sending",
+      "status": "sent",
       "payload": {
         "channelId": "6af61a2f62b70b94b00da2ab",
         "mode": "shareNow",
@@ -48,7 +48,8 @@
         }
       },
       "buffer_id": "6b353bf21ce30ac4b702687c",
-      "accepted_at": "2026-12-30T17:14:26.459Z"
+      "accepted_at": "2026-12-30T17:14:26.459Z",
+      "sent_at": "2026-12-30T17:39:20.020Z"
     },
     "facebook": {
       "status": "sent",

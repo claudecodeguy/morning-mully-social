@@ -14113,7 +14113,8 @@
       "batch_file": "2100_rule_or_myth.mp4",
       "due": {
         "facebook": "2026-12-30T21:00:00-05:00",
-        "instagram": "2026-12-30T21:00:00-05:00"
+        "instagram": "2026-12-30T21:00:00-05:00",
+        "youtube": "2026-12-30T21:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -14159,6 +14160,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Rule or myth? Answer before it flips. Check where your feet are before you play it off the path.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-30T21:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b356c03c0386f9d13300312"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Rule or Myth? Cart path relief for your stance",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

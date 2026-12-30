@@ -65,3 +65,10 @@ Before retrying a pending intent, the publisher reads all Buffer pages and adopt
 The writer lock covers the batch publish job, leaving preview/tests outside it. All workflows sharing the Buffer writer group use FIFO `queue: max`, preventing new runs from replacing waiting hourly jobs. Ledger checkpoint pushes are excluded before preview starts; the push path filter also excludes ledger-only changes.
 
 `batch-watchdog.yml` independently checks yesterday, today and tomorrow every 15 minutes and after publisher completion. It checks expected CSV rows, including missing assets/placeholders, against Buffer, alerts on failed/missing delivery or scheduling/delivery more than 30 minutes late, and maintains an issue assigned to and mentioning Mike (`@claudecodeguy`). Changed problems create a fresh notification comment; a healthy check closes the issue. Checks run independently of the writer lock. Detection follows the next check after the threshold; GitHub schedule delays can add latency. Delivery alerts use GitHub issue notifications.
+
+
+## Publisher exit status
+
+A newly recorded missed delivery or a new failed publishing attempt still fails the run after the other rows finish. Once a channel is durably marked `missed`, later runs emit a GitHub warning and do not rewrite that checkpoint or fail for the same miss. Unchanged, already-rejected payloads also warn while awaiting correction; a new rejection still fails. New upload/music failures, media-readiness failures, and infrastructure errors retain failing status. Known warnings never mask a new failure elsewhere in the run.
+
+Delivery monitoring is independent of the publisher exit status. Missed and late rows remain in Mike's assigned alert issue until the watchdog's delivery checks are healthy.

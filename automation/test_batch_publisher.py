@@ -401,6 +401,38 @@ class BatchPublisherTests(unittest.TestCase):
         self.assertTrue(any('ADDED placeholder' in x for x in report['issues']))
 
 
+    def test_sending_original_is_held_even_when_preview_uses_a_url(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        item = items[0]
+        body = dict(item['payload'], assets=[{'video': {'id': 'mixed'}}])
+        ledger.data['entries'] = [dict(post_id=item['batch_id'], kind='batch', due={}, channels={
+            'facebook': dict(id='original', status='scheduled', payload=body)})]
+        saved.append(dict(body, id='original', status='sending', assets=[{'id': 'mixed'}]))
+        log = batch.live_publish([item])
+        api.create.assert_not_called()
+        self.assertEqual(api.posts.call_count, 1)
+        self.assertTrue(log[0].startswith('HELD'))
+        self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['id'], 'original')
+        self.assertEqual(ledger.data['entries'][0]['channels']['facebook']['status'], 'sending')
+
+    def test_missing_known_buffer_id_is_held_without_recreating(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        item = items[0]
+        ledger.data['entries'] = [dict(post_id=item['batch_id'], kind='batch', due={}, channels={
+            'facebook': dict(id='original', status='scheduled', payload=item['payload'])})]
+        log = batch.live_publish([item])
+        api.create.assert_not_called()
+        self.assertTrue(log[0].startswith('HELD'))
+
+    def test_new_intent_adopts_sending_post_instead_of_creating(self):
+        items, ledger, api, saved, create = self.live_fixture()
+        item = items[0]
+        saved.append(dict(item['payload'], id='original', status='sending'))
+        log = batch.live_publish([item])
+        api.create.assert_not_called()
+        self.assertTrue(log[0].startswith('HELD'))
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -13635,6 +13635,43 @@
         }
       },
       "content_test": false
+    },
+    {
+      "post_id": "M020",
+      "kind": "meme",
+      "due": {
+        "instagram": "2027-01-01T14:00:00+00:00",
+        "facebook": "2027-01-01T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "The swing I see in my head has never met the swing on my phone camera.\n\nHas a swing video ever ruined your entire weekend?\n\n#GolfSwing #DrivingRange #GolfMemes #GolfHumor #AmateurGolf",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M020.jpg",
+                  "metadata": {
+                    "altText": "Two photos compare a powerful idealized golf swing with a chaotic real-life mishit."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": false
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

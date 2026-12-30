@@ -13439,7 +13439,7 @@
       "batch_date": "2026-12-30",
       "batch_file": "0700_quick_tip.mp4",
       "due": {
-        "facebook": "2026-12-30T07:00:00-05:00"
+        "facebook": "2026-12-30T08:05:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -13449,7 +13449,7 @@
             "text": "Golf Digest teacher Trillium Rose says a shot from the rough is close to your normal swing with a few setup changes. Save this for the next time you miss the fairway.",
             "schedulingType": "automatic",
             "mode": "customScheduled",
-            "dueAt": "2026-12-30T07:00:00-05:00",
+            "dueAt": "2026-12-30T08:05:00-05:00",
             "assets": [
               {
                 "video": {

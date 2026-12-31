@@ -14671,7 +14671,7 @@
       "channels": {
         "facebook": {
           "id": "6b35b667897ea29066d37da2",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who never stops looking. #golf #golfhumor",
@@ -14690,7 +14690,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-31T23:02:36.590Z"
         },
         "instagram": {
           "id": "6b35b6710ddb17bb3e2e8d99",

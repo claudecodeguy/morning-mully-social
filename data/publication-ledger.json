@@ -13640,7 +13640,7 @@
       "channels": {
         "instagram": {
           "id": "6b354715bb0f54f22d6dae2b",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Every new driver is an investment in a brand-new collection of excuses.\n\nWhat's the last club you bought instead of taking a lesson?\n\n#GolfEquipment #GolfMemes #GolfHumor #WeekendGolfer #GolfLife",
@@ -13664,7 +13664,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-30T18:00:46.100762+00:00"
+          "scheduled_at": "2026-12-30T18:00:46.100762+00:00",
+          "published_at": "2026-12-31T14:06:37.071Z",
+          "published_confirmed_at": "2026-12-31T15:48:14.901488+00:00"
         },
         "facebook": {
           "id": "6b3547212d966fc1e3bee8c9",

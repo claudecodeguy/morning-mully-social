@@ -14765,6 +14765,15 @@
           }
         }
       }
+    },
+    {
+      "post_id": "Bd5a0020add47471ed0d1b948",
+      "kind": "batch",
+      "batch_date": "2026-12-31",
+      "batch_file": "2100_rule_or_myth.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b35b689e91b07b2f630d737"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

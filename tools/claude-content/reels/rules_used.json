@@ -172,5 +172,11 @@
   "statement": "The cart path only counts if your ball is sitting on it.",
   "verdict": "MYTH",
   "rule": "16.1a"
+ },
+ {
+  "reel": "2026-12-31",
+  "statement": "Your ball cracks during the hole. You can swap in a new one.",
+  "verdict": "RULE",
+  "rule": "4.2c"
  }
 ]

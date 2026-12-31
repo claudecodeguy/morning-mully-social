@@ -14509,7 +14509,7 @@
       "channels": {
         "instagram": {
           "id": "6b35b6342d966fc1e3f061db",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Augusta is impossible for most of us, but who doesn't want to play there. One round there or free golf at your course for life. Comment 1 or 2.",
@@ -14530,7 +14530,8 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
               }
             }
-          }
+          },
+          "published_at": "2026-12-31T18:06:24.373Z"
         },
         "youtube": {
           "id": "6b35b63d066df54c82d2dfc5",

@@ -14602,7 +14602,7 @@
         },
         "instagram": {
           "id": "6b35b652bb0f54f22d9e6c56",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Callaway Supersoft is down to $25 a dozen at Golf Galaxy, which works out to $2.08 a ball. The AVX and Chrome Soft are marked down too, with no end dates posted. Prices checked Dec 30.",
@@ -14623,7 +14623,8 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=ball_deals"
               }
             }
-          }
+          },
+          "published_at": "2026-12-31T21:06:12.476Z"
         },
         "youtube": {
           "id": "6b35b65b5871fb99d59e5589",

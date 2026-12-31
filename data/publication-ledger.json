@@ -14649,7 +14649,8 @@
       "batch_file": "1800_meme.mp4",
       "due": {
         "facebook": "2026-12-31T18:00:00-05:00",
-        "instagram": "2026-12-31T18:00:00-05:00"
+        "instagram": "2026-12-31T18:00:00-05:00",
+        "youtube": "2026-12-31T18:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -14695,6 +14696,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Tag the guy who never stops looking. #golf #golfhumor",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T18:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b35b661a48f01aa3e22462b"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The buddy who swears his ball is right here somewhere",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

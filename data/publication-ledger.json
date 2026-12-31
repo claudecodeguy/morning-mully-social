@@ -14114,7 +14114,7 @@
         },
         "youtube": {
           "id": "6b356bf4efeef029ca40425d",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Tag the guy who calls it breakfast. #golf #golfhumor",
@@ -14139,7 +14139,7 @@
               }
             }
           },
-          "published_at": null
+          "published_at": "2026-12-30T23:00:32.846Z"
         }
       },
       "mixed_asset_id": "6b356bdcc0386f9d133002d1"

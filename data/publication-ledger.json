@@ -14652,7 +14652,7 @@
       },
       "channels": {
         "facebook": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who never stops looking. #golf #golfhumor",

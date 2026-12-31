@@ -14155,7 +14155,7 @@
       "channels": {
         "facebook": {
           "id": "6b356bfd1ce30ac4b71ae2aa",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Logo balls from a course you've never played count.",
@@ -14176,7 +14176,7 @@
               }
             }
           },
-          "published_at": null
+          "published_at": "2026-12-31T01:00:46.079Z"
         }
       }
     },

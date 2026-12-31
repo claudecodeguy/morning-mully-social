@@ -14450,6 +14450,40 @@
         }
       },
       "mixed_asset_id": "6b35b606a48f01aa3e2245a8"
+    },
+    {
+      "post_id": "B6391b59384b4d1b482802754",
+      "kind": "batch",
+      "batch_date": "2026-12-31",
+      "batch_file": "1300_comparison.png",
+      "due": {
+        "facebook": "2026-12-31T13:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Augusta is impossible for most of us, but who doesn't want to play there. One round there or free golf at your course for life. Like for Augusta, heart for free golf.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T13:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2026-12-31/1300_comparison.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

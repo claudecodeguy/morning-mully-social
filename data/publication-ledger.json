@@ -14701,7 +14701,7 @@
           }
         },
         "youtube": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Tag the guy who never stops looking. #golf #golfhumor",

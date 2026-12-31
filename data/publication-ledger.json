@@ -14771,8 +14771,33 @@
       "kind": "batch",
       "batch_date": "2026-12-31",
       "batch_file": "2100_rule_or_myth.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2026-12-31T21:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Rule or myth? Answer before it flips. A scuffed ball stays in play, no matter how ugly it looks.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T21:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b35b689e91b07b2f630d737"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b35b689e91b07b2f630d737"
     }
   ],

@@ -14461,7 +14461,7 @@
       },
       "channels": {
         "facebook": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Augusta is impossible for most of us, but who doesn't want to play there. One round there or free golf at your course for life. Like for Augusta, heart for free golf.",

@@ -14695,7 +14695,7 @@
         },
         "instagram": {
           "id": "6b35b6710ddb17bb3e2e8d99",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Tag the guy who never stops looking. #golf #golfhumor",
@@ -14715,7 +14715,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-31T23:06:26.345Z"
         },
         "youtube": {
           "id": "6b35b6790ddb17bb3e2e8dd6",

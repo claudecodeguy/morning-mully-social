@@ -14380,7 +14380,7 @@
       "channels": {
         "facebook": {
           "id": "6b35b60cbb0f54f22d9e589c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who doesn't want to see his 2026 average. #golf #golfhumor",
@@ -14399,7 +14399,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2026-12-31T16:31:37.347Z"
         },
         "instagram": {
           "id": "6b35b6160ddb17bb3e2e6e65",

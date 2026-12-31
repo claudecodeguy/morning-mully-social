@@ -14854,6 +14854,43 @@
         }
       },
       "mixed_asset_id": "6b35b689e91b07b2f630d737"
+    },
+    {
+      "post_id": "M021",
+      "kind": "meme",
+      "due": {
+        "instagram": "2027-01-02T14:00:00+00:00",
+        "facebook": "2027-01-02T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "I call it mindfulness. The group behind us calls it something else.\n\nWhat's the slowest round you've ever survived?\n\n#SlowPlay #GolfBuddies #GolfMemes #GolfHumor #GolfLife",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M021.jpg",
+                  "metadata": {
+                    "altText": "Laid-back golfer lounges with a drink and a joke about calling a slow golf round meditation."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": false
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

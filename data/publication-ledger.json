@@ -14404,7 +14404,7 @@
         },
         "instagram": {
           "id": "6b35b6160ddb17bb3e2e6e65",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Tag the guy who doesn't want to see his 2026 average. #golf #golfhumor",
@@ -14424,7 +14424,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2026-12-31T16:33:38.719Z"
         },
         "youtube": {
           "id": "6b35b61fbb0f54f22d9e5b47",

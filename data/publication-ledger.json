@@ -14311,7 +14311,7 @@
         },
         "instagram": {
           "id": "6b35b5f7897ea29066d36a58",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Middle of the fairway and sitting in somebody's divot. PGA.com's Joe Plecker says it'll come out lower than normal and run out longer, so plan for that. Save this for your next round.",
@@ -14332,7 +14332,8 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
               }
             }
-          }
+          },
+          "published_at": "2026-12-31T12:03:29.557Z"
         },
         "youtube": {
           "id": "6b35b600bb0f54f22d9e5876",

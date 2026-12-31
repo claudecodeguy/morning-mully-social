@@ -14279,7 +14279,8 @@
       "batch_file": "0700_quick_tip.mp4",
       "due": {
         "facebook": "2026-12-31T07:00:00-05:00",
-        "instagram": "2026-12-31T07:00:00-05:00"
+        "instagram": "2026-12-31T07:00:00-05:00",
+        "youtube": "2026-12-31T07:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -14326,6 +14327,33 @@
                 "type": "reel",
                 "shouldShareToFeed": true,
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Middle of the fairway and sitting in somebody's divot. PGA.com's Joe Plecker says it'll come out lower than normal and run out longer, so plan for that. Save this for your next round.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2026-12-31T07:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b35b5e9a48f01aa3e224580"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "How to hit out of a divot in 3 steps",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

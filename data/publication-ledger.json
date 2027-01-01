@@ -15199,7 +15199,8 @@
           }
         },
         "youtube": {
-          "status": "pending",
+          "id": "6b370b6b85d68a419cf8aca3",
+          "status": "accepted",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Eight majors with five Open titles, or six majors spread over three of them. Comment WATSON or TREVINO.",

@@ -15407,6 +15407,40 @@
         }
       },
       "mixed_asset_id": "6b370b8d8396a525d2ac3396"
+    },
+    {
+      "post_id": "B15ead4b7b9938566f336c5de",
+      "kind": "batch",
+      "batch_date": "2027-01-01",
+      "batch_file": "2000_question.png",
+      "due": {
+        "facebook": "2027-01-01T20:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "20 years of golf and I still shoot around 90. Your turn.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T20:00:00-05:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/content/batches/2027-01-01/2000_question.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post",
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=question_card"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -15419,7 +15419,7 @@
       },
       "channels": {
         "facebook": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "20 years of golf and I still shoot around 90. Your turn.",

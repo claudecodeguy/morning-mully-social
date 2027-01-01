@@ -9,6 +9,7 @@ Uploading media to GitHub triggers the media intake workflow. No CSV edits or in
 - Unique videos receive stable V-series IDs, conservative captions and YouTube titles based on their names and folders. Supplied copy is retained. Valid videos are marked `APPROVED`; corrupt, incompatible and duplicate files are blocked.
 - Unique JPEG/PNG memes and statistics are registered with stable IDs. OCR supplies visible meme text when available; otherwise copy uses the filename. Valid assets are marked `APPROVED`.
 - Statistics are owner-approved for intake, but publishing requires an independent fact-check record: `fact_check_status=VERIFIED`, a check date, a note describing the claim comparison, and an authoritative HTTPS source. A dated source URL by itself is not verification. Legacy statistics without that record are set to `FACT_CHECK_REQUIRED` and cannot enter the queue.
+- The fact-check content fingerprint binds verification to the exact image bytes, captions, title, alt text, hashtags and cited source. Changing any of them requires another review. Intake preserves correction findings and review dates instead of erasing the evidence when it places an asset on hold.
 - Invalid image files and byte-for-byte duplicates are moved to `assets/quarantine/images`; existing catalog records and history are retained.
 
 ## Publishing plan
@@ -20,6 +21,10 @@ Monday/Wednesday/Friday newsletter posts retain their current workflow. Bufferâ€
 The expanded video schedule uses the existing publishing gates. Video posts require `VIDEO_PUBLISHING_ENABLED=true`; all live publishing requires `PUBLISHING_ENABLED=true` on `main`. The workflows never change these variables.
 
 ## Checks
+
+The December 2, 2026 audit reviewed all 70 statistic graphics and catalog entries: 53 are `VERIFIED` (checked), six require corrections, and 11 remain `UNVERIFIABLE` for the full claim set. Each row has a review date and comparison note; [the audit record](data/statistics-fact-check.json) records the visible claims, evidence URLs and exact image fingerprints. An unresolved claim is not necessarily false. Supporting a headline alone does not verify every assertion in its image or caption.
+
+This audit preserves every existing publication state, approval, ledger entry and schedule. Verification alone does not release an existing publishing hold. Images with corrections remain unchanged and held; correcting only a caption cannot verify an inaccurate graphic. Original planner workbooks remain source archives, not publishing inputs.
 
 ```sh
 python3 -m pip install -r automation/requirements.txt

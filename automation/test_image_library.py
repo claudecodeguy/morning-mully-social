@@ -95,6 +95,34 @@ class ImageIntakeTests(unittest.TestCase):
         self.assertFalse((self.root/'images/memes/duplicate.jpg').exists())
         self.assertEqual(len(plan.rows('memes.csv')),1)
 
+    def test_sync_preserves_negative_review_evidence(self):
+        rows = plan.rows('statistics.csv')
+        rows[0].update(fact_check_status='CORRECTION_REQUIRED', fact_check_date='2026-12-02',
+                       fact_check_note='Graphic contradicts the official result.',
+                       fact_check_content_sha256='reviewed-content')
+        self.write_rows(self.root/'data/statistics.csv', list(rows[0]), rows)
+        image_library.sync()
+        actual = plan.rows('statistics.csv')[0]
+        self.assertEqual(actual['publish_status'], 'FACT_CHECK_REQUIRED')
+        for field in ('fact_check_status', 'fact_check_date', 'fact_check_note',
+                      'fact_check_content_sha256'):
+            self.assertEqual(actual[field], rows[0][field])
+
+    def test_changed_caption_marks_previous_review_stale_without_erasing_it(self):
+        rows = plan.rows('statistics.csv')
+        row = rows[0]
+        row.update(fact_check_status='VERIFIED', fact_check_date='2026-12-02',
+                   fact_check_note='Compared exact claim with official record.')
+        row['fact_check_content_sha256'] = plan.statistic_content_sha256(row)
+        row['instagram_caption'] = 'A new claim that has not been reviewed'
+        self.write_rows(self.root/'data/statistics.csv', list(row), rows)
+        image_library.sync()
+        actual = plan.rows('statistics.csv')[0]
+        self.assertEqual(actual['fact_check_status'], 'STALE_REVIEW')
+        self.assertEqual(actual['publish_status'], 'FACT_CHECK_REQUIRED')
+        self.assertEqual(actual['fact_check_note'], row['fact_check_note'])
+        self.assertEqual(actual['fact_check_date'], row['fact_check_date'])
+
 
 if __name__ == '__main__':
     unittest.main()

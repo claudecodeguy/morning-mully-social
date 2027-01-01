@@ -15187,7 +15187,7 @@
       "channels": {
         "instagram": {
           "id": "6b370b6357624d7ef782a54c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Eight majors with five Open titles, or six majors spread over three of them. Comment WATSON or TREVINO.",
@@ -15208,7 +15208,8 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
               }
             }
-          }
+          },
+          "published_at": "2027-01-01T18:06:37.494Z"
         },
         "youtube": {
           "id": "6b370b6b85d68a419cf8aca3",

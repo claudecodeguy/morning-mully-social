@@ -1,6 +1,55 @@
 {
   "issue_date": "2027-01-01",
-  "channels": {},
+  "channels": {
+    "instagram": {
+      "status": "pending",
+      "payload": {
+        "channelId": "6af61a2f62b70b94b00da2ab",
+        "mode": "customScheduled",
+        "schedulingType": "automatic",
+        "dueAt": "2027-01-01T16:30:00Z",
+        "text": "GOLF.com ranked LIV's collapse as the biggest golf story of 2026.\n\nMarisa's Golf Up North, TP5 Stripe balls at 2 dozen for $100 and LIV's $30 million recovery fund.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nDid golf come out ahead?\n\n#golf #livgolf #golfdeals #pgatour #golfhumor",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/493cf534af45d13e7a2b63ee81de90b8fec84f35/assets/newsletters/carousel-2027-01-01-slide1.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/4275512842b15f59314916a694e79279489b2181/assets/newsletters/carousel-2027-01-01-slide2.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/f35b4ea29aae0f02020760ffcb258442fd4aa5b0/assets/newsletters/carousel-2027-01-01-slide3.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/79c7af88605c6b4c10f0f0f9fada3aef43f1cdb0/assets/newsletters/carousel-2027-01-01-slide4.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/0b40d3aa8fcbd7e2b1d71b66673d8012647cbfca/assets/newsletters/carousel-2027-01-01-slide5.png"
+            }
+          },
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/claudecodeguy/morning-mully-social/6c98cc2205d9c03069746e433fa1dfecb86620e9/assets/newsletters/carousel-2027-01-01-slide6.png"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "post",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    }
+  },
   "issue_url": "https://morningmully.beehiiv.com/",
   "issue_title": "Did LIV's death help golf?",
   "source_kind": "delivered_email",

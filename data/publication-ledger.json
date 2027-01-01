@@ -15039,6 +15039,15 @@
         }
       },
       "mixed_asset_id": "6b370b034d8747557a1af867"
+    },
+    {
+      "post_id": "Ba4a072ea1d137b669d870b57",
+      "kind": "batch",
+      "batch_date": "2027-01-01",
+      "batch_file": "1130_meme.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b370b203334fdbea48d1439"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

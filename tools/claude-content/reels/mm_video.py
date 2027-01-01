@@ -131,6 +131,38 @@ def _zoom_frames(base, layer, box, z0, z1, dur, over=None):
 
 
 # ---------------------------------------------------------------- formats
+def comparison_frame(png):
+    """Contain the whole card without zoom; keep its square-safe core clear of UI.
+
+    Critical content maps to x=155..866, y=444..1244. It survives centered
+    square and 4:5 previews and avoids the right/bottom Reels/Shorts controls.
+    """
+    card = Image.open(png).convert('RGB')
+    if card.size != (1080, 1350):
+        raise ValueError('Comparison cards must be 1080x1350')
+    frame = _blur_bg(card)
+    frame.paste(card.resize((864, 1080), Image.LANCZOS), (78, 300))
+    return frame
+
+
+def comparison_video(png, out, dur=10.0, music=None, start=None):
+    """Native 9:16 comparison video with a fixed, fully contained card."""
+    with tempfile.TemporaryDirectory(prefix='mmcompare_') as tmpd:
+        frame = os.path.join(tmpd, 'frame.png')
+        video = os.path.join(tmpd, 'v.mp4')
+        audio = os.path.join(tmpd, 'a.wav')
+        comparison_frame(png).save(frame)
+        subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-loop', '1',
+                        '-framerate', str(FPS), '-i', frame, '-t', str(dur),
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+                        '-pix_fmt', 'yuv420p', video], check=True)
+        if music is None:
+            music, start = pick_music(png)
+        _audio(dur, music, start if start is not None else 0, [(0.0, 'whoosh')], audio)
+        _mux(video, audio, out)
+    return dur
+
+
 def card_video(png, out, dur=10.0, music=None, start=None):
     """Existing 1080x1350 card -> vertical video. Card is fully readable from the first frame."""
     card = Image.open(png).convert('RGB')
@@ -300,3 +332,4 @@ if __name__ == '__main__':
         meme_video(a.args[0], a.args[1], a.args[2], a.music, a.start, a.dur or 8)
     else:
         myth_short(a.args[0], a.args[1], a.args[2], a.args[3], a.args[4], a.music, a.start)
+

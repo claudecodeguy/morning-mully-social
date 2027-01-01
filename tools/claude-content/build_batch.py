@@ -22,7 +22,7 @@ Videos (Dec 16): a row whose file ends in .mp4 becomes a 1080x1920 video.
   - "myth_short": args {"statement", "verdict", "explanation", "bg"}, 9 seconds.
   Music comes from the private repo (see reels/mm_video.py); tracks rotate so none repeats within a day.
 
-Templates: news_card, tip_steps, settle_this, one_liner, ball_deals, question_card, talk_card, news_split, news_paper (see mm_cards.py).
+Templates: news_card, tip_steps, settle_this, one_liner, ball_deals, question_card, talk_card, news_split, news_paper, compare_h2h and pick_one (see mm_cards.py). Comparisons use real credited photography and a fixed, crop-safe video frame.
 A row with template null is written to schedule.csv as-is (use for ADDED placeholders or files you made yourself).
 Files go to content/batches/<date>/. Photos used are logged in used.json so they rotate.
 """
@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import mm_cards as C
+import comparison_assets
 
 BANNED = ['—', '–', 'game-changer', 'elevate', 'unlock', 'unleash', 'level up', 'delve', 'seamless',
           'robust', 'curated', 'journey', 'next-level', 'must-have', 'epic', 'insane', "let's dive in",
@@ -75,7 +76,8 @@ def make_video(V, rot, i, r, out, key, args):
         V.myth_short(dest, args['statement'], args['verdict'], args['explanation'], args['bg'], music, start)
     else:
         png = out + key + '.png'
-        V.card_video(png, dest, float(v.get('dur', 10)), music, start)
+        render = V.comparison_video if tpl in ('compare_h2h', 'pick_one') else V.card_video
+        render(png, dest, float(v.get('dur', 10)), music, start)
         os.remove(png)
     return music
 
@@ -98,6 +100,8 @@ def main(spec_path):
         tpl = r.get('template')
         if tpl:
             args = dict(r.get('args', {}))
+            if tpl in ('compare_h2h', 'pick_one'):
+                args['cta'] = 'comment' if r['file'].endswith('.mp4') else 'reactions'
             for k, v in args.items():
                 check_text(f"{r['file']} {k}", json.dumps(v))
             key = os.path.splitext(r['file'])[0]
@@ -112,7 +116,9 @@ def main(spec_path):
             bg = args.get('bg') or args.get('image')
             if bg:
                 used.setdefault(bg, []).append(date)
-        rows.append([r['time'], r['platforms'], r['file'], r['caption'], r.get('first_comment', ''), r.get('youtube_title', '')])
+        credits = comparison_assets.credits(tpl, r.get('args', {})) if tpl else ''
+        rows.append([r['time'], r['platforms'], r['file'], r['caption'] + credits,
+                     r.get('first_comment', ''), r.get('youtube_title', '')])
     with open(out + 'schedule.csv', 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['time_et', 'platforms', 'file', 'caption', 'first_comment', 'youtube_title'])
@@ -128,3 +134,4 @@ def main(spec_path):
 
 if __name__ == '__main__':
     main(sys.argv[1])
+

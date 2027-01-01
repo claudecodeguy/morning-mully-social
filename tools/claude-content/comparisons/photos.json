@@ -1,0 +1,274 @@
+{
+  "greg_norman": {
+    "file": "photos/greg_norman.jpg",
+    "author": "Sgt. Samuel Qin",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mr._Greg_Norman_attends_Evening_Parade_as_Guest_of_Honor_(3x4_cropped).jpg",
+    "focus": [
+      0.5,
+      0.14
+    ]
+  },
+  "nick_price": {
+    "file": "photos/nick_price.jpg",
+    "author": "Mike F. Campbell",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nick_Price.jpg",
+    "focus": [
+      0.5,
+      0
+    ],
+    "crop": [
+      0.08,
+      0,
+      0.95,
+      0.45
+    ]
+  },
+  "ben_hogan": {
+    "file": "photos/ben_hogan.jpg",
+    "author": "Dick DeMarsico",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ben_Hogan_NYWTS.jpg",
+    "focus": [
+      0.45,
+      0.08
+    ],
+    "crop": [
+      0.32,
+      0.085,
+      0.52,
+      0.35
+    ]
+  },
+  "sam_snead": {
+    "file": "photos/sam_snead.jpg",
+    "author": "David E. Lucas",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sam_Snead_-_DPLA_-_d59b42eaed0414d60e380647d33d0992.jpg",
+    "focus": [
+      0.5,
+      0.35
+    ]
+  },
+  "rory_mcilroy": {
+    "file": "photos/rory_mcilroy.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rory_McIlroy_Ryder_Cup_2025-195_(cropped).jpg",
+    "focus": [
+      0.5,
+      0.35
+    ]
+  },
+  "tiger_woods": {
+    "file": "photos/tiger_woods.jpg",
+    "author": "James Phelps",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:TigerWoods2004RyderCup1.jpg",
+    "focus": [
+      0.5,
+      0.1
+    ],
+    "crop": [
+      0.27,
+      0.07,
+      0.76,
+      0.45
+    ]
+  },
+  "bryson_dechambeau": {
+    "file": "photos/bryson_dechambeau.jpg",
+    "author": "The White House",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bryson_DeChambeau_(54565799176).jpg",
+    "focus": [
+      0.5,
+      0.35
+    ]
+  },
+  "john_daly": {
+    "file": "photos/john_daly.jpg",
+    "author": "B Wendell Jones",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Greenbrier_Classic_-_2013_-_John_Daly_(9210073880).jpg",
+    "focus": [
+      0.5,
+      0
+    ],
+    "crop": [
+      0.2,
+      0,
+      0.7,
+      0.48
+    ]
+  },
+  "arnold_palmer": {
+    "file": "photos/arnold_palmer.jpg",
+    "author": "U.S. Coast Guard",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:YN3ArnoldPalmer.jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "ernie_els": {
+    "file": "photos/ernie_els.jpg",
+    "author": "billypoonphotos; crop by Bluedogtn",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Photo_Ernie_Els_cropped.jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "gary_player": {
+    "file": "photos/gary_player.jpg",
+    "author": "Lady 11390",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:All_Black_(cropped).jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "golf_ball": {
+    "file": "photos/golf_ball.jpg",
+    "author": "Lotus Head from Johannesburg, Gauteng, South Africa",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Golfball.jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "golf_irons": {
+    "file": "photos/golf_irons.jpg",
+    "author": "post406",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Golf_clubs.jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "jack_nicklaus": {
+    "file": "photos/jack_nicklaus.jpg",
+    "author": "PantherNational",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panther_National_Jack_and_Justin-8452_(3x4_cropped).jpg",
+    "focus": [
+      0.5,
+      0.4
+    ]
+  },
+  "lee_trevino": {
+    "file": "photos/lee_trevino.jpg",
+    "author": "Keith Allison",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lee_Trevino.jpg",
+    "focus": [
+      0.5,
+      0.4
+    ]
+  },
+  "nick_faldo": {
+    "file": "photos/nick_faldo.jpg",
+    "author": "Lindsay M Faldo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sir_Nick_Faldo.jpg",
+    "focus": [
+      0.5,
+      0.4
+    ]
+  },
+  "phil_mickelson": {
+    "file": "photos/phil_mickelson.jpg",
+    "author": "Peetlesnumber1",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phil_Mickelson_15_(cropped).jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "golf_putter": {
+    "file": "photos/golf_putter.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Putter_with_insert.jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "seve_ballesteros": {
+    "file": "photos/seve_ballesteros.jpg",
+    "author": "Peter from Liverpool, UK",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seve_Ballesteros_2006-07-19_(cropped).jpg",
+    "focus": [
+      0.5,
+      0.1
+    ],
+    "crop": [
+      0.27,
+      0.12,
+      0.63,
+      0.4
+    ]
+  },
+  "tom_watson": {
+    "file": "photos/tom_watson.jpg",
+    "author": "B Wendell Jones",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Greenbrier_Classic_-_2013_-_Tom_Watson_(9207252693)_(6x9_cropped).jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "golf_driver": {
+    "file": "photos/golf_driver.jpg",
+    "author": "ReignMan (talk)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Golf_drivers_old_and_new.jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  },
+  "golf_hybrid": {
+    "file": "photos/golf_hybrid.jpg",
+    "author": "Fpedraza",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Golf_club,_Ping_G10_24%C2%BA_hybrid.jpg",
+    "focus": [
+      0.5,
+      0.15
+    ]
+  }
+}

@@ -15150,7 +15150,7 @@
       "channels": {
         "facebook": {
           "id": "6b374983392b2fb2d38c6ee7",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Eight majors with five Open titles, or six majors spread over three of them. Like for Watson, heart for Trevino.",
@@ -15170,7 +15170,8 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
               }
             }
-          }
+          },
+          "published_at": "2027-01-01T18:02:47.856Z"
         }
       }
     },

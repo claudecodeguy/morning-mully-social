@@ -14957,7 +14957,8 @@
       "batch_file": "0700_quick_tip.mp4",
       "due": {
         "facebook": "2027-01-01T07:00:00-05:00",
-        "instagram": "2027-01-01T07:00:00-05:00"
+        "instagram": "2027-01-01T07:00:00-05:00",
+        "youtube": "2027-01-01T07:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -15004,6 +15005,33 @@
                 "type": "reel",
                 "shouldShareToFeed": true,
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "My 3 hybrid is the club I trust most. GOLF Top 100 Teacher Kellie Stenzel says to treat it like an iron, not a fairway wood. Save this for your next round.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T07:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b370b034d8747557a1af867"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "How to hit your hybrid in 3 steps",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

@@ -14829,7 +14829,7 @@
         },
         "instagram": {
           "id": "6b35b698897ea29066d3940c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Answer before it flips. A scuffed ball stays in play, no matter how ugly it looks.",
@@ -14849,7 +14849,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2027-01-01T02:03:01.346Z"
         },
         "youtube": {
           "id": "6b35b6a11ce30ac4b73b3ab0",

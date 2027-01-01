@@ -1,0 +1,69 @@
+{
+  "issue_url": "https://morningmully.beehiiv.com/",
+  "issue_date": "Jan. 1",
+  "issue_day": "Friday",
+  "hook": {
+    "label": "GOLF NEWS",
+    "setup": "GOLF.com ranked LIV's collapse as the story of 2026 at No.",
+    "big": "1",
+    "big_suffix": null,
+    "mike_line": null,
+    "teaser": "LIV's collapse, Rory and TaylorMade ball deals"
+  },
+  "story": {
+    "label": "RIP LIV",
+    "headline": "LIV tops the year-end golf headlines",
+    "bullets": [
+      "**Saudi PIF** pulled its funding.",
+      "**Jon Rahm** couldn't say no to $300 million, according to Mike's take.",
+      "**Anthony Kim** made his comeback."
+    ],
+    "mike_label": "MIKE'S TAKE",
+    "mike_line": "There's no getting that time back."
+  },
+  "quote": {
+    "label": "GOLF UP NORTH",
+    "headline": "Meet Marisa's golf newsletter",
+    "quote": "Some months there's more golf than others.",
+    "context": "Marisa writes about personal golf adventures in Northern Michigan. Winter tends to have a say in that.",
+    "mike_line": null
+  },
+  "deals": {
+    "headline": "Stock up before Sunday",
+    "items": [
+      {
+        "badge": "2 DOZEN",
+        "name": "TaylorMade TP5 Stripe",
+        "detail": "Worldwide Golf Shops, through Jan. 3",
+        "price": "$100",
+        "was_price": null
+      },
+      {
+        "badge": "2 DOZEN",
+        "name": "TaylorMade SpeedSoft or Ink",
+        "detail": "About $1.88 a ball, through Jan. 3",
+        "price": "$45",
+        "was_price": null
+      }
+    ],
+    "mike_line": null
+  },
+  "number": {
+    "big": "$30",
+    "line": "million in LIV's bankruptcy recovery fund",
+    "context": "More than $500 million in expected creditor claims. Hearing set for Jan. 7.",
+    "source": "Morning Mully"
+  },
+  "caption": "GOLF.com ranked LIV's collapse as the biggest golf story of 2026.\n\nMarisa's Golf Up North, TP5 Stripe balls at 2 dozen for $100 and LIV's $30 million recovery fund.\n\nThis was Friday's Morning Mully. Golf news, cheap rounds and a few laughs, Mon/Wed/Fri. Link in bio to get the next one.\n\nDid golf come out ahead?",
+  "hashtags_instagram": [
+    "#golf",
+    "#livgolf",
+    "#golfdeals",
+    "#pgatour",
+    "#golfhumor"
+  ],
+  "hashtags_facebook": [
+    "#golf",
+    "#livgolf"
+  ]
+}

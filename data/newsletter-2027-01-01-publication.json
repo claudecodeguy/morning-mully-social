@@ -52,7 +52,7 @@
       "accepted_at": "2027-01-01T16:11:56.696Z"
     },
     "facebook": {
-      "status": "pending",
+      "status": "accepted",
       "payload": {
         "channelId": "6af7463d62b70b94b01dd7b0",
         "mode": "customScheduled",
@@ -96,7 +96,9 @@
             "type": "post"
           }
         }
-      }
+      },
+      "buffer_id": "6b37d0527dc5efb2734eac50",
+      "accepted_at": "2027-01-01T16:12:02.564Z"
     }
   },
   "issue_url": "https://morningmully.beehiiv.com/",

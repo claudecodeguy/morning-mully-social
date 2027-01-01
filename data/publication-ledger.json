@@ -15058,7 +15058,7 @@
       "channels": {
         "facebook": {
           "id": "6b370b265871fb99d52fa294",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who says this every January. #golf #golfhumor",
@@ -15077,7 +15077,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2027-01-01T16:31:17.070Z"
         },
         "instagram": {
           "id": "6b370b2f57624d7ef7829a0d",

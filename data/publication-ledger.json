@@ -15449,7 +15449,8 @@
       "batch_file": "2100_rule_or_myth.mp4",
       "due": {
         "facebook": "2027-01-01T21:00:00-05:00",
-        "instagram": "2027-01-01T21:00:00-05:00"
+        "instagram": "2027-01-01T21:00:00-05:00",
+        "youtube": "2027-01-01T21:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -15495,6 +15496,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Rule or myth? Answer before it flips. Setting your club down behind the ball doesn't put you on the hook by itself.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T21:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b370bc94d8747557a1af940"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Rule or Myth? Ball moves after you address it",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

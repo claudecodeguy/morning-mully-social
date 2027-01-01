@@ -15532,6 +15532,43 @@
         }
       },
       "mixed_asset_id": "6b370bc94d8747557a1af940"
+    },
+    {
+      "post_id": "M022",
+      "kind": "meme",
+      "due": {
+        "instagram": "2027-01-03T14:00:00+00:00",
+        "facebook": "2027-01-03T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Building a golfing family is a long-term project. I mostly need someone else to blame for my bad shots.\n\nGolf dads: at what age did you hand your kid a first club?\n\n#GolfDad #FamilyGolf #GolfMemes #GolfHumor #GolfLife",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-03T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M022.jpg",
+                  "metadata": {
+                    "altText": "Dad carrying golf gear walks toward a sunset with two young children, joking about future golf excuses."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": false
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

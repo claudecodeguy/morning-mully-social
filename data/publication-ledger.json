@@ -15169,7 +15169,8 @@
       "batch_date": "2027-01-01",
       "batch_file": "1301_comparison_video.mp4",
       "due": {
-        "instagram": "2027-01-01T13:00:00-05:00"
+        "instagram": "2027-01-01T13:00:00-05:00",
+        "youtube": "2027-01-01T13:00:00-05:00"
       },
       "channels": {
         "instagram": {
@@ -15193,6 +15194,33 @@
                 "type": "reel",
                 "shouldShareToFeed": true,
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Eight majors with five Open titles, or six majors spread over three of them. Comment WATSON or TREVINO.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T13:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b370b5d72f9a1108d006d9e"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Tom Watson vs Lee Trevino: who had the better career?",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

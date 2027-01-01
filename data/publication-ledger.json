@@ -13716,7 +13716,7 @@
       "channels": {
         "instagram": {
           "id": "6b35472a897ea29066a2f381",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "The swing I see in my head has never met the swing on my phone camera.\n\nHas a swing video ever ruined your entire weekend?\n\n#GolfSwing #DrivingRange #GolfMemes #GolfHumor #AmateurGolf",
@@ -13740,7 +13740,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-30T18:00:46.100762+00:00"
+          "scheduled_at": "2026-12-30T18:00:46.100762+00:00",
+          "published_at": "2027-01-01T14:06:23.537Z",
+          "published_confirmed_at": "2027-01-01T17:26:23.286996+00:00"
         },
         "facebook": {
           "id": "6b354732bb0f54f22d6dbc40",

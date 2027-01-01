@@ -15236,7 +15236,8 @@
       "batch_file": "1600_golf_deals.mp4",
       "due": {
         "facebook": "2027-01-01T16:00:00-05:00",
-        "instagram": "2027-01-01T16:00:00-05:00"
+        "instagram": "2027-01-01T16:00:00-05:00",
+        "youtube": "2027-01-01T16:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -15283,6 +15284,33 @@
                 "type": "reel",
                 "shouldShareToFeed": true,
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=ball_deals"
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "OnCore's AVANT 55 is $20 a dozen, and the new customer code OGSWITCH20 takes it to $1.33 a ball. Cheap way to restock for 2027. No end dates posted. Prices checked Dec 31.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T16:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b370b71ab26feef8bb3574a"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Golf ball deals from $1.33 a ball",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

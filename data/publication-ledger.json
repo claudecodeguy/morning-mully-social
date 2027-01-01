@@ -14963,7 +14963,7 @@
       "channels": {
         "facebook": {
           "id": "6b370b09392b2fb2d376c5b4",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "My 3 hybrid is the club I trust most. GOLF Top 100 Teacher Kellie Stenzel says to treat it like an iron, not a fairway wood. Save this for your next round.",
@@ -14982,7 +14982,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2027-01-01T12:01:36.613Z"
         },
         "instagram": {
           "id": "6b370b1257624d7ef7828a3f",

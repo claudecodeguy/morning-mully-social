@@ -14956,7 +14956,8 @@
       "batch_date": "2027-01-01",
       "batch_file": "0700_quick_tip.mp4",
       "due": {
-        "facebook": "2027-01-01T07:00:00-05:00"
+        "facebook": "2027-01-01T07:00:00-05:00",
+        "instagram": "2027-01-01T07:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -14978,6 +14979,30 @@
             "metadata": {
               "facebook": {
                 "type": "reel"
+              }
+            }
+          }
+        },
+        "instagram": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "My 3 hybrid is the club I trust most. GOLF Top 100 Teacher Kellie Stenzel says to treat it like an iron, not a fairway wood. Save this for your next round.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T07:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b370b034d8747557a1af867"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true,
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
               }
             }
           }

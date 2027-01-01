@@ -15047,7 +15047,8 @@
       "batch_file": "1130_meme.mp4",
       "due": {
         "facebook": "2027-01-01T11:30:00-05:00",
-        "instagram": "2027-01-01T11:30:00-05:00"
+        "instagram": "2027-01-01T11:30:00-05:00",
+        "youtube": "2027-01-01T11:30:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -15093,6 +15094,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Tag the guy who says this every January. #golf #golfhumor",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-01T11:30:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b370b203334fdbea48d1439"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "The buddy who says this is the year he breaks 80",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

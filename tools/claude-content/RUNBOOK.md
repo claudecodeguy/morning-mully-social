@@ -35,8 +35,12 @@ Newsletter link as the first comment on 4 posts: the tip (07:00), the comparison
 
 ## Comparison post (13:00, every day, from Dec 24)
 
-Mike, Dec 23: "be very thoughtful about making good comparisons and ensuring the stats are accurate." Modeled on the big pages' "like for X, heart for Y" posts, but with no player photos (we never use real people's photos or AI likenesses of them).
+Mike, Dec 23: "be very thoughtful about making good comparisons and ensuring the stats are accurate." Use real, credited player photos for head-to-heads and player matchups, and relevant golf photos for choice posts (Mike, Jan 1: add faces and pictures). Do not generate fake player likenesses.
 - Take the first entry in `comparisons/bank.json` whose `used` is null. Build it twice: row 1300_comparison.png for Facebook with `cta: "reactions"` and `caption_fb`, and row 1301_comparison_video.mp4 for Instagram Reel and YouTube Short with `cta: "comment"`, `caption_ig`, `youtube_title` and `"video": {"dur": 10}`. Template and args come from the entry (`compare_h2h` or `pick_one`); add `cta`. Then set that entry's `used` to the batch date and commit `comparisons/bank.json`.
+- **Image and video layout (updated Jan 1):** comparison feed images are 1080x1350 (4:5), with all key text, faces and vote prompts inside x=96..984, y=180..1180 so a centered square preview stays readable. Reels and Shorts use the dedicated `comparison_video` renderer at 1080x1920 (9:16), with no zoom or crop of the text card. Do not route comparisons through `card_video` or crop the card to fill a vertical frame. The same frame must read correctly at the start and end of the video.
+- **Photos:** select photo IDs from `comparisons/photos.json`. Head-to-head sides use `photo`; choice cards use `option_images` (one photo ID or a list of player photo IDs for each option). Every new bank entry must include these. Add a real, reusable photo with the photographer, source page, license and license URL before introducing an unregistered player. Check that the crop shows the correct player and their whole face. Keep photographs as separate panels and retain their listed licenses. `build_batch.py` adds full photo credits, source/license links and the crop disclosure to each caption automatically; keep `youtube_title` short and separate.
+- Show four useful career statistics at phone-readable sizes; the full verified record remains in the bank. Avoid rows where both players have zero when a more useful comparison exists. Captions and CTAs still match each platform: Facebook reactions, Instagram/YouTube comments.
+- **Preview check:** inspect the full 4:5 card, a center-square crop, and the fixed 9:16 video with simulated right/bottom app overlays. Confirm the complete headline, faces, names and vote labels are visible. Use `python3 -m unittest discover -s tools/claude-content/tests -v` before committing generator changes. Past published posts keep their original media.
 - Keep the bank stocked: when fewer than 4 unused entries are left, add 4 new ones to the end (alternate `h2h` and `pick`), same fields as the existing entries.
 - Head-to-head (`h2h`) rules:
   - Pick matchups people will actually argue about: famous rivals, the same era, or a close call (Watson vs Trevino, Norman vs Price, Koepka vs Spieth). Not lopsided ones.
@@ -102,3 +106,4 @@ One rule in 9 seconds: the question and RULE/MYTH buttons are on screen from the
 ## Never
 - Push anything outside `content/batches/<date>/` and `tools/claude-content/`.
 - Touch existing Buffer posts, the evergreen or video libraries, catalog IDs, ledger history, workflows or repo variables.
+

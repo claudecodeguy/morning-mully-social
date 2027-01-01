@@ -36,7 +36,8 @@
       "PGA Tour wins",
       "73"
      ]
-    ]
+    ],
+    "photo": "jack_nicklaus"
    },
    "right": {
     "name": "TIGER WOODS",
@@ -68,7 +69,8 @@
       "PGA Tour wins",
       "82"
      ]
-    ]
+    ],
+    "photo": "tiger_woods"
    },
    "bg": "ai4_t_trophy.jpg",
    "source": "PGA Tour and major championship records, Dec 2026"
@@ -99,7 +101,11 @@
     "A mulligan on every hole",
     "Everything inside 4 feet is a gimme"
    ],
-   "bg": "ai2_s1.jpg"
+   "bg": "ai2_s1.jpg",
+   "option_images": [
+    "golf_driver",
+    "golf_putter"
+   ]
   },
   "caption_fb": "You only get one of these for the rest of your golf life. Like for the mulligan, heart for the gimmes.",
   "caption_ig": "You only get one of these for the rest of your golf life. Comment 1 or 2.",
@@ -143,7 +149,8 @@
       "Weeks at world No. 1",
       "97"
      ]
-    ]
+    ],
+    "photo": "nick_faldo"
    },
    "right": {
     "name": "SEVE BALLESTEROS",
@@ -175,7 +182,8 @@
       "Weeks at world No. 1",
       "61"
      ]
-    ]
+    ],
+    "photo": "seve_ballesteros"
    },
    "bg": "ai4_t_azalea.jpg",
    "source": "PGA Tour, European Tour, The Open and Wikipedia, checked Dec 2026"
@@ -209,7 +217,12 @@
     "30 more yards off the tee",
     "Never lose another ball"
    ],
-   "bg": "ai2_c1.jpg"
+   "bg": "ai2_c1.jpg",
+   "option_images": [
+    "golf_putter",
+    "golf_driver",
+    "golf_ball"
+   ]
   },
   "caption_fb": "One for the rest of your golf life. Like, heart, or comment if you're taking the golf balls.",
   "caption_ig": "One for the rest of your golf life. Comment 1, 2 or 3.",
@@ -253,7 +266,8 @@
       "PGA Tour wins",
       "62"
      ]
-    ]
+    ],
+    "photo": "arnold_palmer"
    },
    "right": {
     "name": "GARY PLAYER",
@@ -285,7 +299,8 @@
       "PGA Tour wins",
       "24"
      ]
-    ]
+    ],
+    "photo": "gary_player"
    },
    "bg": "ai2_q_trophy.jpg",
    "source": "PGA Tour, USGA, The Open, PGA of America, World Golf Hall of Fame"
@@ -318,7 +333,17 @@
     "Rory vs Tiger",
     "Bryson vs John Daly"
    ],
-   "bg": "ai2_q_night.jpg"
+   "bg": "ai2_q_night.jpg",
+   "option_images": [
+    [
+     "rory_mcilroy",
+     "tiger_woods"
+    ],
+    [
+     "bryson_dechambeau",
+     "john_daly"
+    ]
+   ]
   },
   "caption_fb": "18 holes, one match, you get a front-row seat. Like for Rory vs Tiger, heart for Bryson vs Daly.",
   "caption_ig": "18 holes, one match, front-row seat. Comment 1 or 2.",
@@ -366,7 +391,8 @@
       "Weeks at world No. 1",
       "0"
      ]
-    ]
+    ],
+    "photo": "phil_mickelson"
    },
    "right": {
     "name": "ERNIE ELS",
@@ -402,7 +428,8 @@
       "Weeks at world No. 1",
       "9"
      ]
-    ]
+    ],
+    "photo": "ernie_els"
    },
    "bg": "ai2_quiz_bg.jpg",
    "source": "PGA Tour, USGA, The Open and Wikipedia, Dec 2026"
@@ -434,7 +461,11 @@
     "Play Augusta National once",
     "Free golf at your home course for life"
    ],
-   "bg": "ai_quiz_bg.jpg"
+   "bg": "ai_quiz_bg.jpg",
+   "option_images": [
+    "scene:ai_quiz_bg.jpg",
+    "scene:ai2_t4.jpg"
+   ]
   },
   "caption_fb": "Augusta is impossible for most of us, but who doesn't want to play there. One round there or free golf at your course for life. Like for Augusta, heart for free golf.",
   "caption_ig": "Augusta is impossible for most of us, but who doesn't want to play there. One round there or free golf at your course for life. Comment 1 or 2.",
@@ -478,7 +509,8 @@
       "PGA Tour wins",
       "39"
      ]
-    ]
+    ],
+    "photo": "tom_watson"
    },
    "right": {
     "name": "LEE TREVINO",
@@ -510,7 +542,8 @@
       "PGA Tour wins",
       "29"
      ]
-    ]
+    ],
+    "photo": "lee_trevino"
    },
    "bg": "ai_court.jpg",
    "source": "PGA Tour, USGA, PGA of America"
@@ -547,7 +580,12 @@
     "3 hybrid",
     "Driver"
    ],
-   "bg": "ai_wyr_drive.jpg"
+   "bg": "ai_wyr_drive.jpg",
+   "option_images": [
+    "golf_irons",
+    "golf_hybrid",
+    "golf_driver"
+   ]
   },
   "caption_fb": "One club, 18 holes, and you putt with it too. Like for the 7 iron, heart for the hybrid, comment if you're taking the driver.",
   "caption_ig": "One club, 18 holes, and you putt with it too. Comment 1, 2 or 3.",
@@ -587,7 +625,8 @@
       "PGA Tour wins",
       "20"
      ]
-    ]
+    ],
+    "photo": "greg_norman"
    },
    "right": {
     "name": "NICK PRICE",
@@ -615,7 +654,8 @@
       "PGA Tour wins",
       "18"
      ]
-    ]
+    ],
+    "photo": "nick_price"
    },
    "bg": "ai2_q_links.jpg",
    "source": "PGA Tour, OWGR, The Open, PGA of America, World Golf Hall of Fame"
@@ -650,7 +690,11 @@
     "A hole-in-one with nobody watching",
     "An eagle with your whole group watching"
    ],
-   "bg": "ai2_r_flagstick.jpg"
+   "bg": "ai2_r_flagstick.jpg",
+   "option_images": [
+    "golf_ball",
+    "golf_irons"
+   ]
   },
   "caption_fb": "Better shot or better story. Like for the ace, heart for the eagle.",
   "caption_ig": "Better shot or better story. Comment 1 or 2.",
@@ -694,7 +738,8 @@
       "PGA Tour wins",
       "64"
      ]
-    ]
+    ],
+    "photo": "ben_hogan"
    },
    "right": {
     "name": "SAM SNEAD",
@@ -726,7 +771,8 @@
       "PGA Tour wins",
       "82"
      ]
-    ]
+    ],
+    "photo": "sam_snead"
    },
    "bg": "ai4_t_trophy.jpg",
    "source": "PGA Tour, World Golf Hall of Fame"
@@ -756,7 +802,11 @@
     "Break 80 one time",
     "Never shoot over 95 again"
    ],
-   "bg": "ai2_w2.jpg"
+   "bg": "ai2_w2.jpg",
+   "option_images": [
+    "golf_irons",
+    "golf_ball"
+   ]
   },
   "caption_fb": "One great day or no more bad ones. Like for breaking 80, heart for never over 95.",
   "caption_ig": "One great day or no more bad ones. Comment 1 or 2.",
@@ -774,7 +824,11 @@
     "Drive it like a tour pro",
     "Putt like a tour pro"
    ],
-   "bg": "ai2_t4.jpg"
+   "bg": "ai2_t4.jpg",
+   "option_images": [
+    "golf_driver",
+    "golf_putter"
+   ]
   },
   "caption_fb": "One full season, then it goes away. Like for the driver, heart for the putter.",
   "caption_ig": "One full season, then it goes away. Comment 1 or 2.",

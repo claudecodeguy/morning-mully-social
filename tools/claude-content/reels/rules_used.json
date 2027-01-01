@@ -178,5 +178,11 @@
   "statement": "Your ball cracks during the hole. You can swap in a new one.",
   "verdict": "RULE",
   "rule": "4.2c"
+ },
+ {
+  "reel": "2027-01-01",
+  "statement": "Your ball moves after you address it. That's an automatic penalty.",
+  "verdict": "MYTH",
+  "rule": "9.3"
  }
 ]

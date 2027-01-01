@@ -444,7 +444,7 @@
  {
   "id": "h2h_watson_trevino",
   "kind": "h2h",
-  "used": null,
+  "used": "2027-01-01",
   "template": "compare_h2h",
   "args": {
    "title": "WHO HAD THE BETTER CAREER?",
@@ -512,28 +512,28 @@
      ]
     ]
    },
-   "bg": "ai4_t_links.jpg",
-   "source": "PGA Tour, USGA, The Open, PGA of America, World Golf Hall of Fame"
+   "bg": "ai_court.jpg",
+   "source": "PGA Tour, USGA, PGA of America"
   },
   "caption_fb": "Eight majors with five Open titles, or six majors spread over three of them. Like for Watson, heart for Trevino.",
   "caption_ig": "Eight majors with five Open titles, or six majors spread over three of them. Comment WATSON or TREVINO.",
   "youtube_title": "Tom Watson vs Lee Trevino: who had the better career?",
   "sources": [
-   "https://en.wikipedia.org/wiki/Tom_Watson_(golfer)",
    "https://en.wikipedia.org/wiki/Lee_Trevino",
-   "https://www.pgatour.com/players/player.02256.tom-watson.html",
+   "https://en.wikipedia.org/wiki/Tom_Watson_(golfer)",
+   "https://victory.usopen.com/history-landing/scoring-and-stats/champions.html",
+   "https://www.pga.com/archive/2017-pga-championship-history-attempts-complete-grand-slam",
+   "https://www.pga.com/story/pga-championship-winners",
    "https://www.pgatour.com/player/02213/lee-trevino",
    "https://www.pgatour.com/players/player.02213.lee-trevino.html",
-   "https://www.worldgolfhalloffame.org/members/tom-watson.html",
-   "https://www.theopen.com/tom-watson-five-time-champion-golfer",
+   "https://www.pgatour.com/players/player.02256.tom-watson.html",
+   "https://www.theopen.com/latest/champion-golfers-list",
    "https://www.theopen.com/players/lee-trevino",
    "https://www.theopen.com/players/tom-watson",
-   "https://victory.usopen.com/history-landing/scoring-and-stats/champions.html",
-   "https://www.theopen.com/latest/champion-golfers-list",
-   "https://www.pga.com/story/pga-championship-winners",
-   "https://www.pga.com/archive/2017-pga-championship-history-attempts-complete-grand-slam"
+   "https://www.theopen.com/tom-watson-five-time-champion-golfer",
+   "https://www.worldgolfhalloffame.org/members/tom-watson.html"
   ],
-  "checked": "2026-12-27"
+  "checked": "2026-12-31"
  },
  {
   "id": "pick_one_club",
@@ -655,6 +655,130 @@
   "caption_fb": "Better shot or better story. Like for the ace, heart for the eagle.",
   "caption_ig": "Better shot or better story. Comment 1 or 2.",
   "youtube_title": "Hole-in-one alone or eagle with your buddies watching?",
+  "sources": []
+ },
+ {
+  "id": "h2h_hogan_snead",
+  "kind": "h2h",
+  "used": null,
+  "template": "compare_h2h",
+  "args": {
+   "title": "WHO HAD THE BETTER CAREER?",
+   "left": {
+    "name": "BEN HOGAN",
+    "sub": "USA  |  Majors 1946 to 1953",
+    "vote": "HOGAN",
+    "fact": "Won 3 Vardon Trophies",
+    "stats": [
+     [
+      "Major titles",
+      "9"
+     ],
+     [
+      "Masters",
+      "2"
+     ],
+     [
+      "U.S. Open",
+      "4"
+     ],
+     [
+      "The Open",
+      "1"
+     ],
+     [
+      "PGA Championship",
+      "2"
+     ],
+     [
+      "PGA Tour wins",
+      "64"
+     ]
+    ]
+   },
+   "right": {
+    "name": "SAM SNEAD",
+    "sub": "USA  |  Majors 1942 to 1954",
+    "vote": "SNEAD",
+    "fact": "Oldest PGA Tour winner, at 52",
+    "stats": [
+     [
+      "Major titles",
+      "7"
+     ],
+     [
+      "Masters",
+      "3"
+     ],
+     [
+      "U.S. Open",
+      "0"
+     ],
+     [
+      "The Open",
+      "1"
+     ],
+     [
+      "PGA Championship",
+      "3"
+     ],
+     [
+      "PGA Tour wins",
+      "82"
+     ]
+    ]
+   },
+   "bg": "ai4_t_trophy.jpg",
+   "source": "PGA Tour, World Golf Hall of Fame"
+  },
+  "caption_fb": "Nine majors with four U.S. Opens, or 82 PGA Tour wins. Like for Hogan, heart for Snead.",
+  "caption_ig": "Nine majors with four U.S. Opens, or 82 PGA Tour wins. Comment HOGAN or SNEAD.",
+  "youtube_title": "Ben Hogan vs Sam Snead: who had the better career?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ben_Hogan",
+   "https://en.wikipedia.org/wiki/Sam_Snead",
+   "https://worldgolfhalloffame.org/members/ben-hogan.html",
+   "https://worldgolfhalloffame.org/members/sam-snead.html",
+   "https://pgatour.com/player/01528/ben-hogan/bio",
+   "https://pgatour.com/player/02119/sam-snead/bio"
+  ],
+  "notes": "Major counts and years from World Golf Hall of Fame plus Wikipedia; PGA Tour win totals from pgatour.com plus Wikipedia.",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "pick_break80_never95",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "Pick one. Forever.",
+   "options": [
+    "Break 80 one time",
+    "Never shoot over 95 again"
+   ],
+   "bg": "ai2_w2.jpg"
+  },
+  "caption_fb": "One great day or no more bad ones. Like for breaking 80, heart for never over 95.",
+  "caption_ig": "One great day or no more bad ones. Comment 1 or 2.",
+  "youtube_title": "Break 80 once or never shoot over 95 again?",
+  "sources": []
+ },
+ {
+  "id": "pick_drive_putt_season",
+  "kind": "pick",
+  "used": null,
+  "template": "pick_one",
+  "args": {
+   "title": "You get one for a full season",
+   "options": [
+    "Drive it like a tour pro",
+    "Putt like a tour pro"
+   ],
+   "bg": "ai2_t4.jpg"
+  },
+  "caption_fb": "One full season, then it goes away. Like for the driver, heart for the putter.",
+  "caption_ig": "One full season, then it goes away. Comment 1 or 2.",
+  "youtube_title": "Drive like a tour pro or putt like one for a season?",
   "sources": []
  }
 ]

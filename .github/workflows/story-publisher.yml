@@ -1,0 +1,67 @@
+name: Morning Mully - Story delivery and recovery
+on:
+  schedule:
+    - cron: '28,58 * * * *'
+  workflow_dispatch:
+    inputs:
+      preview_only:
+        type: boolean
+        description: Read-only connected preview
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - 'stories/publisher.py'
+      - 'stories/test_publisher.py'
+      - '.github/workflows/story-publisher.yml'
+  pull_request:
+    paths:
+      - 'stories/publisher.py'
+      - 'stories/test_publisher.py'
+      - '.github/workflows/story-publisher.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s stories -p 'test_*.py' -v
+  delivery:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISHING_ENABLED == 'true'
+    concurrency:
+      group: morning-mully-buffer-writer
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile and fill future Story slots automatically
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISHING_ENABLED: ${{ vars.PUBLISHING_ENABLED }}
+          PREVIEW_ONLY: ${{ inputs.preview_only }}
+        run: |
+          set -euo pipefail
+          if [ "$PREVIEW_ONLY" = true ]; then
+            python stories/publisher.py | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python stories/publisher.py --live | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Report failed or uncertain work
+        if: failure()
+        run: echo "::error::Story recovery will run again at the next scheduled interval. Uncertain writes remain reserved; do not blindly retry."

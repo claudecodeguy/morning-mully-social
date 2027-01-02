@@ -15632,7 +15632,8 @@
       "batch_file": "0700_quick_tip.mp4",
       "due": {
         "facebook": "2027-01-02T07:00:00-05:00",
-        "instagram": "2027-01-02T07:00:00-05:00"
+        "instagram": "2027-01-02T07:00:00-05:00",
+        "youtube": "2027-01-02T07:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -15679,6 +15680,33 @@
                 "type": "reel",
                 "shouldShareToFeed": true,
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "I'm still figuring out my chipping after 20 years, so I'll take any help I can get. GOLF Top 100 Teacher Kevin Sprecher says to roll it onto the green with a less-lofted club off a tight lie. Save this for your next round.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T07:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b3857b73334fdbea48f1ef2"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "How to chip off a tight lie in 3 steps",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

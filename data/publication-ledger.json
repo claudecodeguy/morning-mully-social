@@ -15624,6 +15624,15 @@
         }
       },
       "content_test": false
+    },
+    {
+      "post_id": "B0cc50240fa1567c8f4a6d3fc",
+      "kind": "batch",
+      "batch_date": "2027-01-02",
+      "batch_file": "0700_quick_tip.mp4",
+      "due": {},
+      "channels": {},
+      "mixed_asset_id": "6b3857b73334fdbea48f1ef2"
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

@@ -16097,7 +16097,7 @@
       },
       "channels": {
         "facebook": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Water and woods both count.",

@@ -15843,8 +15843,35 @@
       "kind": "batch",
       "batch_date": "2027-01-02",
       "batch_file": "1301_comparison_video.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "instagram": "2027-01-02T13:00:00-05:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "One club, 18 holes, and you putt with it too. Comment 1, 2 or 3.\n\nPhotos (cropped for layout):\nGolf Irons: post406; CC BY 2.0. https://commons.wikimedia.org/wiki/File:Golf_clubs.jpg License: https://creativecommons.org/licenses/by/2.0\nGolf Hybrid: Fpedraza; CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golf_club,_Ping_G10_24%C2%BA_hybrid.jpg License: https://creativecommons.org/licenses/by-sa/3.0\nGolf Driver: ReignMan (talk); Public domain. https://commons.wikimedia.org/wiki/File:Golf_drivers_old_and_new.jpg License: https://creativecommons.org/publicdomain/mark/1.0/",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T13:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b3858156e8ec2f4b154dd72"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "reel",
+                "shouldShareToFeed": true,
+                "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=comparison"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b3858156e8ec2f4b154dd72"
     }
   ],

@@ -15532,7 +15532,7 @@
         },
         "youtube": {
           "id": "6b370bde85d68a419cf8ccfc",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "Rule or myth? Answer before it flips. Setting your club down behind the ball doesn't put you on the hook by itself.",
@@ -15556,7 +15556,8 @@
                 "notifySubscribers": true
               }
             }
-          }
+          },
+          "published_at": "2027-01-02T02:01:48.542Z"
         }
       },
       "mixed_asset_id": "6b370bc94d8747557a1af940"

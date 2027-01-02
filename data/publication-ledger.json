@@ -14904,7 +14904,7 @@
       "channels": {
         "instagram": {
           "id": "6b3603d60ddb17bb3e4aa97b",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "I call it mindfulness. The group behind us calls it something else.\n\nWhat's the slowest round you've ever survived?\n\n#SlowPlay #GolfBuddies #GolfMemes #GolfHumor #GolfLife",
@@ -14928,7 +14928,9 @@
               }
             }
           },
-          "scheduled_at": "2026-12-31T07:27:11.225409+00:00"
+          "scheduled_at": "2026-12-31T07:27:11.225409+00:00",
+          "published_at": "2027-01-02T14:12:20.992Z",
+          "published_confirmed_at": "2027-01-02T14:51:56.306425+00:00"
         },
         "facebook": {
           "id": "6b3603e0066df54c82eff981",

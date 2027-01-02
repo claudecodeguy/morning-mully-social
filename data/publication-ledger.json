@@ -15909,8 +15909,33 @@
       "kind": "batch",
       "batch_date": "2027-01-02",
       "batch_file": "1600_golf_deals.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2027-01-02T16:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "TaylorMade SpeedSoft Ink is $22.50 a dozen at Golf Galaxy, which works out to $1.88 a ball. Vice Pro gets down to $2.92 a ball if you buy 6 dozen. No end dates posted. Prices checked Jan 1.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T16:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b38582aab26feef8bb561a3"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b38582aab26feef8bb561a3"
     }
   ],

@@ -16124,7 +16124,8 @@
       "batch_file": "2100_rule_or_myth.mp4",
       "due": {
         "facebook": "2027-01-02T21:00:00-05:00",
-        "instagram": "2027-01-02T21:00:00-05:00"
+        "instagram": "2027-01-02T21:00:00-05:00",
+        "youtube": "2027-01-02T21:00:00-05:00"
       },
       "channels": {
         "facebook": {
@@ -16170,6 +16171,33 @@
               "instagram": {
                 "type": "reel",
                 "shouldShareToFeed": true
+              }
+            }
+          }
+        },
+        "youtube": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6b0612b68541f09ecb922b66",
+            "text": "Rule or myth? Answer before it flips. Alignment sticks are for the range.",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T21:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b38588672f9a1108d0278d8"
+                }
+              }
+            ],
+            "metadata": {
+              "youtube": {
+                "type": "short",
+                "title": "Rule or Myth? Laying a club down to aim",
+                "categoryId": "17",
+                "privacy": "public",
+                "madeForKids": false,
+                "notifySubscribers": true
               }
             }
           }

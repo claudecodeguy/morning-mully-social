@@ -16220,7 +16220,8 @@
       },
       "channels": {
         "instagram": {
-          "status": "pending",
+          "id": "6b3895255871fb99d5d42ef8",
+          "status": "accepted",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Expensive, unreliable, mostly in the rough. At least the cart has an excuse.\n\nWhat's the best way to describe your game in three words?\n\n#GolfCart #GolfMemes #GolfHumor #WeekendGolfer #GolfLife",
@@ -16243,7 +16244,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "scheduled_at": "2027-01-02T06:11:43.026557+00:00"
         }
       },
       "content_test": false

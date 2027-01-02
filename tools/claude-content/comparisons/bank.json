@@ -571,7 +571,7 @@
  {
   "id": "pick_one_club",
   "kind": "pick",
-  "used": null,
+  "used": "2027-01-02",
   "template": "pick_one",
   "args": {
    "title": "One club for a full 18. Which one?",

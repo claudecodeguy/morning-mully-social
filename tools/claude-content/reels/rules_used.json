@@ -184,5 +184,11 @@
   "statement": "Your ball moves after you address it. That's an automatic penalty.",
   "verdict": "MYTH",
   "rule": "9.3"
+ },
+ {
+  "reel": "2027-01-02",
+  "statement": "Laying a club down to help you aim is a penalty.",
+  "verdict": "RULE",
+  "rule": "10.2b(3)"
  }
 ]

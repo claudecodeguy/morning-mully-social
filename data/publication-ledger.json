@@ -15874,7 +15874,7 @@
           }
         },
         "youtube": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6b0612b68541f09ecb922b66",
             "text": "One club, 18 holes, and you putt with it too. Comment 1, 2 or 3.\n\nPhotos (cropped for layout):\nGolf Irons: post406; CC BY 2.0. https://commons.wikimedia.org/wiki/File:Golf_clubs.jpg License: https://creativecommons.org/licenses/by/2.0\nGolf Hybrid: Fpedraza; CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golf_club,_Ping_G10_24%C2%BA_hybrid.jpg License: https://creativecommons.org/licenses/by-sa/3.0\nGolf Driver: ReignMan (talk); Public domain. https://commons.wikimedia.org/wiki/File:Golf_drivers_old_and_new.jpg License: https://creativecommons.org/publicdomain/mark/1.0/",

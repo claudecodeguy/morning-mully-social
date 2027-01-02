@@ -16151,7 +16151,7 @@
           }
         },
         "instagram": {
-          "status": "waiting_media",
+          "status": "pending",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Rule or myth? Answer before it flips. Alignment sticks are for the range.",

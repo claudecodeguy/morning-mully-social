@@ -16210,6 +16210,43 @@
         }
       },
       "mixed_asset_id": "6b38588672f9a1108d0278d8"
+    },
+    {
+      "post_id": "M023",
+      "kind": "meme",
+      "due": {
+        "instagram": "2027-01-04T14:00:00+00:00",
+        "facebook": "2027-01-04T18:00:00+00:00"
+      },
+      "channels": {
+        "instagram": {
+          "status": "pending",
+          "payload": {
+            "channelId": "6af61a2f62b70b94b00da2ab",
+            "text": "Expensive, unreliable, mostly in the rough. At least the cart has an excuse.\n\nWhat's the best way to describe your game in three words?\n\n#GolfCart #GolfMemes #GolfHumor #WeekendGolfer #GolfLife",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-04T14:00:00+00:00",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://claudecodeguy.github.io/morning-mully-social/images/memes/M023.jpg",
+                  "metadata": {
+                    "altText": "Beat-up muddy golf cart sits at the side of a course under a self-deprecating comparison."
+                  }
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            }
+          }
+        }
+      },
+      "content_test": false
     }
   ],
   "video_schedule_after": "2026-12-09T00:51:00+00:00",

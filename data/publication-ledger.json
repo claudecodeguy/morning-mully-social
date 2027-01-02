@@ -15667,7 +15667,7 @@
         },
         "instagram": {
           "id": "6b3857c65871fb99d5bcb02c",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "I'm still figuring out my chipping after 20 years, so I'll take any help I can get. GOLF Top 100 Teacher Kevin Sprecher says to roll it onto the green with a less-lofted club off a tight lie. Save this for your next round.",
@@ -15688,7 +15688,8 @@
                 "firstComment": "Cheap golf, 3 mornings a week: https://www.greenfeetracker.com/newsletter?utm_source=social&utm_medium=first_comment&utm_campaign=tip_steps"
               }
             }
-          }
+          },
+          "published_at": "2027-01-02T12:04:15.805Z"
         },
         "youtube": {
           "id": "6b3857d14ded4d9c91444494",

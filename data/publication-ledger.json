@@ -15736,7 +15736,7 @@
       "channels": {
         "facebook": {
           "id": "6b3857dd4ded4d9c91444578",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af7463d62b70b94b01dd7b0",
             "text": "Tag the guy who's still in the bunker. #golf #golfhumor",
@@ -15755,7 +15755,8 @@
                 "type": "reel"
               }
             }
-          }
+          },
+          "published_at": "2027-01-02T16:31:07.330Z"
         },
         "instagram": {
           "id": "6b3857e67dc5efb2738d3bfb",

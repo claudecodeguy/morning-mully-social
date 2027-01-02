@@ -15379,7 +15379,7 @@
         },
         "instagram": {
           "id": "6b370b9b7dc5efb273fdbd97",
-          "status": "scheduled",
+          "status": "sent",
           "payload": {
             "channelId": "6af61a2f62b70b94b00da2ab",
             "text": "Tag the guy who overpacks. #golf #golfhumor",
@@ -15399,7 +15399,8 @@
                 "shouldShareToFeed": true
               }
             }
-          }
+          },
+          "published_at": "2027-01-01T23:04:23.096Z"
         },
         "youtube": {
           "id": "6b370ba4392b2fb2d3770567",

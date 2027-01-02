@@ -15999,8 +15999,33 @@
       "kind": "batch",
       "batch_date": "2027-01-02",
       "batch_file": "1800_meme.mp4",
-      "due": {},
-      "channels": {},
+      "due": {
+        "facebook": "2027-01-02T18:00:00-05:00"
+      },
+      "channels": {
+        "facebook": {
+          "status": "waiting_media",
+          "payload": {
+            "channelId": "6af7463d62b70b94b01dd7b0",
+            "text": "Tag the guy who adds 20 yards to every club. #golf #golfhumor",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "dueAt": "2027-01-02T18:00:00-05:00",
+            "assets": [
+              {
+                "video": {
+                  "id": "6b385849a48f01aa3e269357"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "reel"
+              }
+            }
+          }
+        }
+      },
       "mixed_asset_id": "6b385849a48f01aa3e269357"
     }
   ],
